@@ -1,0 +1,32 @@
+{
+ "name": "Nostalgic Texas Hold'em",
+ "short_name": "Nostalgic",
+ "description": "Nostaljik sosyal poker: Texas Hold'em, Omaha, Sit & Go, Shootout ve Blackjack. Fasulye ile oynanır, gerçek para yoktur.",
+ "lang": "tr",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#120804",
+ "theme_color": "#120804",
+ "icons": [
+  {
+   "src": "a/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "a/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "a/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
