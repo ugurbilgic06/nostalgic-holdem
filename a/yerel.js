@@ -14,7 +14,7 @@
     [200, 400], [300, 600], [500, 1000], [750, 1500], [1000, 2000], [1500, 3000], [2500, 5000]];
   const T_EL = 6, T_YIGIN = 1500;
   const HEDIYE_ID = ['cay','kahve','bira','misir','sosisli','dondurma','kokteyl','martini','hamburger','pizza','gul','pasta','sarap','biralar','kadeh','yonca','dpasta','buket','ayicik','gozluk','silindir','sampanya','madalya','kupa','kese','yuzuk','elmas','tac','araba','yat','ucak','ev','sato','roket','ada'];
-  const HEDIYE_AD = ['Çay','Kahve','Bira','Patlamış mısır','Sosisli','Dondurma','Kokteyl','Martini','Hamburger','Pizza','Gül','Pasta','Şarap','Bira tokuşturma','Kadeh kaldırma','Dört yapraklı yonca','Doğum günü pastası','Çiçek buketi','Oyuncak ayı','Güneş gözlüğü','Silindir şapka','Şampanya','Altın madalya','Kupa','Para kesesi','Pırlanta yüzük','Elmas','Taç','Yarış arabası','Yat','Özel jet','Bahçeli villa','Şato','Roket','Özel ada'];
+  const HEDIYE_AD = ['Çay','Kahve','Bira','Patlamış mısır','Sosisli','Dondurma','Kokteyl','Martini','Hamburger','Pizza','Gül','Pasta','Şarap','Bira tokuşturma','Kadeh kaldırma','Dört yapraklı yonca','Doğum günü pastası','Çiçek buketi','Oyuncak ayı','Güneş gözlüğü','Silindir şapka','Şampanya','Altın madalya','Kupa','Fasulye kesesi','Pırlanta yüzük','Elmas','Taç','Yarış arabası','Yat','Özel jet','Bahçeli villa','Şato','Roket','Özel ada'];
   const hediyeNo = e => HEDIYE_ID.indexOf(e);
 
   // ---- güvenli rastgele (SecureRandom karşılığı) ----

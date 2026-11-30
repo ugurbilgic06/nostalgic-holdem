@@ -857,6 +857,18 @@ body.lobide #ekranAna{padding-bottom:calc(var(--altH,72px) + 18px)!important}
 .bjGirisDug{display:flex;gap:8px}.bjGirisDug .b{flex:1}
 @media (max-height:520px){.bjOdalar{padding:6px 14px}.bjOdalar h3{font-size:17px;margin:0}.bjOdalar>p{display:none}.bjOdaListe{grid-template-columns:repeat(4,1fr)}.bjOda{padding:8px}.bjOda b{font-size:15px}
  .bjGiris{max-width:640px;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;align-items:center;padding:10px}.bjGiris>b{grid-column:1/3}.bjGiris .girisVitrin{grid-row:2/5}.bjGiris .miktar{font-size:24px}.bjGiris .girisVitrin img{width:54px}}
+/* 1.18 yasal */
+.modal .kutu.yasalKutu{max-width:440px}.modal .kutu.bilgiKutu{max-width:560px}.yasalLogo{display:block;width:min(220px,60%);margin:0 auto 2px}
+.yasalKutu h2{text-align:center;margin:4px 0 6px}
+.yasalMadde{margin:0 0 10px;padding-left:18px;color:#efe2c4;font-size:14px;line-height:1.45}.yasalMadde li{margin:5px 0}
+.yasalOnay{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;background:#0006;border:1px solid #b8862b66;color:#fff;font-size:14px;margin-bottom:8px;cursor:pointer}
+.yasalOnay input{width:22px;height:22px;flex:none;accent-color:#2f9e44;margin:0}
+.yasalAlt{text-align:center}.yasalAlt a,.lobi footer a{color:#f2c14e}
+#yasalModal{z-index:900}
+.bilgiKutu{max-width:560px}.bilgiMetin{max-height:min(52vh,420px);overflow:auto;color:#efe2c4;font-size:14px;line-height:1.5;padding:4px 2px;margin:8px 0}
+.bilgiMetin p{margin:0 0 9px}.bilgiMetin ul{margin:0 0 9px;padding-left:18px}
+#bilgiSekme{flex-wrap:wrap}
+@media (max-height:520px){.yasalLogo{width:auto;height:56px}.modal .kutu.yasalKutu{max-width:760px}.modal .kutu.bilgiKutu{max-width:720px}.yasalDug{display:flex;gap:8px}.yasalDug .b{flex:1;margin:0}.yasalKutu h2{display:none}.yasalMadde{font-size:13px;columns:2;column-gap:22px}.yasalMadde li{break-inside:avoid;margin:2px 0 6px}.yasalOnay{padding:7px 10px}.bilgiMetin{max-height:44vh}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ikAltin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#f2c14e"/><stop offset=".7" stop-color="#b47a1c"/><stop offset="1" stop-color="#e8b545"/></linearGradient><linearGradient id="ikKirmizi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b5b"/><stop offset="1" stop-color="#a1120d"/></linearGradient></defs><symbol id="i-magaza" viewBox="0 0 24 24"><path d="M5 8.5h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8Z" class="i-d"/><path d="M8.6 8.5V6.6a3.4 3.4 0 0 1 6.8 0v1.9" class="i-c"/><circle cx="9" cy="11.6" r="1" class="i-n"/><circle cx="15" cy="11.6" r="1" class="i-n"/></symbol><symbol id="i-hediye" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="1.2" class="i-d"/><rect x="3" y="7.5" width="18" height="4" rx="1" class="i-d"/><rect x="10.8" y="7.5" width="2.4" height="13.5" class="i-r"/><path d="M12 7.6C10 3.4 5.6 4 7.4 7.4ZM12 7.6c2-4.2 6.4-3.6 4.6-.2Z" class="i-r"/></symbol><symbol id="i-sira" viewBox="0 0 24 24"><rect x="2.5" y="12.5" width="6" height="8.5" rx=".8" class="i-d"/><rect x="9" y="8" width="6" height="13" rx=".8" class="i-d"/><rect x="15.5" y="15" width="6" height="6" rx=".8" class="i-d"/><path d="M12 1.8l1.1 2.3 2.5.3-1.8 1.7.5 2.5L12 7.4 9.7 8.6l.5-2.5-1.8-1.7 2.5-.3Z" class="i-d"/></symbol><symbol id="i-basarim" viewBox="0 0 24 24"><path d="M7.5 2h3l1.5 5 1.5-5h3l-3 7.5h-3Z" class="i-r"/><circle cx="12" cy="15" r="6.5" class="i-d"/><path d="M12 11.2l1.1 2.2 2.4.3-1.8 1.7.5 2.4L12 16.7l-2.2 1.1.5-2.4-1.8-1.7 2.4-.3Z" class="i-n"/></symbol><symbol id="i-kural" viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1 9 .8v14.2c-3-1.8-6-2-9-.8Z" class="i-d"/><path d="M21 5.5c-3-1.2-6-1-9 .8v14.2c3-1.8 6-2 9-.8Z" class="i-d"/><path d="M5.5 9.4c1.6-.5 3.2-.4 4.6.3M5.5 12.6c1.6-.5 3.2-.4 4.6.3M18.5 9.4c-1.6-.5-3.2-.4-4.6.3M18.5 12.6c-1.6-.5-3.2-.4-4.6.3" class="i-c2"/></symbol><symbol id="i-ayar" viewBox="0 0 24 24"><path d="M12 2.5l1.6 2.3 2.7-.7.6 2.7 2.6 1-.9 2.6 1.8 2.1-2.1 1.8.4 2.7-2.7.5-1 2.6-2.5-1.1L12 21.5l-1.5-2.3-2.5 1.1-1-2.6-2.7-.5.4-2.7-2.1-1.8L4.4 10.6l-.9-2.6 2.6-1 .6-2.7 2.7.7Z" class="i-d"/><circle cx="12" cy="12" r="3.4" class="i-n"/></symbol><symbol id="i-ses" viewBox="0 0 24 24"><path d="M3 9.2h4.2L12.5 5v14l-5.3-4.2H3Z" class="i-d"/><path d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" class="i-c"/></symbol><symbol id="i-sessiz" viewBox="0 0 24 24"><path d="M3 9.2h4.2L12.5 5v14l-5.3-4.2H3Z" class="i-d"/><path d="M15.6 9.2l5 5.6M20.6 9.2l-5 5.6" class="i-c"/></symbol><symbol id="i-goz" viewBox="0 0 24 24"><path d="M1.8 12C4.3 7.4 8 5.3 12 5.3s7.7 2.1 10.2 6.7C19.7 16.6 16 18.7 12 18.7S4.3 16.6 1.8 12Z" class="i-d"/><circle cx="12" cy="12" r="3.6" class="i-n"/><circle cx="13.2" cy="10.8" r="1.1" fill="#fff"/></symbol><symbol id="i-kilit" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2" class="i-d"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9" class="i-c"/><circle cx="12" cy="15.4" r="1.6" class="i-n"/></symbol><symbol id="i-acik" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2" class="i-d"/><path d="M8 10.5V7.6a4 4 0 0 1 7.6-1.7" class="i-c"/><circle cx="12" cy="15.4" r="1.6" class="i-n"/></symbol><symbol id="i-kalem" viewBox="0 0 24 24"><path d="M4 20l1-4.6L16.2 4.2a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.6 19Z" class="i-d"/><path d="M14.5 6l3.5 3.5" class="i-c2"/></symbol><symbol id="i-kart" viewBox="0 0 24 24"><rect x="3" y="4.5" width="11" height="15" rx="1.6" class="i-d" transform="rotate(-12 8.5 12)"/><rect x="10" y="4" width="11" height="15" rx="1.6" class="i-d" transform="rotate(10 15.5 11.5)"/><path d="M15.6 8.6c-1.6 1.8-3.4 2.6-3.4 4.3a1.7 1.7 0 0 0 3 1.1l-.6 2h2l-.6-2a1.7 1.7 0 0 0 3-1.1c0-1.7-1.8-2.5-3.4-4.3Z" class="i-n" transform="rotate(10 15.5 11.5)"/></symbol><symbol id="i-arti" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" class="i-d"/><path d="M12 7.5v9M7.5 12h9" class="i-c2"/></symbol><symbol id="i-kisi" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" class="i-d"/><path d="M3.6 21a8.4 8.4 0 0 1 16.8 0Z" class="i-d"/></symbol></svg>
 <div id="perde"><div class="kanat sol"></div><div class="kanat sag"></div><div class="ust"></div>
@@ -919,7 +931,7 @@ body.lobide #ekranAna{padding-bottom:calc(var(--altH,72px) + 18px)!important}
   </div>
  </section>
  <div class="lHaber"><div class="kayan" id="haber"></div></div>
- <footer>Oyun parasıyla oynanır; fasulyeler satılmaz, paraya çevrilmez.<br>Görseller: Microsoft Fluent Emoji (MIT) · Yazı tipleri: Oswald, Cinzel (OFL)</footer>
+ <footer><b>Yalnızca eğlence · Gerçek para yok · 18+</b><br>Fasulye satın alınmaz, satılmaz, paraya veya ödüle çevrilmez. <a href="#" id="yasalLink">Yasal bilgiler ve sorumlu oyun</a><br>Görseller: Microsoft Fluent Emoji (MIT) · Yazı tipleri: Oswald, Cinzel (OFL)</footer>
 </div>
 <aside class="lYan">
  <section class="lArkadas"><h3>ARKADAŞLARIN</h3><div class="arkSerit" id="arkSerit"></div>
@@ -1008,6 +1020,20 @@ body.lobide #ekranAna{padding-bottom:calc(var(--altH,72px) + 18px)!important}
  <div class="bjAlt" id="bjAlt"></div>
 </section>
 
+<div class="modal" id="yasalModal" hidden><div class="kutu yasalKutu"><img class="yasalLogo" src="a/logo.webp" alt="Nostalgic Texas Hold'em">
+ <h2>Hoş geldin</h2>
+ <ul class="yasalMadde"><li><b>Yalnızca eğlence için bir kart oyunudur.</b> Gerçek parayla oynanmaz; gerçek para veya ödül kazandırmaz.</li>
+  <li><b>Fasulye oyun puanıdır.</b> Satın alınamaz, satılamaz, başkasına devredilemez; paraya, hediye çekine ya da herhangi bir ödüle çevrilemez.</li>
+  <li>Bu oyunda kazanmak, gerçek parayla oynanan şans oyunlarında kazanacağın anlamına gelmez.</li>
+  <li>Oyun 18 yaş ve üzeri içindir.</li></ul>
+ <label class="yasalOnay"><input type="checkbox" id="yasalKutu"> 18 yaşından büyüğüm ve yukarıdakileri okudum.</label>
+ <div class="yasalDug"><button class="b yesil tam" id="yasalTamam" disabled>Oyuna başla</button>
+ <button class="b gri tam" id="yasalKucuk">18 yaşından küçüğüm</button></div>
+ <p class="ipucu" id="yasalUyari" hidden>Bu oyun 18 yaş ve üzeri içindir. Daha uygun oyunlar için ailenle konuşabilirsin.</p>
+ <p class="ipucu yasalAlt"><a href="#" data-yasal="kosul">Kullanım koşulları</a> · <a href="#" data-yasal="gizlilik">Gizlilik</a></p></div></div>
+<div class="modal" id="bilgiModal" hidden><div class="kutu bilgiKutu"><h2>Yasal bilgiler</h2>
+ <div class="secim" id="bilgiSekme"></div><div class="bilgiMetin" id="bilgiMetin"></div>
+ <button class="b gri tam" data-kapat>Kapat</button></div></div>
 <div class="modal" id="onayModal" hidden><div class="kutu"><div class="onayResim" id="onayResim"></div><h2 id="onayBaslik" style="text-align:center"></h2>
  <p class="ipucu" id="onayMetin" style="text-align:center"></p><button class="b yesil tam" id="onayEvet">Al</button><button class="b gri tam" data-kapat>Vazgeç</button></div></div>
 
@@ -1016,6 +1042,7 @@ body.lobide #ekranAna{padding-bottom:calc(var(--altH,72px) + 18px)!important}
  <button class="b yesil tam" id="sifreOnay">Gir</button><button class="b gri tam" id="sifreVazgec">Vazgeç</button></div></div>
 <div class="modal" id="ayarModal" hidden><div class="kutu"><h2>Ayarlar</h2>
  <div class="ayarListe" id="ayarListe"></div>
+ <button class="b gri tam" id="ayarYasal">Yasal bilgiler ve sorumlu oyun</button>
  <button class="b gri tam" data-kapat>Kapat</button></div></div>
 <div class="modal" id="girisModal" hidden><div class="kutu girisKutu"><h2 id="girisBaslik">Masaya otur</h2>
  <p class="ipucu" id="girisBilgi"></p>
@@ -1040,7 +1067,7 @@ body.lobide #ekranAna{padding-bottom:calc(var(--altH,72px) + 18px)!important}
  <p class="ipucu"><b>Pas:</b> bahis yokken sırayı geçirirsin. <b>Gör:</b> masadaki bahsi karşılarsın. <b>Artır:</b> bahsi yükseltirsin. <b>Çekil:</b> eli bırakırsın. <b>Hepsi!:</b> bütün fasulyelerini sürersin.</p>
  <p class="ipucu"><b>Pot-Limit Omaha:</b> herkese 4 kapalı kart gelir; elini tam 2'si senin kartlarından, tam 3'ü ortadan olacak şekilde kurarsın. En çok pot kadar artırabilirsin.</p>
  <p class="ipucu"><b>Shootout:</b> üç aşamalı turnuva. Her masada son kalan bir sonraki aşamaya geçer; finalde ilk üç ödül alır.</p>
- <p class="ipucu"><b>Kasa payı:</b> nakit masalarda flop açılan ellerde potun %5'i (en çok 3 büyük kör) kasaya gider; flop açılmadan biten elde kesinti yoktur. Sit &amp; Go girişlerinin %10'u kasada kalır, ödül havuzu kalan %90'dır. Blackjack'te krupiye 17'de durur, blackjack 3:2 öder; kasa avantajı en iyi oyunla bile yaklaşık %0,5–0,7'dir.</p>
+ <p class="ipucu"><b>Masa payı:</b> serbest masalarda flop açılan ellerde potun %5'i (en çok 3 büyük kör) pottan düşülür; flop açılmadan biten elde kesinti yoktur. Sit &amp; Go girişlerinin %10'u oyun payıdır, ödül havuzu kalan %90'dır. Blackjack'te krupiye 17'de durur, blackjack 3:2 öder; krupiye avantajı en iyi oyunla bile yaklaşık %0,5–0,7'dir.</p>
  <h2 style="margin-top:10px">El sıralaması (güçlüden zayıfa)</h2><div id="elSiralari"></div>
  <button class="b yesil tam" data-kapat>Anladım</button></div></div>
 
@@ -1060,7 +1087,7 @@ const NAKIT=[
  {id:'yuksek',ad:'Yüksek Bahis',ik:'🔴',k:1000,b:2000,sv:5,bot:5},
  {id:'vip',ad:'VIP Salonu',ik:'💎',k:10000,b:20000,sv:10,bot:5}];
 const SNG=[{ad:'Bronz Sit & Go',ik:'🥉',g:500,sv:1},{ad:'Gümüş Sit & Go',ik:'🥈',g:2500,sv:3},{ad:'Altın Sit & Go',ik:'🥇',g:10000,sv:8},{ad:'Elmas Sit & Go',ik:'💎',g:50000,sv:15}];
-const HEDIYE=[['cay','Çay',100],['kahve','Kahve',150],['bira','Bira',200],['misir','Patlamış mısır',250],['sosisli','Sosisli',300],['dondurma','Dondurma',350],['kokteyl','Kokteyl',400],['martini','Martini',450],['hamburger','Hamburger',500],['pizza','Pizza',600],['gul','Gül',750],['pasta','Pasta',900],['sarap','Şarap',1000],['biralar','Bira tokuşturma',1200],['kadeh','Kadeh kaldırma',1500],['yonca','Dört yapraklı yonca',2000],['dpasta','Doğum günü pastası',2500],['buket','Çiçek buketi',3000],['ayicik','Oyuncak ayı',4000],['gozluk','Güneş gözlüğü',5000],['silindir','Silindir şapka',6000],['sampanya','Şampanya',7500],['madalya','Altın madalya',10000],['kupa','Kupa',15000],['kese','Para kesesi',25000],['yuzuk','Pırlanta yüzük',40000],['elmas','Elmas',60000],['tac','Taç',100000],['araba','Yarış arabası',250000],['yat','Yat',500000],['ucak','Özel jet',1000000],['ev','Bahçeli villa',2000000],['sato','Şato',3000000],['roket','Roket',5000000],['ada','Özel ada',10000000]];
+const HEDIYE=[['cay','Çay',100],['kahve','Kahve',150],['bira','Bira',200],['misir','Patlamış mısır',250],['sosisli','Sosisli',300],['dondurma','Dondurma',350],['kokteyl','Kokteyl',400],['martini','Martini',450],['hamburger','Hamburger',500],['pizza','Pizza',600],['gul','Gül',750],['pasta','Pasta',900],['sarap','Şarap',1000],['biralar','Bira tokuşturma',1200],['kadeh','Kadeh kaldırma',1500],['yonca','Dört yapraklı yonca',2000],['dpasta','Doğum günü pastası',2500],['buket','Çiçek buketi',3000],['ayicik','Oyuncak ayı',4000],['gozluk','Güneş gözlüğü',5000],['silindir','Silindir şapka',6000],['sampanya','Şampanya',7500],['madalya','Altın madalya',10000],['kupa','Kupa',15000],['kese','Fasulye kesesi',25000],['yuzuk','Pırlanta yüzük',40000],['elmas','Elmas',60000],['tac','Taç',100000],['araba','Yarış arabası',250000],['yat','Yat',500000],['ucak','Özel jet',1000000],['ev','Bahçeli villa',2000000],['sato','Şato',3000000],['roket','Roket',5000000],['ada','Özel ada',10000000]];
 const HD_OK=/^[a-z]{2,12}$/,hdResim=id=>HD_OK.test(id||'')?'<img class="hd" src="a/h/'+id+'.webp" alt="">':'';
 const UNVAN=[[1,'Acemi'],[3,'Hamsi'],[5,'İstavrit'],[8,'Lüfer'],[12,'Palamut'],[17,'Orkinos'],[23,'Kılıçbalığı'],[30,'Köpekbalığı'],[40,'Beyaz Köpekbalığı'],[55,'Masa Kralı']];
 const BASARIM=[
@@ -1191,7 +1218,7 @@ $('hizliArk').onclick=()=>{document.querySelector('[data-sekme=ark]').click();$(
 // ---- masa kurma (Wi-Fi) ----
 const KURKOR=[[10,20,'10/20'],[100,200,'100/200'],[1000,2000,'1K/2K'],[10000,20000,'10K/20K']],KURGIRIS=[500,2500,10000],KURARALIK=[[20,100,'20–100 · kısa'],[20,200,'20–200 · klasik'],[50,250,'50–250 · derin']];let kurOda=-1,kurAralik=1;
 $('kurBtn').onclick=()=>{adGerekli();$('masaAdi').value=v.ad+' masası';$('masaSifre').value='';if(kurOda>=0){const o=NAKIT[kurOda],ix=KURKOR.findIndex(x=>x[1]===o.b);if(ix>=0)kor=ix;kurOda=-1}kurHiz=v.hiz||0;const ciz=()=>{
- secimCiz($('turSecim'),['Nakit masa','Sit & Go'],turTip,i=>{turTip=i;ciz()});$('korAlan').hidden=turTip===1;$('girisAlan').hidden=turTip===0;
+ secimCiz($('turSecim'),['Serbest masa','Sit & Go'],turTip,i=>{turTip=i;ciz()});$('korAlan').hidden=turTip===1;$('girisAlan').hidden=turTip===0;
  secimCiz($('korSecim'),KURKOR.map(x=>x[2]),kor,i=>kor=i);secimCiz($('girisSecim'),KURGIRIS.map(kisa),gSec,i=>gSec=i);
  secimCiz($('hizSecim'),['Normal · 15 sn','⚡ Hızlı · 8 sn'],kurHiz,i=>{kurHiz=i;v.hiz=i;kaydet()});$('aralikAlan').hidden=turTip===1;secimCiz($('aralikSecim'),KURARALIK.map(x=>x[2]),kurAralik,i=>kurAralik=i);$('oyunAlan').hidden=turTip===1;
  secimCiz($('oyunSecim'),["Texas Hold'em",'Pot-Limit Omaha'],kurOyun,i=>kurOyun=i);const KSL=turTip===1?[6,9]:[2,3,5,6,9];if(!KSL.includes(kurKoltuk))kurKoltuk=6;secimCiz($('koltukSecim'),KSL.map(n=>n===2?'2 · Heads-up':n+' kişilik'),KSL.indexOf(kurKoltuk),i=>{kurKoltuk=KSL[i];ciz()});
@@ -1432,11 +1459,48 @@ if(!K){$('uygulamaLobi').hidden=true;$('uygulamaLobi2').hidden=true;$('tarayiciS
  $('tarayiciOtur').onclick=()=>{adGerekli();girisAc()}}
 if(v.bjMasa){v.cuzdan+=v.bjMasa.y||0;v.bjMasa=null;kaydet()}
 if(v.oturum){const o=v.oturum;if(K&&o.ev){v.cuzdan+=o.yigin;v.oturum=null;kaydet()}else{sunucu=o.sunucu;tok=o.t;evSahibi=false}}
-if(!v.ad){avatarCiz();$('profilModal').hidden=false}
+ilkAcilis();
 // ---- onay penceresi ve hediyelik ----
 let onayFn=null;
 function onay(resim,baslik,metin,dugme,fn){$('onayResim').innerHTML=resim;$('onayBaslik').textContent=baslik;$('onayMetin').textContent=metin;$('onayEvet').textContent=dugme;onayFn=fn;$('onayModal').hidden=false}
 $('onayEvet').onclick=()=>{$('onayModal').hidden=true;const f=onayFn;onayFn=null;f&&f()};
+// ---- yasal bilgiler, yaş onayı, mola hatırlatıcısı ----
+const YASAL={
+ oyun:['Oyun hakkında',`<p><b>Nostalgic Texas Hold'em yalnızca eğlence amaçlı bir kart oyunudur.</b> Gerçek parayla oynanmaz ve gerçek para, mal ya da ödül kazandırmaz.</p>
+<p><b>Fasulye</b> oyun içi puandır. Satın alınamaz, satılamaz, başka bir oyuncuya devredilemez; paraya, hediye çekine, kripto varlığa ya da herhangi bir ödüle çevrilemez. Fasulye yalnızca oynayarak, günlük hediye ve seviye ödülleriyle bedava kazanılır.</p>
+<p>Oyundaki masa payı, Sit &amp; Go oyun payı ve krupiye avantajı yalnızca fasulye ekonomisini dengelemek içindir; hiçbir şekilde gerçek bir ücret değildir.</p>
+<p>Bu oyunda kazanmak, gerçek parayla oynanan şans oyunlarında kazanacağın anlamına gelmez.</p>
+<p>Oyunda reklam yoktur ve oyun, gerçek parayla oynanan hiçbir siteye ya da uygulamaya yönlendirmez.</p>
+<p>18 yaş ve üzeri içindir.</p>`],
+ kosul:['Kullanım koşulları',`<p>Oyunu kullanarak bu koşulları kabul etmiş olursun.</p>
+<p><b>1. Eğlence amacı.</b> Oyun yalnızca eğlence içindir ve olduğu gibi sunulur. Fasulye bakiyesi sana bir alacak, mülkiyet hakkı ya da maddi değer sağlamaz.</p>
+<p><b>2. Fasulye ticareti yasaktır.</b> Fasulyeyi ya da fasulyeli bir cihazı/profili para veya başka bir değer karşılığında alıp satmak, bunu teklif etmek ya da aracılık etmek yasaktır.</p>
+<p><b>3. Yaş.</b> Oyun 18 yaş ve üzeri içindir.</p>
+<p><b>4. Kayıp.</b> Fasulye ve ilerleme cihazında tutulur; uygulama silinirse ya da cihaz değişirse geri getirilemeyebilir.</p>
+<p><b>5. Davranış.</b> Sohbette hakaret, taciz ve yasa dışı içerik yasaktır. Hile yapmak veya oyunu değiştirerek başkalarının oyununu bozmak yasaktır.</p>
+<p><b>6. Fikri haklar.</b> Oyunun adı, logosu ve görselleri Vardan Studios'a aittir. Kullanılan yazı tipleri ve ses efektlerinin lisansları oyun dosyalarında belirtilmiştir.</p>
+<p><b>7. Değişiklik.</b> Vardan Studios oyunu ve bu koşulları güncelleyebilir; güncel metin her zaman bu ekrandadır.</p>`],
+ gizlilik:['Gizlilik',`<p><b>Hesap açman gerekmez ve kişisel verilerin bize gönderilmez.</b></p>
+<p>Adın, avatarın ya da seçtiğin fotoğraf, fasulye bakiyen, seviyen ve ayarların yalnızca kendi cihazında saklanır. Uygulamayı silince bunlar da silinir.</p>
+<p><b>Arkadaşlarla oyna:</b> Aynı Wi-Fi ağındaki bir masaya katıldığında adın, avatarın ve masadaki hamlelerin yalnızca o masadaki oyunculara iletilir; internete gönderilmez.</p>
+<p>Oyunda reklam, analiz, takip ya da üçüncü taraf hizmeti yoktur.</p>
+<p>Fotoğraf seçtiğinde fotoğraf yalnızca avatar yapmak için cihazında küçültülür.</p>
+<p>Soruların için: Vardan Studios · vardan.systems</p>`],
+ sorumlu:['Sorumlu oyun',`<p>Oyun eğlenceli kalsın diye:</p>
+<ul><li>Her saat başı sana kısa bir mola hatırlatması gösterilir.</li><li>Oyunu uyku, iş ya da aile zamanından çalmadan oyna.</li><li>Cihazını kullanan çocuklar için telefonun ebeveyn denetimlerini aç.</li></ul>
+<p><b>Gerçek parayla kumar oynama isteğin kontrol edilemez hale geldiyse yalnız değilsin.</b> Yeşilay Danışmanlık Merkezi (YEDAM) ücretsiz ve gizli destek verir: <b>115 YEDAM Danışma Hattı</b> · yedam.org.tr</p>`]};
+let bilgiSec='oyun';
+function bilgiAc(k){bilgiSec=k||bilgiSec;const ks=Object.keys(YASAL);secimCiz($('bilgiSekme'),ks.map(x=>YASAL[x][0]),ks.indexOf(bilgiSec),i=>bilgiAc(ks[i]));$('bilgiMetin').innerHTML=YASAL[bilgiSec][1];$('bilgiModal').hidden=false}
+$('yasalLink').onclick=e=>{e.preventDefault();bilgiAc('oyun')};
+$('ayarYasal').onclick=()=>{$('ayarModal').hidden=true;bilgiAc('oyun')};
+document.querySelectorAll('[data-yasal]').forEach(a=>a.onclick=e=>{e.preventDefault();bilgiAc(a.dataset.yasal)});
+$('yasalKutu').onchange=()=>$('yasalTamam').disabled=!$('yasalKutu').checked;
+$('yasalKucuk').onclick=()=>{$('yasalUyari').hidden=false;$('yasalKutu').checked=false;$('yasalTamam').disabled=true};
+$('yasalTamam').onclick=()=>{if(!$('yasalKutu').checked)return;v.yasal={s:1,t:Date.now()};kaydet();$('yasalModal').hidden=true;ilkAcilis()};
+function ilkAcilis(){if(!v.yasal||v.yasal.s!==1){$('yasalModal').hidden=false;return}if(!v.ad){avatarCiz();$('profilModal').hidden=false}}
+let molaDk=0;
+setInterval(()=>{if(document.hidden||!v.yasal)return;molaDk++;if(molaDk%60===0)onay('<img src="a/ik3/hediyelik.webp" alt="" style="width:72px">',molaDk/60+' saattir oynuyorsun','Kısa bir mola vermeye ne dersin? Su iç, biraz dolaş; masa seni bekler.','Devam et',()=>{})},60000);
+
 function dukkanCiz(){const g=$('dIzgara');g.innerHTML='';const s=HEDIYE.find(h=>h[0]===v.hediyem);
  $('dNot').innerHTML=(s?'Masada yanında görünen: <b>'+esc(s[1])+'</b> · ':'')+'Cüzdanında <b>'+tamSayi(v.cuzdan)+'</b> fasulye var';
  HEDIYE.forEach(([id,ad,f])=>{const sende=id===v.hediyem,b=document.createElement('button');b.className='dKart'+(sende?' sec':'');
