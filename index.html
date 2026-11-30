@@ -837,6 +837,23 @@ body{background:#0d0705!important;color:var(--krem)}
  body.masada .sohbet .satirlar{max-height:40px;font-size:12px}
  body.masada .sohbet .yaz input{min-height:34px}
 }
+/* 1.19 kısa dikey ekran (Safari araç çubukları, küçük iPhone): masaya daha çok yer */
+@media (orientation:portrait) and (max-height:800px){
+ body.masada #ekranMasa{position:fixed}
+ body.masada .evpanel{position:absolute;right:4px;top:44px;z-index:8;margin:0!important;padding:0!important;background:none!important;border:0!important;width:auto}
+ body.masada .evpanel,body.masada .evpanel>*{display:flex!important;flex-direction:column!important;gap:4px;align-items:flex-end}
+ body.masada .evpanel[hidden]{display:none!important}
+ body.masada .evpanel .b{min-height:26px!important;width:58px;padding:0 4px!important;font-size:12px!important;margin:0!important}
+ body.masada .salon{container-type:size;padding:2px 4px 24px!important}
+ body.masada .masa{width:min(100cqw,94cqh)!important;height:100cqh!important;aspect-ratio:auto!important;max-width:100%!important}
+ body.masada .sohbetAc{display:inline-block;background:none;border:0;color:#ffd54a;font:600 13px 'Oswald',sans-serif;padding:2px 4px;cursor:pointer}
+ body.masada .sohbet{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:2px 8px!important}
+ body.masada .sohbet .satirlar{max-height:20px;overflow:hidden;flex:1;min-width:0;font-size:12px}
+ body.masada .sohbet .yaz{flex-basis:100%}
+ body.masada .sohbet.kapali .yaz{display:none}
+ body.masada .sohbet.kapali .satirlar{display:block}
+ body.masada .hamleler{padding:4px 8px!important}
+}
 /* lobi içeriği alt çubuğun arkasında kalmasın */
 body.lobide #ekranAna{padding-bottom:calc(var(--altH,72px) + 18px)!important}
 .ik3{width:30px;height:30px;object-fit:contain;display:inline-block;vertical-align:middle;filter:drop-shadow(0 2px 3px #000b)}
