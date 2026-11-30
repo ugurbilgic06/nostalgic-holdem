@@ -16,6 +16,8 @@
   const HEDIYE_ID = ['cay','kahve','bira','misir','sosisli','dondurma','kokteyl','martini','hamburger','pizza','gul','pasta','sarap','biralar','kadeh','yonca','dpasta','buket','ayicik','gozluk','silindir','sampanya','madalya','kupa','kese','yuzuk','elmas','tac','araba','yat','ucak','ev','sato','roket','ada'];
   const HEDIYE_AD = ['Çay','Kahve','Bira','Patlamış mısır','Sosisli','Dondurma','Kokteyl','Martini','Hamburger','Pizza','Gül','Pasta','Şarap','Bira tokuşturma','Kadeh kaldırma','Dört yapraklı yonca','Doğum günü pastası','Çiçek buketi','Oyuncak ayı','Güneş gözlüğü','Silindir şapka','Şampanya','Altın madalya','Kupa','Fasulye kesesi','Pırlanta yüzük','Elmas','Taç','Yarış arabası','Yat','Özel jet','Bahçeli villa','Şato','Roket','Özel ada'];
   const hediyeNo = e => HEDIYE_ID.indexOf(e);
+  const ON_FLOP = new Map();
+  const STIL = [[-0.06, 0.35, 0.02, 0.06], [-0.02, 0.75, 0.06, 0.03], [0.05, 0.80, 0.12, 0.00], [0.08, 0.25, 0.03, -0.03]];
 
   // ---- güvenli rastgele (SecureRandom karşılığı) ----
   const kripto = G.crypto && G.crypto.getRandomValues ? G.crypto : null;
@@ -90,6 +92,41 @@
       }
     return en;
   }
+  function kentUst(m) {
+    for (let ust = 14; ust >= 6; ust--) { const b = 0x1F << (ust - 4); if ((m & b) === b) return ust; }
+    const teker = (1 << 14) | (1 << 2) | (1 << 3) | (1 << 4) | (1 << 5);
+    return (m & teker) === teker ? 5 : 0;
+  }
+  // Hızlı 7 kart değerlendirme (simülasyon için); enIyi(c,7) ile aynı puanı verir.
+  function hizli7(c) {
+    const say = new Array(15).fill(0), renkSay = [0, 0, 0, 0], renkMaske = [0, 0, 0, 0];
+    let maske = 0;
+    for (let i = 0; i < 7; i++) { const r = c[i] % 13 + 2, s = Math.floor(c[i] / 13); say[r]++; renkSay[s]++; renkMaske[s] |= 1 << r; maske |= 1 << r; }
+    for (let s = 0; s < 4; s++) if (renkSay[s] >= 5) {
+      const k = kentUst(renkMaske[s]);
+      if (k > 0) return (8 * 15 + k) * 50625;
+      let v = 5, n = 0;
+      for (let r = 14; r >= 2 && n < 5; r--) if (renkMaske[s] & (1 << r)) { v = v * 15 + r; n++; }
+      return v;
+    }
+    let dort = 0, uc1 = 0, uc2 = 0, ci1 = 0, ci2 = 0;
+    for (let r = 14; r >= 2; r--) {
+      if (say[r] === 4) dort = r;
+      else if (say[r] === 3) { if (!uc1) uc1 = r; else if (!uc2) uc2 = r; }
+      else if (say[r] === 2) { if (!ci1) ci1 = r; else if (!ci2) ci2 = r; }
+    }
+    if (dort) { let kk = 0; for (let r = 14; r >= 2; r--) if (r !== dort && say[r]) { kk = r; break; } return (((7 * 15 + dort) * 15 + kk) * 15) * 225; }
+    if (uc1 && (uc2 || ci1)) return (((6 * 15 + uc1) * 15 + Math.max(uc2, ci1)) * 15) * 225;
+    const k = kentUst(maske);
+    if (k) return (4 * 15 + k) * 50625;
+    const ust = [0, 0, 0]; let n = 0;
+    if (uc1) { for (let r = 14; r >= 2 && n < 2; r--) if (r !== uc1 && say[r]) ust[n++] = r; return (((3 * 15 + uc1) * 15 + ust[0]) * 15 + ust[1]) * 225; }
+    if (ci2) { let kk = 0; for (let r = 14; r >= 2; r--) if (r !== ci1 && r !== ci2 && say[r]) { kk = r; break; } return (((2 * 15 + ci1) * 15 + ci2) * 15 + kk) * 225; }
+    if (ci1) { for (let r = 14; r >= 2 && n < 3; r--) if (r !== ci1 && say[r]) ust[n++] = r; return ((((15 + ci1) * 15 + ust[0]) * 15 + ust[1]) * 15 + ust[2]) * 15; }
+    let v = 0;
+    for (let r = 14; r >= 2 && n < 5; r--) if (say[r]) { v = v * 15 + r; n++; }
+    return v;
+  }
   function omahaEnIyi(el, orta, ortaSay) {
     const b = [0, 0, 0, 0, 0]; let en = 0;
     for (let a = 0; a < 4; a++) for (let c = a + 1; c < 4; c++)
@@ -126,7 +163,7 @@
   function yeniOyuncu() {
     return {ad: '', avatar: '', token: '', bot: false, ayrilacak: false, uzakta: false, yigin: 0, buTur: 0, toplam: 0, kazandi: 0,
       katildi: false, cekildi: false, hepsi: false, hareketEtti: false, goster: false, kart: [0, 0, 0, 0], sonHamle: '', elAdi: '',
-      zamanAsimi: 0, sv: 1, derece: 0, gorulme: 0, odul: 0, girisUcret: 0, elendi: false, hediye: ''};
+      zamanAsimi: 0, sv: 1, derece: 0, gorulme: 0, odul: 0, girisUcret: 0, elendi: false, hediye: '', stil: 0};
   }
 
   class Motor {
@@ -252,6 +289,7 @@
         if (this.turnuva && this.tBasladi) return false;
         b.yigin = this.turnuva ? T_YIGIN : this.buyuk * 100;
         b.sv = 3 + rnd.nextInt(35);
+        b.stil = rnd.nextInt(4);
         if (this.turnuva) { b.girisUcret = this.tGiris; this.tHavuz += this.tGiris; }
         b.token = 'bot' + this.botSayac;
         k[i] = b;
@@ -667,64 +705,84 @@
       if (rnd.nextDouble() < 0.12) ms += 2000 + rnd.nextInt(2500);
       return Math.floor(ms * this.botHiz * ZAMAN.TEST_CARPAN);
     }
+    // ---------- bot zekâsı (1.20): Monte Carlo el gücü + kişilik (Motor.java ile aynı) ----------
+    canliRakip(p) {
+      let n = 0;
+      for (const o of this.k) if (o && o !== p && o.katildi && !o.cekildi) n++;
+      return Math.max(1, n);
+    }
+    esitlik(p, rakip, tur) {
+      const ks = this.kartSay, kul = new Array(52).fill(false);
+      for (let i = 0; i < ks; i++) kul[p.kart[i]] = true;
+      for (let i = 0; i < this.masaSay; i++) kul[this.masa[i]] = true;
+      const deste = [];
+      for (let c = 0; c < 52; c++) if (!kul[c]) deste.push(c);
+      const n = deste.length, eksik = 5 - this.masaSay;
+      let gerek = eksik + rakip * ks;
+      if (gerek > n) { rakip = Math.max(1, Math.floor((n - eksik) / ks)); gerek = eksik + rakip * ks; }
+      const tahta = [0, 0, 0, 0, 0], yedi = [0, 0, 0, 0, 0, 0, 0], el = [0, 0, 0, 0];
+      let toplam = 0;
+      for (let it = 0; it < tur; it++) {
+        for (let i = 0; i < gerek; i++) { const j = i + Math.floor(Math.random() * (n - i)); const x = deste[i]; deste[i] = deste[j]; deste[j] = x; }
+        for (let i = 0; i < this.masaSay; i++) tahta[i] = this.masa[i];
+        for (let i = 0; i < eksik; i++) tahta[this.masaSay + i] = deste[i];
+        const ben = this.skorla(p.kart, tahta, yedi);
+        let enIyiRakip = 0, esit = 0;
+        for (let r = 0; r < rakip; r++) {
+          for (let i = 0; i < ks; i++) el[i] = deste[eksik + r * ks + i];
+          const sk = this.skorla(el, tahta, yedi);
+          if (sk > enIyiRakip) { enIyiRakip = sk; esit = 0; }
+          if (sk === enIyiRakip) esit++;
+        }
+        if (ben > enIyiRakip) toplam += 1;
+        else if (ben === enIyiRakip) toplam += 1 / (esit + 1);
+      }
+      return toplam / tur;
+    }
+    elGucu(p, rakip) {
+      if (!this.omaha && this.masaSay === 0) {
+        const a = p.kart[0] % 13, b = p.kart[1] % 13, yuk = Math.max(a, b), dus = Math.min(a, b);
+        const sinif = yuk * 13 + dus + (a !== b && Math.floor(p.kart[0] / 13) === Math.floor(p.kart[1] / 13) ? 169 : 0);
+        const anahtar = sinif * 10 + rakip;
+        let d = ON_FLOP.get(anahtar);
+        if (d === undefined) { d = this.esitlik(p, rakip, 600); ON_FLOP.set(anahtar, d); }
+        return d;
+      }
+      return this.esitlik(p, rakip, this.omaha ? 70 : Math.max(120, Math.floor(600 / (rakip + 1))));
+    }
+    skorla(el, tahta, yedi) {
+      if (this.omaha) return omahaEnIyi(el, tahta, 5);
+      yedi[0] = el[0]; yedi[1] = el[1];
+      for (let i = 0; i < 5; i++) yedi[2 + i] = tahta[i];
+      return hizli7(yedi);
+    }
     botKarar(p) {
       const borc = this.enYuksek - p.buTur;
       let pot = 0;
       for (const o of this.k) if (o) pot += o.toplam;
-      const guc = this.botGucu(p);
+      const rakip = this.canliRakip(p), st = STIL[p.stil || 0];
+      const e = this.elGucu(p, Math.min(rakip, 6));
+      const algi = e + st[0] + (rnd.nextDouble() - 0.5) * 0.08;
+      const adil = 1 / (rakip + 1), deger = algi - adil;
       const oran = borc === 0 ? 0 : borc / (pot + borc);
       const r = rnd.nextDouble();
-      if (guc > 0.78 && r < 0.75 || guc > 0.55 && borc === 0 && r < 0.3 || borc === 0 && r < 0.07) {
-        const boy = Math.max(this.buyuk, Math.floor(pot * (0.5 + rnd.nextDouble() * 0.6)));
-        let hedef = (this.enYuksek === 0 ? 0 : this.enYuksek) + boy;
-        if (guc > 0.95 && r < 0.3) hedef = p.buTur + p.yigin;
-        this.botTur = 'raise'; this.botHedef = hedef;
-      } else if (borc === 0) {
-        this.botTur = 'check'; this.botHedef = 0;
-      } else if (guc > oran + 0.08 || borc <= this.buyuk && r < 0.45 || r < 0.06) {
-        this.botTur = 'call'; this.botHedef = 0;
-      } else {
-        this.botTur = 'fold'; this.botHedef = 0;
+      const buyukBahis = Math.floor(pot * (0.55 + rnd.nextDouble() * 0.45));
+      if (borc === 0) {
+        if (deger > 0.12 && r < st[1] + 0.2) { this.yukselt(p, buyukBahis, e); return; }
+        if (this.sokak > 0 && r < st[2] * (rakip <= 2 ? 1.5 : 0.6)) { this.yukselt(p, Math.floor(pot * (0.45 + rnd.nextDouble() * 0.25)), 0); return; }
+        this.botTur = 'check'; this.botHedef = 0; return;
       }
+      if (deger > 0.25 && r < st[1]) { this.yukselt(p, Math.max(this.sonArtis, buyukBahis), e); return; }
+      const pay = st[3] + (borc > p.yigin / 2 ? 0.08 : 0);
+      if (algi >= oran + pay) { this.botTur = 'call'; this.botHedef = 0; return; }
+      if (this.masaSay === 0 && borc <= this.buyuk && algi > adil - 0.08 && st[0] > 0) { this.botTur = 'call'; this.botHedef = 0; return; }
+      if (this.sokak >= 1 && rakip === 1 && r < st[2] * 0.5) { this.yukselt(p, Math.max(this.sonArtis, buyukBahis), 0); return; }
+      this.botTur = 'fold'; this.botHedef = 0;
     }
-    botGucu(p) {
-      if (this.omaha) return this.omahaGucu(p);
-      const a = p.kart[0] % 13, b = p.kart[1] % 13;
-      if (this.masaSay === 0) {
-        const yuk = Math.max(a, b), dus = Math.min(a, b);
-        let g = (yuk + dus) / 24.0 * 0.55;
-        if (a === b) g = 0.55 + a / 12.0 * 0.45;
-        if (Math.floor(p.kart[0] / 13) === Math.floor(p.kart[1] / 13)) g += 0.06;
-        if (yuk - dus === 1) g += 0.04;
-        return Math.min(1, g);
-      }
-      const eller = [p.kart[0], p.kart[1]].concat(this.masa.slice(0, this.masaSay));
-      const kat = kategori(eller, eller.length), masaKat = kategori(this.masa, this.masaSay);
-      const tablo = [0.14, 0.45, 0.64, 0.74, 0.82, 0.86, 0.93, 0.98, 1.0];
-      let g = tablo[kat];
-      if (kat <= masaKat) g = 0.2;
-      if (kat === 1 && Math.max(a, b) >= 10) g += 0.08;
-      return g;
-    }
-    omahaGucu(p) {
-      if (this.masaSay === 0) {
-        let en = 0;
-        for (let x = 0; x < 4; x++) for (let y = x + 1; y < 4; y++) {
-          const a = p.kart[x] % 13, b = p.kart[y] % 13, yuk = Math.max(a, b), dus = Math.min(a, b);
-          let g = (yuk + dus) / 24.0 * 0.5;
-          if (a === b) g = 0.5 + a / 12.0 * 0.4;
-          if (Math.floor(p.kart[x] / 13) === Math.floor(p.kart[y] / 13)) g += 0.07;
-          if (yuk - dus <= 2) g += 0.04;
-          en = Math.max(en, g);
-        }
-        return Math.min(1, en - 0.04);
-      }
-      const kat = Math.floor(omahaEnIyi(p.kart, this.masa, this.masaSay) / TABAN);
-      const masaKat = kategori(this.masa, this.masaSay);
-      const tablo = [0.08, 0.3, 0.5, 0.64, 0.74, 0.8, 0.9, 0.97, 1.0];
-      let g = tablo[kat];
-      if (kat <= masaKat) g = 0.15;
-      return g;
+    yukselt(p, boy, e) {
+      let hedef = this.enYuksek + Math.max(this.buyuk, boy);
+      if (e > 0.85 && rnd.nextDouble() < 0.35) hedef = p.buTur + p.yigin;
+      this.botTur = 'raise'; this.botHedef = hedef;
     }
 
     // ---------- görünüm ----------
@@ -884,7 +942,7 @@
     setTimeout(() => G.__aramaCevap && G.__aramaCevap(id, ''), 1200);
   }
 
-  G.YerelMotor = {Motor, yanitla, skor5, enIyi, omahaEnIyi, kategori, elAdi, ZAMAN, rnd};
+  G.YerelMotor = {Motor, yanitla, skor5, enIyi, hizli7, omahaEnIyi, kategori, elAdi, ZAMAN, rnd};
   const yerelMod = !G.Kopru && (G.location.protocol !== 'http:' || /[?&]yerel=1\b/.test(G.location.search));
   if (yerelMod) {
     G.Kopru = {masaKur: (a, b, c, d, e, f) => masaKur2(a, b, c, d, e, f, ''), masaKur2, masaKapat, istek, ara, yerel: true};
