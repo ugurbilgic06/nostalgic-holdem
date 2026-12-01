@@ -16,6 +16,15 @@
     {s: '.bjKrupiye', b: 'Krupiye', m: 'Krupiyenin bir kartı kapalıdır. Krupiye 16 ve altında kart çeker, 17 ve üstünde durur.'},
     {s: '#bjEller', b: 'Senin elin', m: 'Amaç 21\'i geçmeden krupiyeden yükseğe çıkmak. Sıra sende iken <b>Kart çek</b>, <b>Dur</b>, <b>İkiye katla</b> ya da <b>Böl</b> seçersin. Karar süren 15 saniye; dolarsa <b>Dur</b> sayılır.'},
     {s: null, b: 'Ödemeler', m: 'Kazanırsan bahsinin 1 katı, ilk iki kartta 21 (Blackjack) yaparsan 1,5 katı kazanırsın. Berabere biterse bahsin geri döner. Ayrıntılar lobideki <b>Kurallar</b>\'da.'}];
+  const OZEL = {
+    slot: [
+      {s: '#slotIzgara', b: 'Makaralar', m: 'Her makinenin kuralı farklı: çizgiler, yollar, kümeler ya da her yerde ödeme. Kuralları ve ödemeleri <b>Bilgi</b> düğmesinde bulursun.'},
+      {s: '.slotBahis', b: 'Bahsin', m: '− ve + ile toplam bahsini seç. Daha yüksek bahisler seviye atladıkça açılır.'},
+      {s: '#slotCevir', b: 'Çevir', m: '<b>ÇEVİR</b> bir kez çevirir, <b>Oto ×10</b> art arda 10 kez. Bedava çevirme ve bonuslar kendiliğinden oynanır.'}],
+    rulet: [
+      {s: '#rlCipler', b: 'Fişini seç', m: 'Önce koymak istediğin fişe dokun.'},
+      {s: '#rlTahta', b: 'Bahsini koy', m: 'Tahtada bir sayıya (35\'e 1), düzineye ya da sütuna (2\'ye 1), kırmızı/siyah, tek/çift ya da 1–18/19–36\'ya (1\'e 1) dokun. Aynı yere tekrar dokunursan fiş eklenir.'},
+      {s: '#rlCevir', b: 'Çevir', m: '<b>ÇEVİR</b>\'e bas, bilye bir cebe düşsün. <b>Tekrarla</b> son bahislerini yeniden koyar. Kurallar ve ödemeler <b>Kurallar</b> düğmesinde.'}]};
   let adimlar = null, i = 0, anahtar = '', kok = null, zaman = 0, siraGosterildi = false;
   function kur() {
     if (kok) return;
@@ -91,6 +100,7 @@
   }
   function bj() { if (!adimlar && !(v.rehber && v.rehber.bj)) setTimeout(() => baslat(BJR, 'bj'), 500); }
   function cik() { if (adimlar) bitir(true); }
+  function ozel(k) { if (!adimlar && OZEL[k] && !(v.rehber && v.rehber[k])) setTimeout(() => baslat(OZEL[k], k), 400); }
   function sifirla() { v.rehber = {}; kaydet(); }
-  window.Rehber = {masa, bj, cik, acik, sifirla};
+  window.Rehber = {masa, bj, ozel, cik, acik, sifirla};
 })();

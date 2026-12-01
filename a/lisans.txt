@@ -1,6 +1,6 @@
 Vardan Poker — üçüncü taraf varlıkların lisansları
 
-1) Hediye, avatar ve krupiye görselleri: Microsoft Fluent Emoji (https://github.com/microsoft/fluentui-emoji)
+1) Hediye, avatar, krupiye görselleri ve slot sembolleri: Microsoft Fluent Emoji (https://github.com/microsoft/fluentui-emoji)
 
     MIT License
 
