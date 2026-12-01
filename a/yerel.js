@@ -7,7 +7,7 @@
   const KOLTUK_MAX = 9, RAKE_YUZDE = 5, RAKE_TAVAN_BB = 3, SNG_KASA_YUZDE = 10;
   const ZAMAN = {INSAN_NORMAL: 15000, INSAN_HIZLI: 8000, KOSU_ARA: 1600, KART_ARA: 140, DAGITIM_ARA: 500,
     TOPLAMA_ARA: 800, FLOP_ARA: 1200, SOKAK_ARA: 800, EL_ARASI_GOSTER: 5500, EL_ARASI_KISA: 3500, KOPMA: 20000, TEST_CARPAN: 1};
-  const BOT_ADLARI = ['Selin', 'Kemal', 'Rıza', 'Leyla', 'Ece', 'Mert', 'Tayfun', 'Cem'];
+  const BOT_ADLARI = (window.DIL && DIL.adlar && DIL.adlar.bot) || ['Selin', 'Kemal', 'Rıza', 'Leyla', 'Ece', 'Mert', 'Tayfun', 'Cem'];
   const BOT_AVATAR = ['p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08'];
   const EL_ADI = ['Yüksek Kart', 'Per', 'Döper', 'Üçlü', 'Kent', 'Renk', 'Ful', 'Kare', 'Sıralı Renk'];
   const T_KOR = [[10, 20], [15, 30], [25, 50], [50, 100], [75, 150], [100, 200], [150, 300],

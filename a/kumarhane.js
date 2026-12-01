@@ -3,7 +3,8 @@
  * KUMARHANE_ACIK=false yapılırsa iki oyun lobiden kalkar (ör. Türkiye/BAE yayını için). */
 (function () {
   'use strict';
-  const KUMARHANE_ACIK = true;
+  // 1.24: Türkiye ve BAE'de (SIM/ağ/sistem bölgesi ya da saat dilimi) kapalı — bkz. a/reklam.js
+  const KUMARHANE_ACIK = !(window.Ulke && window.Ulke.kisitli);
   const rnd = n => { // kriptografik, eşit dağılımlı 0..n-1
     try { const a = new Uint32Array(1), sinir = Math.floor(4294967296 / n) * n; do { crypto.getRandomValues(a); } while (a[0] >= sinir); return a[0] % n; }
     catch (e) { return Math.floor(Math.random() * n); }
@@ -492,6 +493,7 @@
   function kur() {
     if (!$('ekranSlot')) return;
     document.querySelectorAll('[data-mod="slot"],[data-mod="rulet"]').forEach(b => { b.hidden = !KUMARHANE_ACIK; });
+    if (!KUMARHANE_ACIK) document.body.classList.add('kumarhaneYok');
     if (!KUMARHANE_ACIK) return;
     $('slotBtn').onclick = () => { cal('pas', 0, .4); slotSalonAc(); };
     $('ruletBtn').onclick = () => { cal('pas', 0, .4); ruletAc(); };
