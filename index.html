@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="a/ikon-180.png"><link rel="icon" href="a/ikon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Nostalgic"><meta name="theme-color" content="#120804">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' http:; manifest-src 'self'; worker-src 'self'; img-src data: 'self'; font-src 'self'; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' http: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; manifest-src 'self'; worker-src 'self'; img-src data: 'self'; font-src 'self'; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#2d4373">
 <title>Nostalgic Texas Hold'em</title>
 <style>
@@ -878,6 +878,16 @@ body.lobide #ekranAna{padding-bottom:calc(var(--altH,72px) + 18px)!important}
 .modal .kutu.yasalKutu{max-width:440px}.modal .kutu.bilgiKutu{max-width:560px}.yasalLogo{display:block;width:min(220px,60%);margin:0 auto 2px}
 .yasalKutu h2{text-align:center;margin:4px 0 6px}
 .yasalMadde{margin:0 0 10px;padding-left:18px;color:#efe2c4;font-size:14px;line-height:1.45}.yasalMadde li{margin:5px 0}
+#bilgiModal{z-index:60}#secimModal{z-index:55}#onayModal{z-index:58}
+#hesapAlan{margin:10px 0 8px;display:grid;gap:8px}#hesapAlan[hidden]{display:none}
+.hesapKutu{display:grid;gap:3px;padding:10px 12px;border-radius:10px;background:#0006;border:1px solid #b8862b66;font-size:13px;line-height:1.35}.hesapKutu b{font-size:15px;color:var(--altin,#f2c94c)}.hesapKutu span{color:var(--kremS,#d8c9a8)}
+.hesapDug{display:flex;gap:8px}.hesapDug .b{flex:1;margin:0}
+.hesapSilLink{background:none;border:0;color:#e8a0a0;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px;justify-self:center;display:block;margin:2px auto}
+.hsEt{display:grid;gap:4px;font-size:13px;margin:0 0 8px;color:var(--kremS,#d8c9a8)}
+input[type=email],input[type=password]{font:inherit;padding:9px;width:100%;background:#0c0603;color:var(--krem,#f5e6c8);border:1px solid #7a5520;border-radius:10px}
+.hsHata{min-height:18px;margin:4px 0;font-size:13px;color:#ffb4a8}.hsHata.ok{color:#9be29b}.secimMetin{white-space:pre-line;font-size:14px;line-height:1.45}
+#hesapSekme{display:flex;gap:6px;margin-bottom:10px}#hesapSekme .b{flex:1;margin:0}
+.yasalOnay a{color:#f2c94c}
 .yasalOnay{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;background:#0006;border:1px solid #b8862b66;color:#fff;font-size:14px;margin-bottom:8px;cursor:pointer}
 .yasalOnay input{width:22px;height:22px;flex:none;accent-color:#2f9e44;margin:0}
 .yasalAlt{text-align:center}.yasalAlt a,.lobi footer a{color:#f2c14e}
@@ -1116,7 +1126,20 @@ body[data-arka=siyah] .k.arka{background-image:url(a/arka_siyah.webp)!important;
 <div class="modal" id="profilModal" hidden><div class="kutu"><h2>Profilin</h2>
  <input type="text" id="adGir" maxlength="16" placeholder="Adın">
  <div class="avatarlar" id="avatarlar"></div>
+ <div id="hesapAlan" hidden></div>
  <button class="b yesil tam" data-kapat>Tamam</button></div></div>
+<div class="modal" id="hesapModal" hidden><div class="kutu hesapModalKutu"><h2>Hesabın</h2>
+ <div class="secim" id="hesapSekme"></div>
+ <label class="hsEt">E-posta<input type="email" id="hsEposta" autocomplete="email" inputmode="email" maxlength="120"></label>
+ <label class="hsEt">Şifre<input type="password" id="hsSifre" autocomplete="current-password" maxlength="64" placeholder="En az 6 karakter"></label>
+ <label class="hsEt" id="hsKadSatir">Kullanıcı adı<input type="text" id="hsKad" maxlength="16" autocomplete="username" placeholder="Masada görünecek ad"></label>
+ <label class="yasalOnay" id="hsOnaySatir"><input type="checkbox" id="hsOnay"><span>E-postamın, kullanıcı adımın ve oyun ilerlememin bulutta (Google Firebase, yurt dışı sunucular) saklanmasına onay veriyorum. <a href="#" id="hsGizlilik">Gizlilik</a></span></label>
+ <p class="hsHata" id="hsHata" role="alert"></p>
+ <button class="b sari tam" id="hsGonder">Giriş yap</button>
+ <button class="hesapSilLink" id="hsUnut">Şifremi unuttum</button>
+ <button class="b gri tam" data-kapat>Vazgeç</button></div></div>
+<div class="modal" id="secimModal" hidden><div class="kutu"><h2 id="secimBaslik"></h2><p id="secimMetin" class="secimMetin"></p>
+ <button class="b sari tam" id="secimA"></button><button class="b gri tam" id="secimB"></button></div></div>
 
 <div class="modal" id="oyuncuModal" hidden><div class="kutu"><div class="profil"><div class="buyukAv" id="oAv"></div><div class="bilgi"><div class="isim" id="oAd"></div><div class="ipucu" id="oUnvan"></div><div class="ipucu" id="oFis"></div></div></div>
  <div id="oArkadas"></div>
@@ -1579,7 +1602,7 @@ function kozCiz(kap){const k=kozHazirla();kap.innerHTML='';
     k[tur]=id;kaydet();kozUygula();kozCiz(kap)};z.appendChild(b)}}}
 kozUygula();gorevKartCiz();ligKartCiz();
 // ---- Android geri tuşu ----
-window.vardanBack=()=>{for(const id of ['oyuncuModal','kuralModal','profilModal'])if(!$(id).hidden){$(id).hidden=true;return true}
+window.vardanBack=()=>{for(const id of ['bilgiModal','secimModal','hesapModal','oyuncuModal','kuralModal','profilModal'])if(!$(id).hidden){$(id).hidden=true;return true}
  if(!$('girisModal').hidden){$('girisVazgec').click();return true}
  if(!$('sonucModal').hidden){kalk();return true}
  if(!$('ekranMasa').hidden){$('kalkBtn').click();return true}
@@ -1863,4 +1886,5 @@ goster(tok?'ekranMasa':'ekranAna');if(tok)baslatDongu();
 // üst ve alt çubuk yüksekliği CSS'e: dikey masa tam sığsın, lobi alt çubuğun arkasında kalmasın
 (function(){const ol=()=>{const b=document.querySelector('.bar'),a=document.querySelector('.lAltBar');if(b)document.documentElement.style.setProperty('--barH',b.getBoundingClientRect().height+'px');if(a)document.documentElement.style.setProperty('--altH',a.getBoundingClientRect().height+'px')};
  addEventListener('resize',ol);setInterval(ol,1500);ol()})();
-</script></body></html>
+</script>
+<script src="a/hesap.js"></script></body></html>
