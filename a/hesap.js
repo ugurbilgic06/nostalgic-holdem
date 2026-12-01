@@ -6,7 +6,7 @@
   const HAZIR = !!(FB.apiKey && FB.projectId);
   const KIMLIK = 'https://identitytoolkit.googleapis.com/v1/accounts:';
   const DB = () => 'https://firestore.googleapis.com/v1/projects/' + FB.projectId + '/databases/(default)/documents/';
-  const ALANLAR = ['ad', 'av', 'foto', 'cuzdan', 'hediye', 'xp', 'bas', 'ark', 'ist', 'gorev', 'lig', 'koz', 'ses', 'sesAyar', 'hiz', 'hediyem', 'sut', 'yasal'];
+  const ALANLAR = ['ad', 'av', 'foto', 'cuzdan', 'hediye', 'xp', 'bas', 'ark', 'ist', 'gorev', 'lig', 'koz', 'rehber', 'ses', 'sesAyar', 'hiz', 'hediyem', 'sut', 'yasal'];
   const HATA = {EMAIL_EXISTS: 'Bu e-posta ile zaten bir hesap var. Giriş yap.', EMAIL_NOT_FOUND: 'E-posta ya da şifre yanlış.', INVALID_PASSWORD: 'E-posta ya da şifre yanlış.',
     INVALID_LOGIN_CREDENTIALS: 'E-posta ya da şifre yanlış.', INVALID_EMAIL: 'E-posta adresi geçersiz.', MISSING_PASSWORD: 'Şifreni yaz.',
     TOO_MANY_ATTEMPTS_TRY_LATER: 'Çok fazla deneme yapıldı. Biraz sonra tekrar dene.', USER_DISABLED: 'Bu hesap kapatılmış.', TOKEN_EXPIRED: 'Oturumun sona erdi, tekrar giriş yap.',

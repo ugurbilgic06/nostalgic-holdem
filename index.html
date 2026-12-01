@@ -878,6 +878,13 @@ body.lobide #ekranAna{padding-bottom:calc(var(--altH,72px) + 18px)!important}
 .modal .kutu.yasalKutu{max-width:440px}.modal .kutu.bilgiKutu{max-width:560px}.yasalLogo{display:block;width:min(220px,60%);margin:0 auto 2px}
 .yasalKutu h2{text-align:center;margin:4px 0 6px}
 .yasalMadde{margin:0 0 10px;padding-left:18px;color:#efe2c4;font-size:14px;line-height:1.45}.yasalMadde li{margin:5px 0}
+#rehber{position:fixed;inset:0;z-index:80;pointer-events:none}#rehber[hidden]{display:none}
+#rehber .rDelik{position:fixed;border-radius:14px;box-shadow:0 0 0 200vmax rgba(5,3,1,.62);outline:2px solid #f2c94c;transition:left .25s,top .25s,width .25s,height .25s}
+#rehber.bos{background:rgba(5,3,1,.62)}#rehber.bos .rDelik{display:none}
+#rehber .rBalon{position:fixed;pointer-events:auto;width:min(320px,calc(100vw - 16px));background:linear-gradient(#2a1a0c,#160d05);border:1px solid #b8862b;border-radius:14px;padding:12px 14px;color:var(--krem,#f5e6c8);box-shadow:0 10px 30px #000a;font-size:14px;line-height:1.4}
+#rehber .rSay{display:block;color:#c9a96a;font-size:11px;letter-spacing:.06em}#rehber .rBas{display:block;font-size:16px;color:#f2c94c;margin:2px 0 4px}#rehber .rMet{margin:0 0 10px}
+#rehber .rDug{display:flex;gap:8px;justify-content:flex-end}#rehber .rDug .b{margin:0;min-height:34px;padding:4px 12px}
+.kuralSekme{display:flex;gap:6px;margin:0 0 10px}.kuralSekme .b{flex:1;margin:0;min-height:34px;padding:4px 6px}
 #bilgiModal{z-index:60}#secimModal{z-index:55}#onayModal{z-index:58}
 #hesapAlan{margin:10px 0 8px;display:grid;gap:8px}#hesapAlan[hidden]{display:none}
 .hesapKutu{display:grid;gap:3px;padding:10px 12px;border-radius:10px;background:#0006;border:1px solid #b8862b66;font-size:13px;line-height:1.35}.hesapKutu b{font-size:15px;color:var(--altin,#f2c94c)}.hesapKutu span{color:var(--kremS,#d8c9a8)}
@@ -1148,12 +1155,33 @@ body[data-arka=siyah] .k.arka{background-image:url(a/arka_siyah.webp)!important;
  <button class="b gri tam" data-kapat>Kapat</button></div></div>
 
 <div class="modal" id="kuralModal" hidden><div class="kutu"><h2>Nasıl oynanır?</h2>
+ <div class="secim kuralSekme" id="kuralSekme"></div>
+ <div data-kural="0">
  <p class="ipucu">Herkese 2 kapalı kart dağıtılır. Ortaya sırayla 3 (flop), 1 (turn) ve 1 (river) kart açılır. Kendi 2 kartınla ortadaki 5 karttan en iyi 5'li eli yaparsın. Her açılıştan önce ve sonra bahis turu olur.</p>
  <p class="ipucu"><b>Pas:</b> bahis yokken sırayı geçirirsin. <b>Gör:</b> masadaki bahsi karşılarsın. <b>Artır:</b> bahsi yükseltirsin. <b>Çekil:</b> eli bırakırsın. <b>Hepsi!:</b> bütün fasulyelerini sürersin.</p>
  <p class="ipucu"><b>Pot-Limit Omaha:</b> herkese 4 kapalı kart gelir; elini tam 2'si senin kartlarından, tam 3'ü ortadan olacak şekilde kurarsın. En çok pot kadar artırabilirsin.</p>
  <p class="ipucu"><b>Shootout:</b> üç aşamalı turnuva. Her masada son kalan bir sonraki aşamaya geçer; finalde ilk üç ödül alır.</p>
  <p class="ipucu"><b>Masa payı:</b> serbest masalarda flop açılan ellerde potun %5'i (en çok 3 büyük kör) pottan düşülür; flop açılmadan biten elde kesinti yoktur. Sit &amp; Go girişlerinin %10'u oyun payıdır, ödül havuzu kalan %90'dır. Blackjack'te krupiye 17'de durur, blackjack 3:2 öder; krupiye avantajı en iyi oyunla bile yaklaşık %0,5–0,7'dir.</p>
  <h2 style="margin-top:10px">El sıralaması (güçlüden zayıfa)</h2><div id="elSiralari"></div>
+ </div>
+ <div data-kural="1" hidden>
+ <p class="ipucu"><b>Amaç:</b> kartlarının toplamını 21'i geçmeden krupiyeninkinden yükseğe çıkarmak. Masadaki diğer oyuncularla değil, yalnızca krupiyeyle yarışırsın.</p>
+ <p class="ipucu"><b>Kart değerleri:</b> 2–10 kendi değeri; Vale, Kız ve Papaz 10; As 1 ya da 11 (hangisi işine yararsa).</p>
+ <p class="ipucu"><b>Masaya oturma:</b> Acemi, Salon, Yüksek Bahis ya da VIP masasını seç, masaya götüreceğin fasulyeyi belirle. Kalkınca masada kalan fasulye cüzdanına döner.</p>
+ <p class="ipucu"><b>Bahis:</b> her elden önce 10 saniyelik bahis süresi vardır. Fişlere dokunarak bahsini koy, <b>DAĞIT</b>'a bas. <b>Oto bahis</b> açıksa son bahsin her elde kendiliğinden konur. Bahis koymazsan o eli izlersin.</p>
+ <p class="ipucu"><b>Dağıtım:</b> herkese 2 açık kart gelir; krupiyenin bir kartı kapalıdır.</p>
+ <p class="ipucu"><b>Kart çek:</b> bir kart daha alırsın. <b>Dur:</b> elinle kalırsın. <b>İkiye katla:</b> yalnızca ilk 2 kartta; bahsin ikiye katlanır, tek kart daha alır ve durursun. <b>Böl:</b> aynı değerde iki kartın varsa (8-8 ya da 10-Papaz gibi) ikinci bir bahisle iki ayrı el oynarsın; en çok 4 el, bölünmüş aslar tekrar bölünmez. Karar süren 15 saniye; dolarsa <b>Dur</b> sayılır.</p>
+ <p class="ipucu"><b>Krupiye:</b> herkes oynadıktan sonra kapalı kartını açar; 16 ve altında kart çeker, 17 ve üstünde (yumuşak 17 dahil) durur.</p>
+ <p class="ipucu"><b>Ödemeler:</b> 21'i geçersen bahsini kaybedersin. Krupiye 21'i geçerse ya da senin elin yüksekse bahsinin 1 katını kazanırsın. İlk iki kartta 21 (<b>Blackjack</b>) 1,5 katını öder. Eşitlikte bahsin geri döner. Krupiye Blackjack yaparsa Blackjack'i olmayan herkes kaybeder. Sigorta ve teslim yoktur.</p>
+ </div>
+ <div data-kural="2" hidden>
+ <p class="ipucu"><b>Günlük görevler:</b> her gün 3 yeni görev gelir (gece yarısı yenilenir). Her görev 1.000–5.000 fasulye, 20 XP ve 30 lig puanı verir. Biten görevin ödülünü lobideki <b>Günlük görevler</b> kartından <b>Topla</b>. Üçünü de toplayınca <b>günün sandığı</b> açılır: 5.000 fasulye daha.</p>
+ <p class="ipucu"><b>Haftalık lig:</b> her pazartesi yeni hafta başlar; 20 kişilik bir grupta yarışırsın. Puanlar: oynadığın her el 1, kazandığın el 11 ve üstü (pot büyüdükçe artar, en çok 51), Blackjack'te kazandığın el 5, Sit &amp; Go'da 1., 2. ve 3.lük 150, 80 ve 50, toplanan her görev 30 puan.</p>
+ <p class="ipucu"><b>Lig atlama:</b> hafta sonunda ilk 5 bir üst lige çıkar, son 5 bir alt lige iner: Bronz → Gümüş → Altın → Elmas → Efsane. Haftalık ödül: 1. 50.000; 2–3. 25.000; 4–5. 15.000; 6–15. 5.000; diğerleri 2.000 fasulye. Her üst ligde ödüllere Bronz ödülünün yarısı kadar eklenir (Gümüş 1,5 kat, Altın 2 kat, Elmas 2,5 kat, Efsane 3 kat). Ödül, yeni haftada oyunu ilk açtığında verilir. Sıralamanı <b>Sıralama</b> ekranında görürsün.</p>
+ <p class="ipucu"><b>Görünüm:</b> <b>Mağaza</b>'da masa rengini (Gece mavisi, Bordo kadife, Mor salon, Gece kulübü) ve kart arkasını (Mavi, Yeşil, Siyah altın) fasulyeyle açabilirsin. Bir kez açılan görünüm kalıcıdır; dilediğin zaman değiştirirsin. Görünümler yalnızca süstür, oyunun sonucunu etkilemez.</p>
+ <p class="ipucu"><b>Seviye:</b> oynadıkça XP kazanır, seviye atlarsın. Yüksek masalar ve turnuvalar belirli bir seviyede açılır.</p>
+ </div>
+ <button class="b gri tam" id="rehberTekrar">Masa rehberini yeniden göster</button>
  <button class="b yesil tam" data-kapat>Anladım</button></div></div>
 
 <div class="modal" id="sonucModal" hidden><div class="kutu"><div class="kupa" id="sonucKupa">🏆</div><h2 id="sonucBaslik" style="text-align:center"></h2>
@@ -1254,7 +1282,7 @@ document.querySelectorAll('[data-kapat]').forEach(b=>b.onclick=()=>b.closest('.m
 function adGerekli(){if(!v.ad){v.ad='Oyuncu'+Math.floor(Math.random()*90+10);$('adGir').value=v.ad;kaydet()}}
 // ---- ekranlar ----
 const EKRANLAR=['ekranAna','ekranKur','ekranKatil','ekranMasa','ekranBasarim','ekranSiralama','ekranHediye','ekranBJ'];
-function goster(id){EKRANLAR.forEach(e=>$(e).hidden=e!==id);document.body.classList.toggle('masada',id==='ekranMasa');document.body.classList.toggle('lobide',id==='ekranAna');document.body.classList.toggle('bjde',id==='ekranBJ');window.scrollTo(0,0);ustGuncelle();if(id==='ekranAna')lobiCiz()}
+function goster(id){if(id!=='ekranMasa'&&id!=='ekranBJ')try{window.Rehber&&Rehber.cik()}catch(e){}EKRANLAR.forEach(e=>$(e).hidden=e!==id);document.body.classList.toggle('masada',id==='ekranMasa');document.body.classList.toggle('lobide',id==='ekranAna');document.body.classList.toggle('bjde',id==='ekranBJ');window.scrollTo(0,0);ustGuncelle();if(id==='ekranAna')lobiCiz()}
 document.querySelectorAll('[data-geri]').forEach(b=>b.onclick=()=>goster('ekranAna'));
 document.querySelectorAll('[data-sekme]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-sekme]').forEach(x=>x.classList.toggle('sec',x===b));
  document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.sekme)});
@@ -1308,6 +1336,7 @@ $('kurBtn').onclick=()=>{adGerekli();$('masaAdi').value=v.ad+' masası';$('masaS
  secimCiz($('hizSecim'),['Normal · 15 sn','⚡ Hızlı · 8 sn'],kurHiz,i=>{kurHiz=i;v.hiz=i;kaydet()});$('aralikAlan').hidden=turTip===1;secimCiz($('aralikSecim'),KURARALIK.map(x=>x[2]),kurAralik,i=>kurAralik=i);$('oyunAlan').hidden=turTip===1;
  secimCiz($('oyunSecim'),["Texas Hold'em",'Pot-Limit Omaha'],kurOyun,i=>kurOyun=i);const KSL=turTip===1?[6,9]:[2,3,5,6,9];if(!KSL.includes(kurKoltuk))kurKoltuk=6;secimCiz($('koltukSecim'),KSL.map(n=>n===2?'2 · Heads-up':n+' kişilik'),KSL.indexOf(kurKoltuk),i=>{kurKoltuk=KSL[i];ciz()});
  const ks=kurKoltuk;botSay=Math.min(botSay,ks-1);secimCiz($('botSecim'),Array.from({length:ks},(x,i)=>String(i)),botSay,i=>botSay=i)};ciz();goster('ekranKur')};let kurHiz=0,kurOyun=0,kurKoltuk=6;
+function kuralSekmeCiz(k){secimCiz($('kuralSekme'),['Poker','Blackjack','Görev ve lig'],k,j=>{document.querySelectorAll('[data-kural]').forEach(x=>x.hidden=+x.dataset.kural!==j);$('kuralModal').querySelector('.kutu').scrollTop=0});document.querySelectorAll('[data-kural]').forEach(x=>x.hidden=+x.dataset.kural!==k)}
 function secimCiz(kap,ogeler,secili,fn){kap.innerHTML='';ogeler.forEach((o,i)=>{const b=document.createElement('button');b.className='b gri'+(i===secili?' sec':'');b.textContent=o;b.onclick=()=>{fn(i);secimCiz(kap,ogeler,i,fn)};kap.appendChild(b)})}
 $('masaAc').onclick=()=>{sonSecim=null;const ad=$('masaAdi').value.trim()||'Masa';
  const sf=($('masaSifre').value||'').replace(/\D/g,'');kurSifre=sf.length>=4?sf:'';const ay='koltuk='+kurKoltuk+';oyun='+(turTip===0&&kurOyun?'omaha':'holdem')+(kurSifre?';sifre='+kurSifre:'')+';giris='+KURARALIK[kurAralik][0]+'-'+KURARALIK[kurAralik][1];
@@ -1455,7 +1484,7 @@ function ciz(d,sessiz){
  if(onHamle==='p'&&d.borc&&d.sira!==d.ben)onHamle=null;
  const sat=$('satirlar'),altta=sat.scrollTop+sat.clientHeight>=sat.scrollHeight-5;
  sat.innerHTML=d.sohbet.map(x=>'<div><b>'+esc(x[0])+':</b> '+esc(x[1])+'</div>').join('')||'<div class="ipucu">Masaya merhaba de 👋 · Bir oyuncuya dokunup hediye ısmarlayabilirsin.</div>';if(altta)sat.scrollTop=sat.scrollHeight;
- hamleCiz(d,me);zamanCiz(d);if(acikKoltuk>=0&&!$('oyuncuModal').hidden)oyuncuAc(acikKoltuk,true)}
+ hamleCiz(d,me);zamanCiz(d);try{window.Rehber&&Rehber.masa(d,me)}catch(e){}if(acikKoltuk>=0&&!$('oyuncuModal').hidden)oyuncuAc(acikKoltuk,true)}
 function elSonu(d,me){const is=v.ist;is.el++;let xp=2;gorevIlerle('el',1);if(d.omaha)gorevIlerle('omaha',1);ligPuan(me.kaz>0?11+Math.min(40,Math.floor(me.kaz/d.buyuk)):1);
  if(me.kaz>0){gorevIlerle('kaz',1);if(me.kaz>=d.buyuk*20)gorevIlerle('pot20',1);const ei=['Yüksek Kart','Per','Döper','Üçlü','Kent','Renk','Ful','Kare','Sıralı Renk','Royal Floş'].indexOf(me.elAdi);if(ei>=3)gorevIlerle('el3',1);if(ei>=5)gorevIlerle('el5',1);if(me.hepsi)gorevIlerle('hepsi',1)}
  if(is.el>=100)basarim('el100');if(is.el>=1000)basarim('el1000');
@@ -1532,7 +1561,8 @@ $('basarimBtn').onclick=()=>{const is=v.ist;
 $('siralamaBtn').onclick=()=>{ligCiz();const l=[{ad:(v.ad||'Sen')+' (sen)',av:v.av,sv:sv(v.xp),fis:toplamFis(),ben:true}].concat(v.ark).sort((a,b)=>b.fis-a.fis);
  $('siralama').innerHTML=l.map((a,i)=>'<div class="siraSatir'+(a.ben?' ben':'')+'"><div class="no">'+(i+1)+'</div><div class="sAv">'+avH(a.av)+'</div><div style="flex:1"><b>'+esc(a.ad)+'</b><div class="ipucu">Seviye '+a.sv+' · '+unvan(a.sv)+'</div></div><b>'+kisa(a.fis)+'</b></div>').join('')+
   (v.ark.length?'':'<p class="ipucu">Henüz arkadaşın yok.</p>');goster('ekranSiralama')};
-$('kuralBtn').onclick=()=>{$('elSiralari').innerHTML=EL_ORNEK.map(([a,k])=>'<div class="elSira"><div class="n">'+a+'</div><div>'+k.map(c=>kart(c,true)).join('')+'</div></div>').join('');$('kuralModal').hidden=false};
+$('kuralBtn').onclick=()=>{kuralSekmeCiz(0);$('elSiralari').innerHTML=EL_ORNEK.map(([a,k])=>'<div class="elSira"><div class="n">'+a+'</div><div>'+k.map(c=>kart(c,true)).join('')+'</div></div>').join('');$('kuralModal').hidden=false};
+$('rehberTekrar').onclick=()=>{window.Rehber&&Rehber.sifirla();$('kuralModal').hidden=true;tost('Rehber, bir sonraki masaya oturduğunda yeniden açılacak.')};
 
 // ======== 1.20: günlük görevler, haftalık lig, görünüm ========
 function tohum(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -1823,7 +1853,7 @@ function bjOdalarCiz(){const L=$('bjOdaListe');L.innerHTML='';$('bjGiris').hidde
 function bjGirisAc(o){const r=$('bjGirisKaydir'),en=o.min*20,ust=Math.min(o.max*20,v.cuzdan);r.min=en;r.max=ust;r.step=o.min;r.value=Math.min(ust,Math.max(en,o.min*100));
  $('bjGirisBaslik').textContent=o.ad+' · bahis '+kisa(o.min)+'–'+kisa(o.max);$('bjGirisUc').textContent='en az '+kisa(en)+' · en çok '+kisa(ust);
  r.oninput=()=>$('bjGirisMiktar').textContent=tamSayi(+r.value);r.oninput();$('bjOdaListe').hidden=true;$('bjGiris').hidden=false;
- $('bjGirisOnay').onclick=()=>{const m=+r.value;if(m>v.cuzdan||m<en)return;v.cuzdan-=m;BJ.oda=o;BJ.yigin=m;BJ.son=0;BJ.bahis=0;bjKaydet();$('bjOdalar').hidden=true;cal('fis');bjTemizle();bjCiz()};
+ $('bjGirisOnay').onclick=()=>{const m=+r.value;if(m>v.cuzdan||m<en)return;v.cuzdan-=m;BJ.oda=o;BJ.yigin=m;BJ.son=0;BJ.bahis=0;bjKaydet();$('bjOdalar').hidden=true;cal('fis');bjTemizle();bjCiz();window.Rehber&&Rehber.bj()};
  $('bjGirisGeri').onclick=bjOdalarCiz}
 $('bjBtn').onclick=()=>{adGerekli();goster('ekranBJ');if(!BJ.oda){BJ.durum='bitti';BJ.yer=[null,null,'sen',null,null];bjOdalarCiz();bjCiz();return}if(BJ.durum==='bitti'||!BJ.yer.some(x=>x&&x!=='sen'))bjTemizle();bjCiz()};
 $('bjLobi').onclick=()=>{if(BJ.oda&&['dagit','oyun','bekle','botlar','krupiye'].includes(BJ.durum))bjHemenBitir();BJ.nesil++;BJ.durum='bitti';BJ.yeniTur=0;BJ.bahisBitis=0;
@@ -1887,4 +1917,5 @@ goster(tok?'ekranMasa':'ekranAna');if(tok)baslatDongu();
 (function(){const ol=()=>{const b=document.querySelector('.bar'),a=document.querySelector('.lAltBar');if(b)document.documentElement.style.setProperty('--barH',b.getBoundingClientRect().height+'px');if(a)document.documentElement.style.setProperty('--altH',a.getBoundingClientRect().height+'px')};
  addEventListener('resize',ol);setInterval(ol,1500);ol()})();
 </script>
+<script src="a/rehber.js"></script>
 <script src="a/hesap.js"></script></body></html>
