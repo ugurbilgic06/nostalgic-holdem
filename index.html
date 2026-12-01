@@ -735,6 +735,7 @@ button.b,.b{border-radius:12px!important;font-family:'Oswald',sans-serif!importa
 input[type=range]{accent-color:#e0a52a}
 /* ayarlar */
 .ayarListe{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.testBaslik{margin:14px 2px 2px;font:600 14px 'Oswald',sans-serif;color:#9fe08a}.testBaslik small{display:block;font:400 11px system-ui,sans-serif;color:var(--kremS)}
 .ayarSatir{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid #7a5520;background:#0c0603;color:var(--krem);cursor:pointer}
 .ayarSatir span{flex:1}.ayarSatir b{display:block;font:600 15px 'Oswald',sans-serif;color:var(--krem)!important}.ayarSatir small{color:var(--kremS);font-size:12px}
 .anahtar{width:46px;height:26px;border-radius:13px;background:#3a2a1a;border:1px solid #8a6a2a;position:relative;flex:none;transition:background .2s}
@@ -1457,7 +1458,16 @@ function ayarAc(){const L=$('ayarListe');L.innerHTML='';v.sesAyar=v.sesAyar||{};
 function ayarEkCiz(){const E=$('ayarEk');E.innerHTML='';const satir=(ad,acik,sag,fn)=>{const b=document.createElement('button');b.className='ayarSatir';b.innerHTML='<span><b>'+ad+'</b><small>'+acik+'</small></span>'+sag;b.onclick=fn;E.appendChild(b);return b};
  satir('🌐 '+T('Dil'),'<span data-cevirme>'+DIL.DILLER[DIL.kod]+'</span>','<i class="ayarOk">›</i>',dilSecAc);
  if(Bildirim.durum()!=='yok'){const on=v.bildirim!==false;const b=satir(T('Bildirimler'),T('Günlük hediye ve saat bonusu hazır olunca'),'<i class="anahtar"><i></i></i>',()=>{v.bildirim=!on;kaydet();if(v.bildirim&&Bildirim.durum()==='sor')Bildirim.iste();ayarEkCiz()});b.classList.toggle('acik',on)}
- if(Reklam.gizlilik())satir(T('Reklam gizlilik seçenekleri'),T('Kişiselleştirilmiş reklam iznini değiştir'),'<i class="ayarOk">›</i>',()=>Reklam.gizlilikAc())}
+ if(Reklam.gizlilik())satir(T('Reklam gizlilik seçenekleri'),T('Kişiselleştirilmiş reklam iznini değiştir'),'<i class="ayarOk">›</i>',()=>Reklam.gizlilikAc());
+ testAyarCiz(E,satir)}
+/* Test ayarları: yalnızca test derlemesinde görünür (Play'e giden sürümde Test.acik=false). Çevrilmez. */
+const TEST_OYUN=[['texas',"Texas Hold'em"],['omaha','Omaha'],['blackjack','Blackjack 21'],['shootout','Shootout'],['sitgo','Sit & Go'],['arkadas','Arkadaş masası'],['slot','Slot salonu'],['rulet','Rulet']];
+function testAyarCiz(E,satir){if(!window.Test||!Test.acik)return;const h=document.createElement('div');h.className='testBaslik';h.setAttribute('data-cevirme','');h.innerHTML='🧪 Test ayarları <small>yalnızca test sürümünde · Play sürümünde görünmez</small>';E.appendChild(h);
+ const UL={oto:'ülkeye göre',acik:'her yerde açık',kilitli:'kapalı (Türkiye/BAE gibi)'},u=Test.ayar.ulke||'oto';
+ const algi=(Ulke.isaret||[]).filter(Boolean).join(', ')||'—';
+ const b=satir('Slot ve rulet: '+UL[u],'Algılanan ülke: '+algi+' · ülkeye göre '+(Ulke.otomatik?'kapalı':'açık')+' · dokun: sıradaki seçenek','<i class="ayarOk">›</i>',()=>{Test.ayar.ulke=u==='oto'?'acik':u==='acik'?'kilitli':'oto';Test.kaydet();location.reload()});b.setAttribute('data-cevirme','');
+ TEST_OYUN.forEach(([m,ad])=>{const on=Test.oyunAcik(m);const r=satir(ad,on?'Lobide açık':'Lobide gizli','<i class="anahtar"><i></i></i>',()=>{const k=Test.ayar.kapali;if(on)k.push(m);else k.splice(k.indexOf(m),1);Test.kaydet();modTestUygula();ayarEkCiz()});r.classList.toggle('acik',on);r.setAttribute('data-cevirme','')})}
+function modTestUygula(){if(!window.Test||!Test.acik)return;document.querySelectorAll('#modlar [data-mod]').forEach(b=>{b.style.display=Test.oyunAcik(b.dataset.mod)?'':'none'});try{modYaziSigdir()}catch(e){}}
 function dilSecAc(){const L=$('dilListe');L.innerHTML='';Object.entries(DIL.DILLER).forEach(([k,ad])=>{const b=document.createElement('button');b.className='b '+(k===DIL.kod?'sari':'gri')+' tam';b.setAttribute('data-cevirme','');b.textContent=ad;b.onclick=()=>{if(k!==DIL.kod)DIL.sec(k);else $('dilModal').hidden=true};L.appendChild(b)});$('dilModal').hidden=false}
 function ustGuncelle(){try{gorevKartCiz();ligKartCiz()}catch(e){}$('cuzdan').textContent=kisa(toplamFis());$('sesBtn').innerHTML='<svg class="ik"><use href="#i-'+(v.ses?'ses':'sessiz')+'"/></svg>';const l=sv(v.xp);$('svRozet').textContent='Sv '+l;
  $('hediyeKutu').hidden=Date.now()-v.hediye<864e5;$('bedavaKutu').hidden=toplamFis()>=4000||!!v.oturum;odulKutulari();
@@ -2132,6 +2142,7 @@ function shootSonu(d,t){const s=v.sut,der=t.derece,od=(SHOOT_ODUL[s.asama][der-1
  $('sonucTekrar').textContent=gecti?'Sonraki aşamaya geç →':'Yeni Shootout';$('sonucTekrar').hidden=false;$('sonucModal').hidden=false;if(gecti||od)SES.kazan()}
 document.querySelector('#modlar [data-mod=shootout]').onclick=()=>{cal('pas',0,.4);shootoutAc()};
 document.querySelector('#modlar [data-mod=omaha]').onclick=()=>{cal('pas',0,.4);const m=NAKIT[uygunOda()];nakitOtur(m,4,'Omaha (4 kart) · '+m.ad,false,'koltuk=6;oyun=omaha')};
+modTestUygula();
 $('magazaModal').querySelectorAll('[data-kapat]').forEach(b=>b.addEventListener('click',()=>{$('magazaModal').querySelector('h2').textContent='🏪 Fasulye Dükkânı';$('magazaModal').querySelector('.ipucu').textContent='Fasulyeler oyun parasıdır; satın alınmaz, bedava kazanılır.'}));
 goster(tok?'ekranMasa':'ekranAna');if(tok)baslatDongu();
 
