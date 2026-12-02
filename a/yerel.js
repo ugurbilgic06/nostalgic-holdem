@@ -18,6 +18,11 @@
   const hediyeNo = e => HEDIYE_ID.indexOf(e);
   const ON_FLOP = new Map();
   const STIL = [[-0.06, 0.35, 0.02, 0.06], [-0.02, 0.75, 0.06, 0.03], [0.05, 0.80, 0.12, 0.00], [0.08, 0.25, 0.03, -0.03]];
+  // 1.26: 169 başlangıç eli sınıfının tek rakibe karşı kazanma payı (6000 simülasyon). İndeks: yüksek*13 + düşük (+169 aynı renk); -1 olamaz.
+  const E1 = [0.491,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0.323,0.536,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0.344,0.355,0.575,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0.351,0.367,0.386,0.612,-1,-1,-1,-1,-1,-1,-1,-1,-1,0.343,0.357,0.391,0.405,0.633,-1,-1,-1,-1,-1,-1,-1,-1,0.351,0.368,0.386,0.399,0.427,0.661,-1,-1,-1,-1,-1,-1,-1,0.381,0.385,0.4,0.427,0.422,0.456,0.686,-1,-1,-1,-1,-1,-1,0.403,0.399,0.408,0.427,0.442,0.453,0.478,0.724,-1,-1,-1,-1,-1,0.419,0.434,0.446,0.447,0.468,0.466,0.485,0.527,0.739,-1,-1,-1,-1,0.44,0.45,0.461,0.474,0.484,0.493,0.512,0.532,0.556,0.768,-1,-1,-1,0.478,0.49,0.492,0.496,0.519,0.518,0.539,0.544,0.57,0.584,0.811,-1,-1,0.507,0.511,0.52,0.535,0.547,0.55,0.556,0.588,0.602,0.595,0.609,0.832,-1,0.545,0.56,0.564,0.577,0.584,0.58,0.597,0.596,0.627,0.631,0.642,0.653,0.85,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0.368,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0.364,0.377,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0.386,0.394,0.413,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0.382,0.401,0.414,0.432,-1,-1,-1,-1,-1,-1,-1,-1,-1,0.378,0.4,0.426,0.431,0.457,-1,-1,-1,-1,-1,-1,-1,-1,0.41,0.414,0.416,0.448,0.463,0.477,-1,-1,-1,-1,-1,-1,-1,0.425,0.435,0.437,0.45,0.479,0.492,0.512,-1,-1,-1,-1,-1,-1,0.44,0.465,0.465,0.475,0.487,0.497,0.527,0.538,-1,-1,-1,-1,-1,0.487,0.492,0.497,0.486,0.504,0.516,0.532,0.549,0.577,-1,-1,-1,-1,0.503,0.516,0.509,0.532,0.536,0.54,0.563,0.571,0.594,0.604,-1,-1,-1,0.53,0.543,0.55,0.565,0.565,0.562,0.588,0.596,0.631,0.627,0.628,-1,-1,0.574,0.573,0.578,0.614,0.6,0.607,0.623,0.625,0.648,0.65,0.667,0.672,-1];
+  const sinifE1 = (c1, c2) => { const a = c1 % 13, b = c2 % 13, y = Math.max(a, b), d = Math.min(a, b); return E1[y * 13 + d + (a !== b && Math.floor(c1 / 13) === Math.floor(c2 / 13) ? 169 : 0)]; };
+  // Açılış eşiği (tek rakibe karşı pay): kişiliğe göre. Karşılaşılan artışın büyüklüğüne göre rakibin olası el aralığı.
+  const ACILIS = [0.575, 0.55, 0.52, 0.545];
 
   // ---- güvenli rastgele (SecureRandom karşılığı) ----
   const kripto = G.crypto && G.crypto.getRandomValues ? G.crypto : null;
@@ -739,15 +744,46 @@
       }
       return toplam / tur;
     }
-    elGucu(p, rakip) {
-      if (!this.omaha && this.masaSay === 0) {
-        const a = p.kart[0] % 13, b = p.kart[1] % 13, yuk = Math.max(a, b), dus = Math.min(a, b);
-        const sinif = yuk * 13 + dus + (a !== b && Math.floor(p.kart[0] / 13) === Math.floor(p.kart[1] / 13) ? 169 : 0);
-        const anahtar = sinif * 10 + rakip;
-        let d = ON_FLOP.get(anahtar);
-        if (d === undefined) { d = this.esitlik(p, rakip, 600); ON_FLOP.set(anahtar, d); }
-        return d;
+    // rakip elleri en az `esik` başlangıç gücünde olacak şekilde seçilir (artışa karşı gerçekçi aralık)
+    esitlikAralik(p, rakip, tur, esik) {
+      if (this.omaha || !esik) return this.esitlik(p, rakip, tur);
+      const ks = 2, kul = new Array(52).fill(false);
+      for (let i = 0; i < ks; i++) kul[p.kart[i]] = true;
+      for (let i = 0; i < this.masaSay; i++) kul[this.masa[i]] = true;
+      const deste = []; for (let c = 0; c < 52; c++) if (!kul[c]) deste.push(c);
+      const n = deste.length, eksik = 5 - this.masaSay;
+      rakip = Math.max(1, Math.min(rakip, Math.floor((n - eksik) / 2)));
+      const tahta = [0, 0, 0, 0, 0], yedi = [0, 0, 0, 0, 0, 0, 0], el = [0, 0];
+      let toplam = 0;
+      for (let it = 0; it < tur; it++) {
+        let u = 0;
+        const al = () => { const j = u + Math.floor(Math.random() * (n - u)); const x = deste[u]; deste[u] = deste[j]; deste[j] = x; return deste[u++]; };
+        for (let i = 0; i < eksik; i++) al();
+        const ust = u;
+        // rakip ellerini seç (en çok 30 deneme; olmazsa son çekilen kalır)
+        const eller = [];
+        for (let r = 0; r < rakip; r++) {
+          let a1, a2;
+          for (let d = 0; d < 30; d++) { const bas = u; a1 = al(); a2 = al(); if (sinifE1(a1, a2) >= esik || d === 29) break; u = bas; }
+          eller.push([a1, a2]);
+        }
+        for (let i = 0; i < this.masaSay; i++) tahta[i] = this.masa[i];
+        for (let i = 0; i < eksik; i++) tahta[this.masaSay + i] = deste[i];
+        void ust;
+        const ben = this.skorla(p.kart, tahta, yedi);
+        let enIyiRakip = 0, esit = 0;
+        for (const [a1, a2] of eller) {
+          el[0] = a1; el[1] = a2;
+          const sk = this.skorla(el, tahta, yedi);
+          if (sk > enIyiRakip) { enIyiRakip = sk; esit = 0; }
+          if (sk === enIyiRakip) esit++;
+        }
+        if (ben > enIyiRakip) toplam += 1;
+        else if (ben === enIyiRakip) toplam += 1 / (esit + 1);
       }
+      return toplam / tur;
+    }
+    elGucu(p, rakip) {
       return this.esitlik(p, rakip, this.omaha ? 70 : Math.max(120, Math.floor(600 / (rakip + 1))));
     }
     skorla(el, tahta, yedi) {
@@ -756,32 +792,67 @@
       for (let i = 0; i < 5; i++) yedi[2 + i] = tahta[i];
       return hizli7(yedi);
     }
+    // ---------- bot kararı (1.26) ----------
+    // Ön-flop: başlangıç eli tablosu + artışın büyüklüğüne göre rakip aralığı; kısa yığında hepsi-ya-pas.
+    // Flop sonrası: elde kalan rakiplere karşı aralıklı Monte Carlo; büyük bahislere karşı daha temkinli.
     botKarar(p) {
-      const borc = this.enYuksek - p.buTur;
-      let pot = 0;
-      for (const o of this.k) if (o) pot += o.toplam;
-      const rakip = this.canliRakip(p), st = STIL[p.stil || 0];
-      const e = this.elGucu(p, Math.min(rakip, 6));
-      const algi = e + st[0] + (rnd.nextDouble() - 0.5) * 0.08;
-      const adil = 1 / (rakip + 1), deger = algi - adil;
-      const oran = borc === 0 ? 0 : borc / (pot + borc);
-      const r = rnd.nextDouble();
-      const buyukBahis = Math.floor(pot * (0.55 + rnd.nextDouble() * 0.45));
-      if (borc === 0) {
-        if (deger > 0.12 && r < st[1] + 0.2) { this.yukselt(p, buyukBahis, e); return; }
-        if (this.sokak > 0 && r < st[2] * (rakip <= 2 ? 1.5 : 0.6)) { this.yukselt(p, Math.floor(pot * (0.45 + rnd.nextDouble() * 0.25)), 0); return; }
-        this.botTur = 'check'; this.botHedef = 0; return;
+      const borc = this.enYuksek - p.buTur, bb = this.buyuk, st = STIL[p.stil || 0];
+      let pot = 0; for (const o of this.k) if (o) pot += o.toplam;
+      const r = rnd.nextDouble(), rakip = this.canliRakip(p), oran = borc <= 0 ? 0 : borc / (pot + borc);
+      const pay = st[3] + (borc > p.yigin / 2 ? 0.05 : 0), gurultu = (rnd.nextDouble() - 0.5) * 0.06;
+      const cagir = () => { this.botTur = 'call'; this.botHedef = 0; }, pas = () => { this.botTur = borc <= 0 ? 'check' : 'fold'; this.botHedef = 0; };
+      if (!this.omaha && this.masaSay === 0) {
+        const e1 = sinifE1(p.kart[0], p.kart[1]) + st[0] * 0.5 + gurultu;
+        const derin = p.yigin + p.buTur, kisa = derin <= 12 * bb;
+        const acilmamis = this.enYuksek <= bb;
+        if (kisa) { // hepsi ya da pas
+          const esik = (acilmamis ? 0.55 : 0.59) - (rakip <= 2 ? 0.03 : 0) - st[0] * 0.3;
+          if (e1 >= esik) { this.botTur = 'raise'; this.botHedef = p.buTur + p.yigin; return; }
+          if (borc > 0 && borc <= bb / 2 && e1 >= esik - 0.05) return cagir();
+          return pas();
+        }
+        if (acilmamis) {
+          const esik = ACILIS[p.stil || 0] + (rakip >= 5 ? 0.015 : 0) - (rakip <= 2 ? 0.05 : 0);
+          if (e1 >= esik && r < 0.5 + st[1] * 0.6) return this.yukselt(p, Math.floor(bb * (1.5 + rnd.nextDouble() * 1.2)) + this.bekleyenSay(p) * bb, e1 > 0.78 ? 0.9 : 0);
+          if (borc <= 0) return pas();
+          if (e1 >= esik) return cagir(); // pasif kişilik bazen sadece körü öder
+          if ((p.stil === 3 || p.stil === 2) && e1 >= esik - 0.05 && r < 0.6) return cagir();
+          if (borc <= bb / 2 && e1 >= esik - 0.06) return cagir();
+          return pas();
+        }
+        // artışa karşı: rakip aralığı artışın büyüklüğüne göre daralır
+        const kat = this.enYuksek / bb, esik = kat >= 25 ? 0.6 : kat >= 8 ? 0.62 : 0.56;
+        const rk = Math.min(3, 1 + this.cagiranSay(p));
+        const eR = this.esitlikAralik(p, rk, 260, esik) + st[0] * 0.5 + gurultu;
+        if (eR >= 0.6 + (rk - 1) * 0.08 && r < st[1] + 0.1 && kat < 25) return this.yukselt(p, Math.floor(this.enYuksek * (2.2 + rnd.nextDouble() * 0.8)), eR);
+        if (eR >= oran + pay) return cagir();
+        return pas();
       }
-      if (deger > 0.25 && r < st[1]) { this.yukselt(p, Math.max(this.sonArtis, buyukBahis), e); return; }
-      const pay = st[3] + (borc > p.yigin / 2 ? 0.08 : 0);
-      if (algi >= oran + pay) { this.botTur = 'call'; this.botHedef = 0; return; }
-      if (this.masaSay === 0 && borc <= this.buyuk && algi > adil - 0.08 && st[0] > 0) { this.botTur = 'call'; this.botHedef = 0; return; }
-      if (this.sokak >= 1 && rakip === 1 && r < st[2] * 0.5) { this.yukselt(p, Math.max(this.sonArtis, buyukBahis), 0); return; }
-      this.botTur = 'fold'; this.botHedef = 0;
+      // flop sonrası
+      const rk = Math.min(rakip, 4), bahisOran = borc > 0 ? Math.min(1.5, borc / Math.max(1, pot)) : 0;
+      const esik = this.omaha ? 0 : borc > 0 ? 0.5 + bahisOran * 0.08 : 0.47;
+      let e = this.esitlikAralik(p, rk, this.omaha ? 70 : Math.max(140, Math.floor(600 / (rk + 1))), esik);
+      if (borc > 0) e -= 0.06 * bahisOran * (1 + this.sokak * 0.5); // büyük ve geç bahislerin arkasında daha güçlü eller olur
+      const algi = e + st[0] + gurultu, adil = 1 / (rk + 1), deger = algi - adil;
+      const buyukBahis = Math.floor(pot * (0.5 + rnd.nextDouble() * 0.45));
+      if (borc <= 0) {
+        if (deger > 0.12 && r < st[1] + 0.2) return this.yukselt(p, buyukBahis, e);
+        if (r < st[2] * (rk <= 1 ? 1.6 : 0.5)) return this.yukselt(p, Math.floor(pot * (0.4 + rnd.nextDouble() * 0.25)), 0);
+        return pas();
+      }
+      if (deger > 0.22 && r < st[1]) return this.yukselt(p, Math.max(this.sonArtis, buyukBahis), e);
+      if (algi >= oran + pay) return cagir();
+      if (rk === 1 && this.sokak < 3 && r < st[2] * 0.5) return this.yukselt(p, Math.max(this.sonArtis, buyukBahis), 0);
+      return pas();
     }
+    // bu sokakta artışı ödemiş (aynı miktarı koymuş) rakip sayısı, artıran hariç
+    cagiranSay(p) { let n = 0; for (const o of this.k) if (o && o !== p && o.katildi && !o.cekildi && o.buTur === this.enYuksek) n++; return Math.max(0, n - 1); }
+    // ön-flopta sadece körü ödeyip bekleyenler (açılışı büyütmek için)
+    bekleyenSay(p) { let n = 0; for (const o of this.k) if (o && o !== p && o.katildi && !o.cekildi && o.buTur === this.buyuk && this.enYuksek === this.buyuk) n++; return Math.max(0, n - 1); }
     yukselt(p, boy, e) {
-      let hedef = this.enYuksek + Math.max(this.buyuk, boy);
+      let hedef = this.enYuksek + Math.max(this.buyuk, this.sonArtis, boy);
       if (e > 0.85 && rnd.nextDouble() < 0.35) hedef = p.buTur + p.yigin;
+      if (hedef >= p.buTur + p.yigin * 0.7) hedef = p.buTur + p.yigin; // yığının çoğunu koyacaksa hepsini koy
       this.botTur = 'raise'; this.botHedef = hedef;
     }
 

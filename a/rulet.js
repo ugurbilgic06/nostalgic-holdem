@@ -140,7 +140,7 @@
     kutu('kirmizi', 'dis', '<b class="elmasR rk"></b>'); kutu('siyah', 'dis', '<b class="elmasR rs"></b>');
     kutu('tek', 'dis', '<span>' + T('TEK') + '</span>'); kutu('yuksek', 'dis', '<span>19–36</span>');
     K.className = 'rlTahta' + (Y.yatay ? ' yatay' : '');
-    K.innerHTML = h.join('') + '<div class="rlFisler" id="rlFisler"></div><div class="rlDolly" id="rlDolly" hidden></div>';
+    K.innerHTML = h.join('') + '<div class="rlFisler" id="rlFisler"></div><div class="rlDolly" id="rlDolly" hidden></div><div class="rlBasSay" id="rlBasSay"></div>';
     fisCiz();
   }
   function cipRenk(m) { let i = 0; CIP.forEach(([d], j) => { if (m >= d) i = j; }); return CIP[i]; }
@@ -228,18 +228,66 @@
     $('rlTahta').querySelectorAll('.isik').forEach(x => x.classList.remove('isik'));
     R.botBahis = []; fisCiz(); sonucKapat();
   }
-  function bahisKoy(a) {
-    if (R.donuyor || !a) return;
+  // tek fiş koy; grup verilirse (basılı tutma) hepsi tek "geri al" ile kalkar. Sınır aşılırsa false.
+  function bahisKoy(a, grup) {
+    if (R.donuyor || !a) return false;
     tabloTemizle();
     const d = CIP[R.cip][0], ust = MASA_UST[seviyeSinir()];
-    if (toplamBahis() + d > ust) { tost(T('Masa sınırı {0} · daha yüksek bahis için seviye atla', kisa(ust))); return; }
-    if (v.cuzdan < toplamBahis() + d) { tost(T('Bu bahis için fasulyen yetmiyor')); return; }
-    R.bahis[a] = (R.bahis[a] || 0) + d; R.yigin.push([[a, d]]); cal('fis'); ruletUst();
+    if (toplamBahis() + d > ust) { tost(T('Masa sınırı {0} · daha yüksek bahis için seviye atla', kisa(ust))); return false; }
+    if (v.cuzdan < toplamBahis() + d) { tost(T('Bu bahis için fasulyen yetmiyor')); return false; }
+    R.bahis[a] = (R.bahis[a] || 0) + d;
+    if (grup) grup.push([a, d]); else R.yigin.push([[a, d]]);
+    cal('fis', 0, grup ? .5 : 1); ruletUst();
     const f = $('rlFisler').querySelector('[data-b="' + a + '"]'); if (f) { f.classList.add('yeni'); }
+    if (!grup && !v.rlIpucu) { v.rlIpucu = 1; kaydet(); setTimeout(() => tost(T('İpucu: parmağını basılı tutarsan fiş eklemeye devam eder')), 600); }
+    return true;
+  }
+  // basılı tutma: 0,55 sn bekler (yanlışlıkla dokunmada koymaz), sonra giderek hızlanarak fiş ekler.
+  // Parmak kayarsa iptal; bir tutuşta en çok 40 fiş; sınır ya da cüzdan yetmezse durur.
+  const BAS_ESIK = 550, BAS_EN = 40;
+  let bas = null;
+  function basBitir(yut) {
+    if (!bas) return;
+    clearTimeout(bas.z);
+    if (!bas.grup.length) { const i = R.yigin.indexOf(bas.grup); if (i >= 0) R.yigin.splice(i, 1); }
+    if (bas.n) { R.yut = !!yut; const B = $('rlBasSay'); if (B) B.classList.remove('acik'); }
+    bas = null;
+  }
+  function basAdim() {
+    if (!bas) return;
+    if (!bahisKoy(bas.a, bas.grup) || ++bas.n >= BAS_EN) { basSayYaz(); basBitir(true); return; }
+    basSayYaz();
+    bas.z = setTimeout(basAdim, Math.max(140, 360 - bas.n * 22));
+  }
+  function basSayYaz() {
+    if (!bas) return;
+    const B = $('rlBasSay'), [x, y] = fisYeri(bas.a), top = bas.grup.reduce((t, g) => t + g[1], 0);
+    B.textContent = '×' + bas.grup.length + ' · ' + tamSayi(top);
+    B.style.left = x + 'px'; B.style.top = y + 'px'; B.classList.add('acik');
+  }
+  function basKur() {
+    const K = $('rlTahta');
+    K.addEventListener('pointerdown', e => {
+      basBitir();
+      if (R.donuyor || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      const r = K.getBoundingClientRect(), a = noktaBahis(e.clientX - r.left, e.clientY - r.top);
+      if (!a) return;
+      bas = {a, x: e.clientX, y: e.clientY, n: 0, grup: [], z: 0};
+      bas.z = setTimeout(() => { if (!bas) return; R.yigin.push(bas.grup); basAdim(); }, BAS_ESIK);
+    });
+    K.addEventListener('pointermove', e => { if (bas && Math.hypot(e.clientX - bas.x, e.clientY - bas.y) > 14) basBitir(bas.n > 0); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => K.addEventListener(t, () => basBitir(bas && bas.n > 0)));
+    K.addEventListener('contextmenu', e => e.preventDefault());
+    K.addEventListener('click', e => {
+      if (R.yut) { R.yut = false; return; } // basılı tutmanın ardından gelen tıklama ayrıca fiş koymasın
+      if (R.donuyor) return;
+      const r = K.getBoundingClientRect();
+      bahisKoy(noktaBahis(e.clientX - r.left, e.clientY - r.top));
+    });
   }
   function geriAl() {
     if (R.donuyor) return;
-    const g = R.yigin.pop(); if (!g) return;
+    let g = R.yigin.pop(); while (g && !g.length) g = R.yigin.pop(); if (!g) return;
     g.forEach(([a, m]) => { R.bahis[a] -= m; if (R.bahis[a] <= 0) delete R.bahis[a]; });
     cal('pas', 0, .5); ruletUst();
   }
@@ -425,6 +473,7 @@
       od('ORPHELINS', '5 fiş: 1, 6/9, 14/17, 17/20, 31/34') + od('ZÉRO', '4 fiş: 0/3, 12/15, 26, 32/35') +
       '<p class="ipucu">Top 0\'a düşerse dış bahislerin hepsi kaybeder. Kasa avantajı her bahiste %2,7\'dir: uzun vadede bahislerin bu kadarı kasada kalır.</p>' +
       '<p class="ipucu">Masadaki diğer oyuncular bilgisayar oyuncularıdır 🤖; bahisleri seninkileri etkilemez.</p>' +
+      '<p class="ipucu">Bir yere parmağını basılı tutarsan yarım saniye sonra fiş eklenmeye başlar ve giderek hızlanır; parmağını kaldırınca durur. Geri al, tutuşta eklenen fişlerin hepsini birden kaldırır.</p>' +
       '<p class="ipucu"><b>Geri al</b> son koyduğun fişi kaldırır, <b>Tekrarla</b> son elin bahislerini yeniden koyar, <b>×2</b> masadaki bahisleri ikiye katlar. Masa sınırı seviyenle yükselir. Yalnızca eğlence içindir; fasulye paraya ya da ödüle çevrilemez.</p>');
   }
 
@@ -464,11 +513,7 @@
       R.yigin.push(Object.entries(R.bahis)); for (const a in R.bahis) R.bahis[a] *= 2; cal('fis'); ruletUst();
     };
     $('rlPistBtn').onclick = () => { R.pist = !R.pist; $('rlPist').toggleAttribute('hidden', !R.pist); if (R.pist) pistCiz(); cal('pas', 0, .4); ruletUst(); };
-    $('rlTahta').addEventListener('click', e => {
-      if (R.donuyor) return;
-      const r = $('rlTahta').getBoundingClientRect();
-      bahisKoy(noktaBahis(e.clientX - r.left, e.clientY - r.top));
-    });
+    basKur();
     let zam = 0;
     const yeniden = () => { clearTimeout(zam); zam = setTimeout(() => { if ($('ekranRulet').hidden) return; tahtaCiz(); if (R.pist) pistCiz(); if (R.temizle && R.sonuc !== null) tabloTemizle(); ruletUst(); }, 120); };
     if (window.ResizeObserver) new ResizeObserver(yeniden).observe($('rlTahta'));

@@ -44,9 +44,10 @@
       const acik = makineAcik(m), kart = document.createElement('button');
       kart.className = 'slotKart' + (acik ? '' : ' kilitli');
       kart.style.setProperty('--t1', m.tema[0]); kart.style.setProperty('--t2', m.tema[1]); kart.style.setProperty('--t3', m.tema[2]);
-      const ust = Object.keys(m.o).filter(s => m.sem[s] && m.sem[s].g).sort((a, b) => (m.o[b][m.o[b].length - 1] || 0) - (m.o[a][m.o[a].length - 1] || 0)).slice(0, 3);
+      // önizleme: makinenin kimliğini taşıyan 3 sembol (tanımlıysa m.onizle, yoksa en çok ödeyen resimli semboller)
+      const ust = m.onizle || Object.keys(m.o).filter(s => m.sem[s] && m.sem[s].g).sort((a, b) => (m.o[b][m.o[b].length - 1] || 0) - (m.o[a][m.o[a].length - 1] || 0)).slice(0, 3);
       kart.innerHTML = (m.biriktir ? '<span class="skRozet">' + T('BİRİKTİREN') + '</span>' : bolum(m) === 'nostalji' ? '<span class="skRozet nos">' + T('KLASİK') + '</span>' : '') +
-        '<span class="skSem">' + (ust.length ? ust : Object.keys(m.sem).filter(s => m.sem[s].g).slice(0, 3)).map(s => '<img src="' + m.sem[s].g + '" alt="">').join('') + '</span><b>' + esc(m.ad) + '</b><small>' + esc(m.alt) + '</small>' +
+        '<span class="skSem">' + (ust.length ? ust : Object.keys(m.sem).filter(s => m.sem[s].g).slice(0, 3)).map(s => m.sem[s].g ? '<img src="' + m.sem[s].g + '" alt="">' : '<span class="skMini">' + semHtml(m, s) + '</span>').join('') + '</span><b>' + esc(m.ad) + '</b><small>' + esc(m.alt) + '</small>' +
         (acik ? '' : '<span class="skKilit">🔒 Seviye ' + m.sv + '</span>');
       kart.onclick = () => { if (!acik) { tost(m.ad + ' seviye ' + m.sv + '\'de açılır'); cal('pas', 0, .4); return; } cal('pas', 0, .4); makineAc(m); };
       L.appendChild(kart);
@@ -89,6 +90,48 @@
     I.appendChild(svg);
     $('slotCizgi').setAttribute('viewBox', '0 0 ' + (m.sut * 100) + ' ' + ((m.degisken ? m.degisken[1] : m.sat) * 100));
     $('slotCizgi').innerHTML = '';
+  }
+  // ---- kol: aşağı çekince (ya da dokununca) ÇEVİR'e basar ----
+  function kolKur() {
+    const K = $('slotKol'); if (!K) return;
+    const L = () => Math.max(60, K.clientHeight - 24);
+    const kAyar = k => { K.style.setProperty('--k', k.toFixed(3)); };
+    const kSimdi = () => parseFloat(K.style.getPropertyValue('--k')) || 1;
+    let anZ = 0;
+    const anim = (hedef, ms, son) => {
+      cancelAnimationFrame(anZ); const b = kSimdi(), t0 = performance.now();
+      const f = t => { const x = Math.min(1, (t - t0) / ms), e = hedef < b ? x * x : 1 - Math.pow(1 - x, 3) * Math.cos(x * 6) * (1 - x * .4);
+        kAyar(b + (hedef - b) * Math.min(1.08, e)); if (x < 1) anZ = requestAnimationFrame(f); else { kAyar(hedef); son && son(); } };
+      anZ = requestAnimationFrame(f);
+    };
+    const hazir = () => !S.donuyor && !$('slotCevir').disabled && !$('ekranSlot').hidden;
+    const tikirti = () => { for (let i = 0; i < 4; i++) setTimeout(() => { try { ses(260 - i * 25, .025, 'square'); } catch (e) {} }, i * 45); };
+    const birakCevir = () => { K.classList.add('cekiliyor'); tikirti(); $('slotCevir').click(); anim(1, 650, () => K.classList.remove('cekiliyor')); };
+    let suruk = null;
+    K.addEventListener('pointerdown', e => {
+      if (!hazir()) return;
+      K.style.setProperty('--L', L() + 'px');
+      try { K.setPointerCapture(e.pointerId); } catch (x) {}
+      suruk = {y: e.clientY, k: 1, oynadi: false}; K.classList.add('cekiliyor');
+    });
+    K.addEventListener('pointermove', e => {
+      if (!suruk) return;
+      const dy = e.clientY - suruk.y; if (Math.abs(dy) > 6) suruk.oynadi = true;
+      suruk.k = Math.max(-0.8, Math.min(1, 1 - dy / (L() * 0.55))); kAyar(suruk.k);
+    });
+    const birak = () => {
+      if (!suruk) return; const d = suruk; suruk = null;
+      if (!hazir()) { anim(1, 300, () => K.classList.remove('cekiliyor')); return; }
+      if (d.k < 0.15) birakCevir(); // yeterince çekildi
+      else if (!d.oynadi) anim(-0.8, 170, birakCevir); // dokunma: kol kendisi iner
+      else anim(1, 300, () => K.classList.remove('cekiliyor')); // az çekildi: geri döner, çevirmez
+    };
+    K.addEventListener('pointerup', birak); K.addEventListener('pointercancel', birak);
+    K.addEventListener('contextmenu', e => e.preventDefault());
+    const durum = () => K.classList.toggle('kapali', !hazir());
+    new MutationObserver(durum).observe($('slotCevir'), {attributes: true, attributeFilter: ['disabled']});
+    if (window.ResizeObserver) new ResizeObserver(() => K.style.setProperty('--L', L() + 'px')).observe(K);
+    durum();
   }
   function boyutla() {
     if (!S.m || S.donuyor || $('ekranSlot').hidden) return;
@@ -426,6 +469,7 @@
     if (window.ResizeObserver) new ResizeObserver(boyutla).observe($('slotIzgaraKutu'));
     addEventListener('resize', boyutla);
     window.Rulet && Rulet.kur();
+    kolKur();
   }
   window.Kumarhane = {acik: KUMARHANE_ACIK, slotSalonAc, makineAc, ruletAc, _khModal: khModal, get _tutar() { return window.Rulet && Rulet._tutar; }, get _katsayi() { return window.Rulet && Rulet._katsayi; }, get _R() { return window.Rulet && Rulet._R; }, _S: S, _BAHIS: BAHIS};
   kur();
