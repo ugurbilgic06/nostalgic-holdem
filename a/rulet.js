@@ -267,18 +267,42 @@
   }
   function basKur() {
     const K = $('rlTahta');
-    K.addEventListener('pointerdown', e => {
+    let sonDokunma = 0;
+    const basla = (x, y) => {
       basBitir();
-      if (R.donuyor || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      const r = K.getBoundingClientRect(), a = noktaBahis(e.clientX - r.left, e.clientY - r.top);
+      if (R.donuyor) return;
+      const r = K.getBoundingClientRect(), a = noktaBahis(x - r.left, y - r.top);
       if (!a) return;
-      bas = {a, x: e.clientX, y: e.clientY, n: 0, grup: [], z: 0};
+      bas = {a, x, y, n: 0, grup: [], z: 0};
       bas.z = setTimeout(() => { if (!bas) return; R.yigin.push(bas.grup); basAdim(); }, BAS_ESIK);
+    };
+    const hareket = (x, y, tol) => { if (bas && Math.hypot(x - bas.x, y - bas.y) > tol) basBitir(bas.n > 0); };
+    // Dokunmatik: Android WebView'de uzun basış metin seçimi/kaydırma olarak algılanıp parmak olayını
+    // iptal ediyordu (tek fiş). Dokunuşu tamamen biz yönetiyoruz: kısa dokunuş = bir fiş, basılı tutma = seri fiş.
+    K.addEventListener('touchstart', e => {
+      if (e.touches.length > 1) { basBitir(bas && bas.n > 0); return; }
+      e.preventDefault(); sonDokunma = Date.now();
+      const t = e.changedTouches[0]; basla(t.clientX, t.clientY);
+    }, {passive: false});
+    K.addEventListener('touchmove', e => { e.preventDefault(); const t = e.changedTouches[0]; hareket(t.clientX, t.clientY, 22); }, {passive: false});
+    K.addEventListener('touchend', e => {
+      e.preventDefault(); sonDokunma = Date.now();
+      if (bas && !bas.n) { const a = bas.a; basBitir(); bahisKoy(a); } else basBitir(true);
+      R.yut = false;
+    }, {passive: false});
+    K.addEventListener('touchcancel', () => basBitir(bas && bas.n > 0));
+    // Fare ve kalem
+    K.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch' || Date.now() - sonDokunma < 800) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      try { K.setPointerCapture(e.pointerId); } catch (_) {}
+      basla(e.clientX, e.clientY);
     });
-    K.addEventListener('pointermove', e => { if (bas && Math.hypot(e.clientX - bas.x, e.clientY - bas.y) > 14) basBitir(bas.n > 0); });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => K.addEventListener(t, () => basBitir(bas && bas.n > 0)));
+    K.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') hareket(e.clientX, e.clientY, 14); });
+    ['pointerup', 'pointercancel'].forEach(t => K.addEventListener(t, e => { if (e.pointerType !== 'touch') basBitir(bas && bas.n > 0); }));
     K.addEventListener('contextmenu', e => e.preventDefault());
     K.addEventListener('click', e => {
+      if (Date.now() - sonDokunma < 800) return; // dokunuş zaten işlendi
       if (R.yut) { R.yut = false; return; } // basılı tutmanın ardından gelen tıklama ayrıca fiş koymasın
       if (R.donuyor) return;
       const r = K.getBoundingClientRect();

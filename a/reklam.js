@@ -9,12 +9,14 @@
   // ---- test ayarları: yalnızca test derlemesinde (debuggable APK) ya da yerel sunucuda ----
   // Play'e giden release derlemesinde Kopru.testSurumu() "0" döner; kayıtlı test ayarı olsa bile yok sayılır.
   const Test = (function () {
-    let acik = false;
-    try { acik = !!(K && K.testSurumu && K.testSurumu() === '1'); } catch (e) {}
+    let acik = false, apk = false;
+    try { apk = acik = !!(K && K.testSurumu && K.testSurumu() === '1'); } catch (e) {}
     try { if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) acik = true; } catch (e) {}
     let ayar = {};
     if (acik) { try { ayar = JSON.parse(localStorage.getItem('vardan.test') || '{}') || {}; } catch (e) {} }
     if (!Array.isArray(ayar.kapali)) ayar.kapali = [];
+    // test APK'sında slot ve rulet varsayılan olarak her yerde açık; Ayarlar > Test'ten kapatılabilir
+    if (apk && !ayar.ulke) ayar.ulke = 'acik';
     return {
       acik, ayar,
       kaydet() { if (!acik) return; try { localStorage.setItem('vardan.test', JSON.stringify(ayar)); } catch (e) {} },

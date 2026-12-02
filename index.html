@@ -511,6 +511,7 @@ body.bjde .bar{display:none}
 .lSahneSag{flex:1;min-width:0}
 .modlar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 body.kumarhaneYok .modlar{grid-template-columns:repeat(2,1fr)!important}
+@media (min-width:700px){body.kumarhaneYok .modlar{grid-template-columns:repeat(3,1fr)!important}}@media (orientation:landscape){body.kumarhaneYok .modlar{grid-template-columns:repeat(4,1fr)!important}}
 .modlar button{position:relative;container-type:inline-size}
 .modYazi{transform-origin:50% 100%}
 .modYazi{position:absolute;left:4%;right:4%;bottom:8%;text-align:center;pointer-events:none;text-transform:uppercase;white-space:nowrap;font:700 14px/1 'Oswald',sans-serif;font-size:15cqw;letter-spacing:.01em;color:#fff4d6;text-shadow:0 0 2px #000,0 2px 3px #000,0 0 8px #0009}
@@ -944,13 +945,14 @@ body.slotta .bar,body.rulette .bar{display:none}
 .skKilit{position:absolute;top:8px;right:8px;font:600 11px 'Oswald',sans-serif;background:#000c;border:1px solid #fff4;border-radius:10px;padding:2px 7px}
 #ekranSlot{--t1:#7a1418;--t2:#22030a;--t3:#d4af37}
 /* 1.26 slot kolu: aşağı çek ya da dokun → çevir */
-#ekranSlot .slotSahne{padding-right:46px}
-.slotKol{--k:1;--L:120px;position:absolute;right:6px;top:30%;width:38px;height:34%;min-height:110px;z-index:3;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
-.slotKol .kolYuva{position:absolute;left:-4px;bottom:0;width:26px;height:40px;border-radius:4px 14px 14px 4px;background:linear-gradient(90deg,#5a5a5a,#e8e8e8 35%,#ffffff 50%,#9a9a9a 80%,#5a5a5a);box-shadow:0 4px 8px #000a,inset 0 0 0 1px #0006}
-.slotKol .kolYuva::after{content:'';position:absolute;left:9px;top:11px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#9a9a9a 55%,#444);box-shadow:0 1px 2px #000}
-.slotKol .kolMil{position:absolute;left:13px;bottom:20px;width:8px;height:var(--L);border-radius:4px;transform-origin:50% 100%;transform:scaleY(var(--k));background:linear-gradient(90deg,#707070,#f6f6f6 40%,#ffffff 50%,#8c8c8c);box-shadow:1px 0 3px #0008}
-.slotKol .kolTop{position:absolute;left:3px;top:calc(var(--L) * (1 - var(--k)) - 14px);width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb0b0,#e0202a 40%,#8a0008 75%,#4a0004);box-shadow:0 4px 8px #000b,inset 0 -3px 4px #0005}
-.slotKol .kolTop::after{content:'';position:absolute;left:7px;top:5px;width:9px;height:6px;border-radius:50%;background:#fff9;filter:blur(1px)}
+#ekranSlot .slotSahne{padding-right:16px}
+/* kol: kabinin sağ kenarına takılı, makaralardan yer çalmaz (yarısı kabin çerçevesinin üstünde) */
+.slotKol{--k:1;--L:120px;position:absolute;right:-15px;top:32%;width:26px;height:34%;min-height:100px;z-index:4;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.slotKol .kolYuva{position:absolute;left:2px;bottom:0;width:20px;height:34px;border-radius:3px 11px 11px 3px;background:linear-gradient(90deg,#4a4a4a,#d8d8d8 35%,#fff 50%,#8a8a8a 80%,#4a4a4a);box-shadow:0 3px 6px #000a,inset 0 0 0 1px #0006}
+.slotKol .kolYuva::after{content:'';position:absolute;left:5px;top:10px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#9a9a9a 55%,#444);box-shadow:0 1px 2px #000}
+.slotKol .kolMil{position:absolute;left:9px;bottom:17px;width:6px;height:var(--L);border-radius:3px;transform-origin:50% 100%;transform:scaleY(var(--k));background:linear-gradient(90deg,#707070,#f6f6f6 40%,#fff 50%,#8c8c8c);box-shadow:1px 0 3px #0008}
+.slotKol .kolTop{position:absolute;left:1px;top:calc(var(--L) * (1 - var(--k)) - 11px);width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb0b0,#e0202a 40%,#8a0008 75%,#4a0004);box-shadow:0 3px 6px #000b,inset 0 -3px 4px #0005}
+.slotKol .kolTop::after{content:'';position:absolute;left:5px;top:4px;width:7px;height:5px;border-radius:50%;background:#fff9;filter:blur(1px)}
 .slotKol.kapali{opacity:.55;cursor:default}
 .slotKol:not(.kapali) .kolTop{animation:kolCagir 2.4s ease-in-out infinite}
 .slotKol.cekiliyor .kolTop{animation:none}
@@ -974,6 +976,7 @@ body.slotta .bar,body.rulette .bar{display:none}
 .serit{will-change:transform}.sutun.donuyor .serit{filter:blur(1.2px)}
 .hucre{display:flex;align-items:center;justify-content:center;position:relative;overflow:visible}
 .hucre img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 3px 2px #0006);pointer-events:none}
+.hucre img.s3d{width:92%;height:92%;filter:drop-shadow(0 4px 3px #0008)}
 .hucre em{position:absolute;bottom:3%;left:0;right:0;text-align:center;font:700 calc(var(--hc)*.12) 'Oswald',sans-serif;font-style:normal;color:#fff;text-shadow:0 1px 2px #000;letter-spacing:.5px}
 .hucre .rozet{position:absolute;top:4%;right:4%;min-width:22px;padding:1px 4px;border-radius:8px;background:#000c;border:1px solid var(--t3);color:#ffe680;font:700 calc(var(--hc)*.15) 'Oswald',sans-serif;line-height:1.1}
 .hucre[data-s="B"] .rozet{top:auto;bottom:6%;right:auto;left:50%;transform:translateX(-50%);font-size:calc(var(--hc)*.17)}
@@ -1109,7 +1112,7 @@ body.slotta .bar,body.rulette .bar{display:none}
 .rlDolly[hidden]{display:none}
 .rlBasSay{position:absolute;z-index:6;transform:translate(-50%,-190%) scale(.6);opacity:0;pointer-events:none;padding:3px 9px;border-radius:12px;background:#000d;border:1.5px solid #ffd54a;color:#ffe680;font:700 13px 'Oswald',sans-serif;white-space:nowrap;transition:opacity .2s,transform .2s}
 .rlBasSay.acik{opacity:1;transform:translate(-50%,-190%)}
-.rlTahta{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rlTahta{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}.rlTahta *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @keyframes dolly{from{transform:translate(-50%,-180%);opacity:0}}
 .rlPist{position:absolute;inset:8px;z-index:5;width:calc(100% - 16px);height:calc(100% - 16px);background:radial-gradient(ellipse at 50% 45%,#13693a,#0a3f20);border-radius:10px}
 .rlPist[hidden]{display:none}
@@ -1396,8 +1399,8 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
    <div class="slotBanner" id="slotBanner"></div></div>
   <div class="slotTutlar" id="slotTutlar" hidden></div>
   <div class="slotKazan" id="slotKazan"></div>
+  <div class="slotKol" id="slotKol" role="button" aria-label="Kol" title="Kol"><i class="kolYuva"></i><i class="kolMil"></i><b class="kolTop"></b></div>
  </div>
- <div class="slotKol" id="slotKol" role="button" aria-label="Kol" title="Kol"><i class="kolYuva"></i><i class="kolMil"></i><b class="kolTop"></b></div>
  <div class="secimPanel" id="secimPanel" hidden><div class="secimKutu"><h3>HAZİNE BONUSU</h3><p id="secimYazi"></p><div class="secimIzgara" id="secimIzgara"></div></div></div>
  </div>
  <div class="bjAlt slotAlt">
@@ -2305,8 +2308,37 @@ $('magazaModal').querySelectorAll('[data-kapat]').forEach(b=>b.addEventListener(
 goster(tok?'ekranMasa':'ekranAna');if(tok)baslatDongu();
 
 // ---- açılış perdesi ----
+// açılış sesi: yükselen gerilim → amblem dolunca patlama ve pirinç akor → harfler inerken çan arpeji (tamamen sentez, dosya yok)
+function perdeSesi(){if(!v.ses||(v.sesAyar||{}).efekt===false)return null;let A;try{A=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}
+ const t0=A.currentTime+.05,ana=A.createGain();ana.gain.value=.55;ana.connect(A.destination);
+ const yan=A.createConvolver(),ir=A.createBuffer(2,A.sampleRate*2.2,A.sampleRate);for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.6)}
+ yan.buffer=ir;const yk=A.createGain();yk.gain.value=.32;yan.connect(yk);yk.connect(ana);
+ const gurultu=sn=>{const b=A.createBuffer(1,A.sampleRate*sn,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=A.createBufferSource();n.buffer=b;return n};
+ const bag=(n,kuru)=>{n.connect(ana);if(!kuru)n.connect(yan)};
+ // 1) yükselen gerilim (0 → 0,95 sn)
+ const n1=gurultu(1.1),bp=A.createBiquadFilter(),g1=A.createGain();bp.type='bandpass';bp.Q.value=3;bp.frequency.setValueAtTime(300,t0);bp.frequency.exponentialRampToValueAtTime(7000,t0+.95);
+ g1.gain.setValueAtTime(.025,t0);g1.gain.exponentialRampToValueAtTime(.35,t0+.9);g1.gain.exponentialRampToValueAtTime(.0001,t0+1.02);n1.connect(bp);bp.connect(g1);bag(g1);n1.start(t0);n1.stop(t0+1.1);
+ const lp=A.createBiquadFilter(),g2=A.createGain();lp.type='lowpass';lp.frequency.setValueAtTime(400,t0);lp.frequency.exponentialRampToValueAtTime(5000,t0+.95);
+ g2.gain.setValueAtTime(.02,t0);g2.gain.exponentialRampToValueAtTime(.16,t0+.9);g2.gain.exponentialRampToValueAtTime(.0001,t0+1);lp.connect(g2);bag(g2);
+ [0,7,-5].forEach(dt=>{const o=A.createOscillator();o.type='sawtooth';o.detune.value=dt;o.frequency.setValueAtTime(98,t0);o.frequency.exponentialRampToValueAtTime(392,t0+.95);o.connect(lp);o.start(t0);o.stop(t0+1.05)});
+ // 2) patlama (0,95 sn): derin vuruş + parlak çarpma + pirinç akor
+ const tp=t0+.95,k=A.createOscillator(),gk=A.createGain();k.type='sine';k.frequency.setValueAtTime(130,tp);k.frequency.exponentialRampToValueAtTime(38,tp+.5);
+ gk.gain.setValueAtTime(.9,tp);gk.gain.exponentialRampToValueAtTime(.0001,tp+.8);k.connect(gk);bag(gk,1);k.start(tp);k.stop(tp+.85);
+ const n2=gurultu(.6),hp=A.createBiquadFilter(),g3=A.createGain();hp.type='highpass';hp.frequency.value=2500;g3.gain.setValueAtTime(.4,tp);g3.gain.exponentialRampToValueAtTime(.0001,tp+.5);n2.connect(hp);hp.connect(g3);bag(g3);n2.start(tp);
+ const al=A.createBiquadFilter(),ga=A.createGain();al.type='lowpass';al.frequency.setValueAtTime(3200,tp);al.frequency.exponentialRampToValueAtTime(900,tp+2);
+ ga.gain.setValueAtTime(.0001,tp);ga.gain.exponentialRampToValueAtTime(.12,tp+.03);ga.gain.setTargetAtTime(.055,tp+.2,.4);ga.gain.setValueAtTime(.055,tp+1.9);ga.gain.exponentialRampToValueAtTime(.0001,tp+3);al.connect(ga);bag(ga);
+ [130.8,196,261.6,329.6,392,523.3].forEach((f,i)=>[-6,6].forEach(dt=>{const o=A.createOscillator();o.type=i<2?'triangle':'sawtooth';o.frequency.value=f;o.detune.value=dt;o.connect(al);o.start(tp);o.stop(tp+3.1)}));
+ // 3) çan arpeji (harfler inerken)
+ [1046.5,1318.5,1568,2093,2637,3136].forEach((f,i)=>{const t=tp+.3+i*.075,o=A.createOscillator(),o2=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.76;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g);o2.connect(g);bag(g);o.start(t);o2.start(t);o.stop(t+1.2);o2.stop(t+1.2)});
+ // 4) perde açılırken süpürme (3,55 sn)
+ const ta=t0+3.5,n3=gurultu(1),b3=A.createBiquadFilter(),g4=A.createGain();b3.type='bandpass';b3.Q.value=1.5;b3.frequency.setValueAtTime(3500,ta);b3.frequency.exponentialRampToValueAtTime(250,ta+.9);
+ g4.gain.setValueAtTime(.0001,ta);g4.gain.exponentialRampToValueAtTime(.22,ta+.15);g4.gain.exponentialRampToValueAtTime(.0001,ta+.95);n3.connect(b3);b3.connect(g4);bag(g4);n3.start(ta);
+ ana.gain.setValueAtTime(.55,t0+4.2);ana.gain.linearRampToValueAtTime(0,t0+4.8);const kapat=()=>{if(A.state!=='closed'){const r=A.close();r&&r.catch&&r.catch(()=>{})}};A.kapat=kapat;setTimeout(kapat,5200);
+ return A}
 (function(){const P=$('perde');if(!P)return;let bitti=false;const ac=()=>{if(bitti)return;bitti=true;P.classList.add('acil');setTimeout(()=>P.remove(),1500)};
  setTimeout(()=>P.classList.add('goster'),200);setTimeout(ac,3600);P.addEventListener('click',ac);
+ try{const A=perdeSesi();if(A&&A.state!=='running'){const r=A.resume&&A.resume();r&&r.catch&&r.catch(()=>{});setTimeout(()=>{if(A.state!=='running')A.kapat()},2600)}}catch(e){}
  // altın kıvılcım ve fasulye patlaması (amblem dolunca)
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const C=$('perdeKv'),g=C.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);let W,H;

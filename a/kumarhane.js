@@ -25,7 +25,9 @@
     if (s === ' ' || s === undefined) return '';
     const d = m.sem[s] || {};
     if (d.bos) return '';
-    let h = d.yedi ? '<i class="s7">7</i>' : d.bar !== undefined ? '<i class="sBar b' + d.bar + '">' + (d.bar ? '<span>BAR</span>'.repeat(d.bar) : '<span>BAR</span>') + '</i>' : d.t ? '<i class="sHarf" style="--hc:' + d.c + '">' + d.t + '</i>' : '<img src="' + d.g + '" alt="">';
+    // 7, BAR ve harfler three.js ile 3B işlenmiş görseller (araclar/sembol3d); diğerleri Fluent 3D
+    const u3 = d.yedi ? 'yedi' : d.bar !== undefined ? 'bar' + d.bar : d.t ? d.t : '';
+    let h = u3 ? '<img class="s3d" src="a/s/3d_' + u3 + '.webp" alt="' + (d.yedi ? '7' : d.bar !== undefined ? 'BAR' : d.t) + '">' : '<img src="' + d.g + '" alt="">';
     if (d.etiket) h += '<em>' + d.etiket + '</em>';
     if (ek) h += '<b class="rozet' + (/^[A-Z]{4,}$/.test(ek) ? ' jp' : '') + '">' + ek + '</b>';
     return h;
@@ -128,6 +130,16 @@
     };
     K.addEventListener('pointerup', birak); K.addEventListener('pointercancel', birak);
     K.addEventListener('contextmenu', e => e.preventDefault());
+    // makaraları aşağı kaydırmak da kolu çeker
+    const Z = $('slotIzgaraKutu'); let kay = null;
+    const kayBasla = y => { kay = hazir() ? {y, k: false} : null; };
+    const kayHareket = y => { if (kay && !kay.k && y - kay.y > 45) { kay.k = true; K.style.setProperty('--L', L() + 'px'); K.classList.add('cekiliyor'); anim(-0.8, 170, birakCevir); } };
+    Z.addEventListener('touchstart', e => { if (e.touches.length === 1) kayBasla(e.touches[0].clientY); else kay = null; }, {passive: true});
+    Z.addEventListener('touchmove', e => kayHareket(e.touches[0].clientY), {passive: true});
+    Z.addEventListener('touchend', () => { kay = null; });
+    Z.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) kayBasla(e.clientY); });
+    Z.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') kayHareket(e.clientY); });
+    Z.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') kay = null; });
     const durum = () => K.classList.toggle('kapali', !hazir());
     new MutationObserver(durum).observe($('slotCevir'), {attributes: true, attributeFilter: ['disabled']});
     if (window.ResizeObserver) new ResizeObserver(() => K.style.setProperty('--L', L() + 'px')).observe(K);
