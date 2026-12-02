@@ -822,7 +822,10 @@ body{background:#0d0705!important;color:var(--krem)}
 #perde .sunar{font:500 italic clamp(13px,3vw,18px) Georgia,serif;color:#f1e4c6cc;letter-spacing:.2em;margin-top:10px}
 #perde .vs:after{content:"";position:absolute;inset:-10% -5%;background:linear-gradient(100deg,transparent 35%,#fff9 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;-webkit-background-clip:text;mix-blend-mode:overlay;animation:parilti 1.6s .9s ease-in-out}
 @keyframes parilti{to{background-position:-60% 0}}
-#perde.acil .gec{opacity:0}
+#perde.acil .gec{opacity:0}#perde.bekle .gec{opacity:0}
+#perde .basla{position:absolute;left:0;right:0;top:50%;z-index:5;text-align:center;font:600 clamp(16px,4.6vw,26px) 'Oswald',sans-serif;letter-spacing:.32em;color:#ffe28a;text-shadow:0 0 14px #ffb40088,0 2px 6px #000;opacity:0;pointer-events:none;transition:opacity .3s}
+#perde.bekle .basla{opacity:1;animation:baslaNabiz 1.6s ease-in-out infinite}
+@keyframes baslaNabiz{0%,100%{opacity:.55;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
 #perde .gec{transition:opacity .3s;position:absolute;right:14px;bottom:14px;z-index:4;font:500 12px 'Oswald',sans-serif;color:#f1e4c699;letter-spacing:1px}
 /* 1.26 açılış: spot ışığı, çizilen amblem, yelpaze açan aslar, harf harf düşen VARDAN, altın kıvılcım patlaması */
 #perde .isik{position:absolute;inset:-20%;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(ellipse 38% 46% at 50% 44%,#fff3c455 0%,#ffcf6a22 40%,transparent 70%);transition:opacity .8s}
@@ -1227,7 +1230,7 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
  <div class="yazi"><div class="aslar"><i class="as s"><b>A</b>♠</i><i class="as k"><b>A</b>♥</i><i class="as k"><b>A</b>♦</i><i class="as s"><b>A</b>♣</i></div><i class="dalga"></i><i class="dalga d2"></i><svg class="amb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="url(#ikAltin)" stroke="#3a2200" stroke-width="2"/><circle cx="50" cy="50" r="39" fill="#1a0505"/>
  <path d="M50 24C40 38 28 43 28 55c0 8 7 13 14 12 3-.3 5-2 6-4-.5 7-3 11-9 14h22c-6-3-8.5-7-9-14 1 2 3 3.7 6 4 7 1 14-4 14-12 0-12-12-17-22-31Z" fill="url(#ikAltin)" stroke="#3a2200" stroke-width="1.2"/></svg>
  <div class="vs"><span style="--i:0">V</span><span style="--i:1">A</span><span style="--i:2">R</span><span style="--i:3">D</span><span style="--i:4">A</span><span style="--i:5">N</span></div><div class="st">STUDIOS</div><div class="sunar">sunar</div></div>
- <canvas id="perdeKv"></canvas><div class="gec">dokun · geç</div></div>
+ <canvas id="perdeKv"></canvas><div class="gec">dokun · geç</div><div class="basla">Başlamak için dokun</div></div>
 
 <div class="bar"><img class="logoImg" alt="Nostalgic Texas Hold'em" src="a/logo_y.webp"><span class="bosluk"></span>
 <span class="svRozet" id="svRozet">Sv 1</span>
@@ -1531,7 +1534,10 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
 
 <script src="a/yerel.js"></script>
 <script src="a/reklam.js"></script>
-<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})</script>
+<script>/* çevrimdışı önbellek. Yeni sürüm yüklenince sayfa kendini bir kez yeniler (açılıştan sonraki 25 sn içinde), sonra ise haber verir */
+if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{try{const sw=navigator.serviceWorker,eski=!!sw.controller,t=Date.now();let y=false;
+ sw.addEventListener('controllerchange',()=>{if(!eski||y)return;y=true;if(Date.now()-t<25000)location.reload();else try{tost('Yeni sürüm hazır, sayfayı yenile')}catch(e){}});
+ sw.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})}catch(e){}})</script>
 <script>
 'use strict';
 const K=window.Kopru||null,$=id=>document.getElementById(id),ANAHTAR='vardan.poker.1';
@@ -2309,7 +2315,8 @@ goster(tok?'ekranMasa':'ekranAna');if(tok)baslatDongu();
 
 // ---- açılış perdesi ----
 // açılış sesi: yükselen gerilim → amblem dolunca patlama ve pirinç akor → harfler inerken çan arpeji (tamamen sentez, dosya yok)
-function perdeSesi(){if(!v.ses||(v.sesAyar||{}).efekt===false)return null;let A;try{A=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}
+function perdeSesiAc(){if(!v.ses||(v.sesAyar||{}).efekt===false)return null;try{return new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+function perdeSesi(A){if(!A)return null;
  const t0=A.currentTime+.05,ana=A.createGain();ana.gain.value=.55;ana.connect(A.destination);
  const yan=A.createConvolver(),ir=A.createBuffer(2,A.sampleRate*2.2,A.sampleRate);for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.6)}
  yan.buffer=ir;const yk=A.createGain();yk.gain.value=.32;yan.connect(yk);yk.connect(ana);
@@ -2335,15 +2342,27 @@ function perdeSesi(){if(!v.ses||(v.sesAyar||{}).efekt===false)return null;let A;
  const ta=t0+3.5,n3=gurultu(1),b3=A.createBiquadFilter(),g4=A.createGain();b3.type='bandpass';b3.Q.value=1.5;b3.frequency.setValueAtTime(3500,ta);b3.frequency.exponentialRampToValueAtTime(250,ta+.9);
  g4.gain.setValueAtTime(.0001,ta);g4.gain.exponentialRampToValueAtTime(.22,ta+.15);g4.gain.exponentialRampToValueAtTime(.0001,ta+.95);n3.connect(b3);b3.connect(g4);bag(g4);n3.start(ta);
  ana.gain.setValueAtTime(.55,t0+4.2);ana.gain.linearRampToValueAtTime(0,t0+4.8);const kapat=()=>{if(A.state!=='closed'){const r=A.close();r&&r.catch&&r.catch(()=>{})}};A.kapat=kapat;setTimeout(kapat,5200);
+ A.sustur=()=>{try{const t=A.currentTime;ana.gain.cancelScheduledValues(t);ana.gain.setValueAtTime(ana.gain.value,t);ana.gain.linearRampToValueAtTime(0,t+.5)}catch(e){}setTimeout(kapat,700)};
  return A}
-(function(){const P=$('perde');if(!P)return;let bitti=false;const ac=()=>{if(bitti)return;bitti=true;P.classList.add('acil');setTimeout(()=>P.remove(),1500)};
- setTimeout(()=>P.classList.add('goster'),200);setTimeout(ac,3600);P.addEventListener('click',ac);
- try{const A=perdeSesi();if(A&&A.state!=='running'){const r=A.resume&&A.resume();r&&r.catch&&r.catch(()=>{});setTimeout(()=>{if(A.state!=='running')A.kapat()},2600)}}catch(e){}
+// Tarayıcı sesi kullanıcı dokunmadan başlatmaz (web). O durumda perde "dokun" diye bekler; dokununca ses ve gösteri birlikte başlar.
+// Android uygulamasında ses izni var, beklemeden başlar.
+(function(){const P=$('perde');if(!P)return;let bitti=false,basladi=false,A=null;
+ const ac=()=>{if(bitti)return;bitti=true;P.classList.remove('bekle');P.classList.add('acil');if(A&&A.sustur&&A.state==='running')A.sustur();setTimeout(()=>P.remove(),1500)};
+ const azHareket=matchMedia('(prefers-reduced-motion:reduce)').matches;let patla=()=>{};
+ const basla=sesli=>{if(basladi)return;basladi=true;P.classList.remove('bekle');
+  if(sesli)try{perdeSesi(A)}catch(e){}else if(A)try{A.close().catch(()=>{})}catch(e){}
+  setTimeout(()=>P.classList.add('goster'),200);setTimeout(ac,3600);setTimeout(()=>patla(150,520),950);setTimeout(()=>patla(70,380),1250)};
+ P.addEventListener('click',()=>{if(!basladi){if(A){const r=A.resume();r&&r.then?r.then(()=>basla(true),()=>basla(false)):basla(A.state==='running')}else basla(false)}else ac()});
+ try{A=perdeSesiAc()}catch(e){}
+ if(!A)basla(false);
+ else{try{A.addEventListener('statechange',()=>{if(!basladi&&A.state==='running')basla(true)})}catch(e){}
+  const r=A.resume&&A.resume();r&&r.catch&&r.catch(()=>{});if(A.state==='running')basla(true);
+  setTimeout(()=>{if(basladi)return;if(A.state==='running')basla(true);else P.classList.add('bekle')},700)}
  // altın kıvılcım ve fasulye patlaması (amblem dolunca)
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ if(azHareket)return;
  const C=$('perdeKv'),g=C.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);let W,H;
  const boy=()=>{W=C.clientWidth;H=C.clientHeight;C.width=W*dpr;C.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)};boy();
- const P0=[];const patla=(n,hiz)=>{const cx=W/2,cy=H*.44;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=hiz*(.35+Math.random()*.9);
+ const P0=[];patla=(n,hiz)=>{const cx=W/2,cy=H*.44;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=hiz*(.35+Math.random()*.9);
   P0.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-hiz*.25,o:1,r:Math.random()<.18?3+Math.random()*3:1+Math.random()*1.8,f:Math.random()<.18,c:Math.random()<.5?'#ffe28a':Math.random()<.5?'#ffd04a':'#fff6d8',d:.008+Math.random()*.012,t:Math.random()*6})}};
  let bas=0,son=0;const kare=z=>{if(!P.isConnected||bitti&&!P0.length)return;if(!bas)bas=z;const dt=Math.min(.05,(z-(son||z))/1000);son=z;
   g.clearRect(0,0,W,H);
@@ -2352,7 +2371,7 @@ function perdeSesi(){if(!v.ses||(v.sesAyar||{}).efekt===false)return null;let A;
    if(p.f){g.save();g.translate(p.x,p.y);g.rotate(p.t);g.fillStyle='#c98a1a';g.beginPath();g.ellipse(0,0,p.r*1.5,p.r,0,0,7);g.fill();g.fillStyle='#ffe28a';g.beginPath();g.ellipse(-p.r*.3,-p.r*.3,p.r*.6,p.r*.35,0,0,7);g.fill();g.restore()}
    else{g.fillStyle=p.c;g.shadowColor='#ffcf4a';g.shadowBlur=8;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill();g.shadowBlur=0}}
   g.globalAlpha=1;requestAnimationFrame(kare)};
- setTimeout(()=>patla(150,520),950);setTimeout(()=>patla(70,380),1250);requestAnimationFrame(kare);addEventListener('resize',boy,{once:true})})();
+ requestAnimationFrame(kare);addEventListener('resize',boy,{once:true})})();
 
 // üst ve alt çubuk yüksekliği CSS'e: dikey masa tam sığsın, lobi alt çubuğun arkasında kalmasın
 (function(){const ol=()=>{const b=document.querySelector('.bar'),a=document.querySelector('.lAltBar');if(b)document.documentElement.style.setProperty('--barH',b.getBoundingClientRect().height+'px');if(a)document.documentElement.style.setProperty('--altH',a.getBoundingClientRect().height+'px')};
