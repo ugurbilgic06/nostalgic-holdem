@@ -418,6 +418,12 @@ body.lobide .bar .logoImg{visibility:hidden}
 /* ===== blackjack ===== */
 .bj{--kw:min(15vw,13.5vh,74px);position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;background:#0d0604 url(a/lounge.jpg) center/cover;color:#fff;overflow:hidden}
 body.bjde .bar{display:none}
+.donBtn{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1.5px solid #d4af37;background:radial-gradient(circle at 50% 35%,#3a2412,#120904);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 2px 6px #000a}
+.donBtn svg{width:24px;height:24px;fill:none;stroke:#f3d27a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.donBtn:active{transform:rotate(-25deg)}.ust .donBtn{width:32px;height:32px}.ust .donBtn svg{width:20px;height:20px}
+.donYok .donBtn{display:none}
+.bjUst>.b{white-space:nowrap;flex:0 0 auto}
+@media (max-width:420px){.bjUst .bjBaslik{letter-spacing:2px;font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bjUst{gap:6px}.bjUst .donBtn{width:34px;height:34px}}
 .bjUst{display:flex;align-items:center;gap:8px;padding:6px 8px;background:linear-gradient(#000c,#0000)}
 .bjUst .b{min-height:34px;padding:4px 12px}
 .bjBaslik{flex:1;text-align:center;font-size:20px;color:#ffd54a;letter-spacing:4px;text-shadow:0 2px 0 #000}
@@ -953,6 +959,37 @@ body.slotta .bar,body.rulette .bar{display:none}
 .secimKutu{width:min(420px,96%);padding:14px;border-radius:18px;text-align:center;background:linear-gradient(160deg,var(--t1),var(--t2));border:3px solid var(--t3);box-shadow:0 0 30px var(--t3)}
 .secimKutu h3{margin:0;font:900 22px 'Cinzel',serif;color:var(--t3)}.secimKutu p{margin:4px 0 10px;font:500 14px 'Oswald',sans-serif;color:#f3e7c9}
 .secimIzgara{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+/* 1.25 slot: bölümler, BAR, panel, TUT */
+.salonBolum{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;margin:6px 2px -2px;font:700 15px 'Cinzel',serif;color:#ffd54a;letter-spacing:1.5px;text-shadow:0 2px 0 #000}
+.salonBolum small{font:500 11px 'Oswald',sans-serif;color:#d9c79f;letter-spacing:.3px}
+.skRozet{position:absolute;top:8px;left:8px;font:700 9.5px 'Oswald',sans-serif;letter-spacing:.6px;background:linear-gradient(#ffd54a,#c98a12);color:#2a1600;border-radius:8px;padding:1px 6px;box-shadow:0 2px 0 #0008}
+.skRozet.nos{background:linear-gradient(#f3e3b0,#b99a5a)}
+.sBar{display:flex;flex-direction:column;gap:calc(var(--hc)*.04);align-items:center;font-style:normal}
+.sBar span{display:block;width:calc(var(--hc)*.7);padding:calc(var(--hc)*.012) 0;border-radius:calc(var(--hc)*.05);background:linear-gradient(#262626,#000);border:calc(var(--hc)*.022) solid #f3e3b0;color:#f3e3b0;font:900 calc(var(--hc)*.17)/1 'Cinzel',serif;letter-spacing:1px;text-align:center;box-shadow:0 2px 0 #0009}
+.sBar.b0 span{background:linear-gradient(#7a5a1a,#3a2606);font-size:calc(var(--hc)*.13)}
+.hucre.bos{background:none}
+.slotPanel{display:flex;gap:6px;justify-content:center;align-items:stretch;margin:0 0 4px;flex-wrap:wrap}
+.slotPanel[hidden]{display:none}
+.jpK{flex:1 1 22%;min-width:0;padding:3px 4px;border-radius:10px;text-align:center;background:linear-gradient(#2a0607,#120102);border:1.5px solid var(--jc,#d4af37);box-shadow:inset 0 0 10px #0008,0 0 8px color-mix(in srgb,var(--jc) 40%,transparent)}
+.jpK small{display:block;font:700 9.5px 'Cinzel',serif;letter-spacing:1px;color:var(--jc)}.jpK b{display:block;font:700 14px/1.1 'Oswald',sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.jpK.gr{--jc:#ff4d4d}.jpK.mj{--jc:#ff9f1a}.jpK.mn{--jc:#4fc3f7}.jpK.mi{--jc:#7ee081}
+.kbPanel{flex:1;display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:12px;background:linear-gradient(#2a1a04,#120a01);border:1.5px solid #d4af37}
+.kbPanel img{width:34px;height:34px;filter:drop-shadow(0 2px 2px #000a)}.kbPanel.dolu img{animation:kbSalla .4s ease-in-out 3}
+@keyframes kbSalla{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.kbCubuk{flex:1;height:12px;border-radius:6px;background:#000a;border:1px solid #d4af3788;overflow:hidden}.kbCubuk i{display:block;height:100%;background:linear-gradient(90deg,#ffe680,#e0a800);transition:width .5s}
+.kbYazi{font:600 12px/1.15 'Oswald',sans-serif;color:#f6ecd0;text-align:right}.kbYazi b{color:#ffd54a;font-size:14px}
+.olPanel{flex:1;display:flex;align-items:center;gap:6px;justify-content:center;padding:3px 8px;border-radius:12px;background:#021c26;border:1.5px solid #7fd3ff;font:600 12px 'Oswald',sans-serif;color:#e6fbff}
+.olPanel img{width:26px;height:26px}.olNok{display:flex;gap:3px}.olNok i{width:12px;height:12px;border-radius:50%;border:1.5px solid #9ff0ff;background:#0008}.olNok i.d{background:#ffd54a;border-color:#fff}
+.olPanel b{color:#ffd54a;font-size:15px}
+.slotIzgara.tekCizgi::before{content:'';position:absolute;left:-10px;right:-10px;top:50%;height:3px;transform:translateY(-50%);z-index:3;pointer-events:none;background:linear-gradient(90deg,#ffd54a,#fff3c4 50%,#ffd54a);box-shadow:0 0 8px #ffd54a;opacity:.85}
+.slotIzgara.tekCizgi::after{content:'▶';position:absolute;left:-14px;top:50%;transform:translateY(-50%);z-index:4;color:#ffd54a;font-size:14px;pointer-events:none;text-shadow:calc(var(--hc)*3 + 14px) 0 0 transparent}
+.olPanel{gap:8px}
+.slotTutlar{display:flex;justify-content:center;gap:8px;margin-top:4px}
+.slotTutlar[hidden]{display:none}
+.tutB{flex:0 1 var(--tw,90px);min-height:34px;border-radius:10px;border:2px solid #7a5a1a;background:linear-gradient(#3a2506,#160c02);color:#d9b85a;font:700 15px 'Oswald',sans-serif;letter-spacing:2px;cursor:pointer;animation:tutYan 1s ease-in-out infinite alternate}
+.tutB.sec{background:linear-gradient(#ffd54a,#c98a12);color:#2a1600;border-color:#fff3c4;box-shadow:0 0 14px #ffd54a;animation:none}
+@keyframes tutYan{from{box-shadow:0 0 0 #ffd54a00}to{box-shadow:0 0 12px #ffd54a99;color:#ffe680}}
+.hucre .rozet.jp{background:linear-gradient(#ff4d4d,#8a0a0a);color:#fff;font-size:calc(var(--hc)*.15)}
 .sandik{position:relative;aspect-ratio:1.15;border:0;padding:0;background:none;cursor:pointer}
 .sandik .govde{position:absolute;left:8%;right:8%;bottom:6%;height:58%;border-radius:6px 6px 10px 10px;background:linear-gradient(#8a4b22,#4a230b);border:3px solid #d4af37;box-shadow:0 5px 0 #000a}
 .sandik .kapak{position:absolute;left:6%;right:6%;top:12%;height:34%;border-radius:40% 40% 6px 6px/60% 60% 6px 6px;background:linear-gradient(#a65e2c,#5a2c10);border:3px solid #d4af37;transform-origin:50% 100%;transition:transform .35s}
@@ -972,45 +1009,101 @@ body.slotta .bar,body.rulette .bar{display:none}
  .slotBahis .b{width:40px}.slotBahisYazi{min-width:0;flex:1}
  .salonListe{grid-template-columns:repeat(5,1fr)}.skSem img{width:36px;height:36px}
 }
-/* rulet */
-.rlSahne{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:4px 8px}
-.rlSol{display:flex;flex-direction:column;align-items:center;gap:6px}
-.rlCarkKutu{position:relative;width:min(86vw,46vh,380px);aspect-ratio:1}
-.rlCark{width:100%;height:100%;transform:perspective(900px) rotateX(22deg)}
-.rlSvg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 14px 16px #000b)}
+/* rulet 1.25: 3D çark, profesyonel keçe, botlar */
+.rl{background:radial-gradient(ellipse at 50% 0%,#3b1c0b 0%,#170904 55%,#080302 100%)}
+.rlSahne{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;padding:2px 6px;position:relative}
+.rlCarkAlan{position:relative;flex:0 0 auto;height:min(29vh,290px);z-index:6}
+.rlCarkIc{position:absolute;left:0;top:0;width:100%;height:100%;transition:height .6s cubic-bezier(.3,1,.4,1),width .6s cubic-bezier(.3,1,.4,1);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#0f4a28 0%,#0a3019 60%,#06180c 100%);box-shadow:inset 0 0 30px #000c,0 10px 30px #000c}
+.rl.donus .rlCarkIc{height:min(60vh,600px)}
+.rlCark{position:absolute;inset:0}
+.rlSvg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 14px #000b)}
 .rlYazi text{font:600 8.5px 'Oswald',sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
-.rlSonuc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4);opacity:0;transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1);min-width:96px;padding:8px 12px;border-radius:16px;border:3px solid #d4af37;text-align:center;box-shadow:0 8px 24px #000c;pointer-events:none}
-.rlSonuc.acik{opacity:1;transform:translate(-50%,-50%)}.rlSonuc.rK{background:#9c1419}.rlSonuc.rS{background:#151515}.rlSonuc.rY{background:#13723a}
-.rlSonuc b{display:block;font:700 40px/1 'Oswald',sans-serif;color:#fff}.rlSonuc span{display:block;font:600 11px 'Oswald',sans-serif;letter-spacing:1.5px;color:#f3d27a}.rlSonuc em{display:block;font:700 18px 'Oswald',sans-serif;font-style:normal;color:#ffe680}
-.rlGecmis{display:flex;gap:3px;justify-content:center;min-height:24px;flex-wrap:nowrap;overflow:hidden;max-width:100%}
-.rlGecmis span{min-width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 11px 'Oswald',sans-serif;color:#fff;border:1px solid #d4af3799}
-.rlGecmis span:first-child{box-shadow:0 0 0 2px #ffd54a}
-.rlGecmis .rK{background:#9c1419}.rlGecmis .rS{background:#151515}.rlGecmis .rY{background:#13723a}
-.rlTahta{flex:1;min-height:0;width:100%;max-width:440px;margin:0 auto;display:grid;grid-template-columns:.85fr .85fr 1fr 1fr 1fr;grid-template-rows:repeat(14,minmax(0,1fr));gap:2px;padding:4px;border-radius:12px;background:#0b3d20;border:3px solid #6b4a1a;box-shadow:inset 0 0 18px #000a,0 8px 20px #0009}
-.rlH{grid-row:var(--pr);grid-column:var(--pc);position:relative;min-height:0;padding:0;margin:0;border:1px solid #e8d48a88;border-radius:4px;background:#0f5a2c;color:#fff;font:600 14px 'Oswald',sans-serif;display:grid;place-items:center;cursor:pointer;overflow:visible}
-.rlH.rK{background:#9c1419}.rlH.rS{background:#161616}.rlH.rY{background:#13723a}.rlH.dis{background:#0d4a26;font-size:11px;letter-spacing:.5px;color:#f3e3b0}
-.rlH:active{filter:brightness(1.3)}
-.rlH b.rk,.rlH b.rs{display:block;width:14px;height:14px;transform:rotate(45deg);border:1px solid #fff8}.rlH b.rk{background:#d0161c}.rlH b.rs{background:#000}
-.rlFis{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 3px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fff2b0,#c9952e);color:#3a2600;font:700 9px 'Oswald',sans-serif;font-style:normal;border:2px dashed #fff9;box-shadow:0 2px 0 #000a;pointer-events:none;z-index:1}
-.rlFis[hidden]{display:none}
-.rlH.isik{z-index:2;animation:isik .5s ease-in-out 6 alternate;box-shadow:0 0 0 2px #fff,0 0 16px #ffd54a}
-@keyframes isik{to{filter:brightness(1.6)}}
-.rlAlt .bjSatir .b{margin:0;flex:1;padding:4px 2px;font-size:14px;min-height:42px}.rlAlt #rlCevir{flex:1.6;font-size:18px;letter-spacing:1px}
-.cipB.sec{transform:translateY(-4px);box-shadow:0 0 0 3px #fff,0 0 14px #ffd54a,0 3px 0 #000a}
-@media (orientation:portrait){
- .rl .rlCarkKutu{position:fixed;left:50%;top:44%;z-index:41;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.3,1.4,.5,1)}
- .rl.donus .rlCarkKutu{opacity:1;transform:translate(-50%,-50%)}
- .rl::after{content:'';position:fixed;inset:0;z-index:40;background:#000b;opacity:0;pointer-events:none;transition:opacity .35s}
- .rl.donus::after{opacity:1;pointer-events:auto}
+.rlGecmis{position:absolute;right:6px;top:6px;bottom:6px;display:flex;flex-direction:column;gap:3px;align-items:center;overflow:hidden;pointer-events:none;padding:4px 3px;border-radius:14px;background:#0008;border:1px solid #d4af3744}
+.rlGecmis:empty{display:none}
+.rlGecmis span{flex:0 0 auto;width:24px;height:22px;border-radius:6px;display:grid;place-items:center;font:600 11px 'Oswald',sans-serif;color:#fff}
+.rlGecmis span:first-child{box-shadow:0 0 0 2px #ffd54a;height:26px;font-size:13px}
+.rlGecmis .rK,.rlSonuc.rK{background:linear-gradient(#c81d26,#8a0f15)}.rlGecmis .rS,.rlSonuc.rS{background:linear-gradient(#333,#080808)}.rlGecmis .rY,.rlSonuc.rY{background:linear-gradient(#1a9a4b,#0c5a2a)}
+.rlDurumY{position:absolute;left:8px;top:8px;max-width:60%;font:600 11px 'Oswald',sans-serif;letter-spacing:1px;color:#f3d27a;background:#000a;border:1px solid #d4af3766;border-radius:12px;padding:3px 10px;pointer-events:none;text-transform:uppercase}
+.rlSonuc{position:absolute;left:50%;bottom:10px;transform:translateX(-50%) scale(.5);opacity:0;transition:opacity .3s,transform .45s cubic-bezier(.3,1.6,.5,1);min-width:92px;padding:6px 14px;border-radius:14px;border:2px solid #e9c95e;text-align:center;box-shadow:0 8px 24px #000c;pointer-events:none}
+.rlSonuc.acik{opacity:1;transform:translateX(-50%)}
+.rlSonuc b{display:block;font:700 34px/1 'Oswald',sans-serif;color:#fff}.rlSonuc span{display:block;font:600 10px 'Oswald',sans-serif;letter-spacing:1.5px;color:#f3d27a}.rlSonuc em{display:block;font:700 17px 'Oswald',sans-serif;font-style:normal;color:#ffe680}
+.rlMasaAlan{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px}
+.rlOyuncular{display:flex;gap:4px;padding-top:12px}
+.rlO{flex:1;min-width:0;display:flex;align-items:center;gap:4px;padding:2px 6px 2px 2px;border-radius:20px;background:linear-gradient(#1c0f06,#0b0502);border:1.5px solid var(--c,#d4af37);position:relative}
+.rlO.sen{--c:#ffd54a;box-shadow:0 0 8px #ffd54a55}
+.rlAv{flex:0 0 auto;width:26px;height:26px;border-radius:50%;overflow:hidden;border:1px solid #0008}.rlAv .avi{width:100%;height:100%;object-fit:cover;display:block}
+.rlOad{min-width:0;line-height:1.05}.rlOad b{display:block;font:600 10.5px 'Oswald',sans-serif;color:#f6ecd0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rlOad small{font:500 9.5px 'Oswald',sans-serif;color:#d9b85a}
+.rlBalon{position:absolute;left:50%;top:-13px;transform:translateX(-50%);font:700 11px 'Oswald',sans-serif;font-style:normal;padding:0 6px;border-radius:8px;white-space:nowrap;animation:rlBalon 3.2s forwards;pointer-events:none}
+.rlBalon.art{background:#1f8f3f;color:#fff}.rlBalon.eks{background:#5a1010;color:#ffcfcf}
+@keyframes rlBalon{0%{opacity:0;transform:translate(-50%,6px)}12%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0}}
+.rlKece{flex:1;min-height:0;position:relative;border-radius:16px;border:7px solid #5a2e10;background:radial-gradient(ellipse at 50% 40%,#16733c 0%,#0e5a2e 55%,#083a1d 100%);box-shadow:inset 0 0 0 1px #d4af3788,inset 0 0 28px #000a,0 6px 18px #000b}
+.rlKece::before{content:'';position:absolute;inset:0;border-radius:9px;opacity:.18;pointer-events:none;background:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 3px)}
+.rlTahta{position:absolute;inset:8px;touch-action:manipulation}
+.rlK{position:absolute;box-sizing:border-box;border:1.5px solid #f3e3b0bb;display:grid;place-items:center;color:#f6ecd0;transition:background .3s}
+.rlNo{width:72%;height:72%;max-width:44px;max-height:30px;display:grid;place-items:center;border-radius:5px;color:#fff;font:700 15px/1 'Oswald',sans-serif;text-shadow:0 1px 0 #0008;box-shadow:inset 0 1px 0 #fff3,0 1px 2px #0006}
+.rlNo.rK{background:radial-gradient(circle at 50% 30%,#e03039,#9b1018)}.rlNo.rS{background:radial-gradient(circle at 50% 30%,#3a3a3a,#060606)}.rlNo.rY{background:radial-gradient(circle at 50% 30%,#22b45a,#0d6a32)}
+.rlK.sifir{border-radius:46% 46% 4px 4px/70% 70% 4px 4px}.yatay .rlK.sifir{border-radius:70% 4px 4px 70%/46% 4px 4px 46%}
+.rlK.sifir .rlNo{max-width:56px;max-height:34px}
+.rlK.dis span{font:700 12px 'Cinzel',serif;letter-spacing:.5px;color:#f6ecd0;text-shadow:0 1px 0 #0009}
+.yatay .rlK.dis span{font-size:13px}
+.elmasR{display:block;width:20px;height:20px;transform:rotate(45deg) scale(.85,1.25);border:1.5px solid #f3e3b0;box-shadow:0 1px 3px #0008}.elmasR.rk{background:#d01a23}.elmasR.rs{background:#0a0a0a}
+.rlK.isik{background:radial-gradient(#ffe68044,#ffd54a22);box-shadow:inset 0 0 14px #ffd54a99}
+.rlFisler{position:absolute;inset:0;pointer-events:none}
+.rlF{position:absolute;transform:translate(-50%,-50%);z-index:3}
+.cip{--cb:26px;position:relative;display:grid;place-items:center;width:var(--cb);height:var(--cb);border-radius:50%;font-style:normal;background:repeating-conic-gradient(var(--c) 0 20deg,var(--k) 20deg 30deg,var(--c) 30deg 45deg);box-shadow:0 2px 0 #0009,0 4px 6px #000a,inset 0 0 0 1.5px #0004}
+.cip b{display:grid;place-items:center;width:68%;height:68%;border-radius:50%;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 70%,#fff),var(--c));border:1px dashed var(--k);font:700 8.5px/1 'Oswald',sans-serif;color:var(--k);letter-spacing:-.2px}
+.rlF.yeni .cip{animation:cipKon .22s ease-out}
+@keyframes cipKon{from{transform:translateY(-14px) scale(1.25);opacity:.4}}
+.rlF.kaz .cip{box-shadow:0 0 0 2px #ffd54a,0 0 16px #ffd54a,0 2px 0 #0009}
+.rlF.kay{opacity:.3;transition:opacity .8s}
+.rlF em{position:absolute;left:50%;top:-15px;transform:translateX(-50%);font:700 11px 'Oswald',sans-serif;font-style:normal;color:#ffe680;text-shadow:0 1px 0 #000,0 0 6px #000;white-space:nowrap}
+.rlB{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--c);border:2px solid #fffd;transform:translate(-50%,-50%);box-shadow:0 1px 2px #000;z-index:2;transition:opacity .6s}
+.rlB.soluk{opacity:.25}.rlB.kaz{box-shadow:0 0 0 2px #ffd54a,0 0 8px #ffd54a}
+.rlDolly{position:absolute;z-index:4;width:15px;height:21px;transform:translate(-50%,-62%);pointer-events:none;border-radius:50% 50% 30% 30%/40% 40% 60% 60%;background:radial-gradient(circle at 40% 30%,#fff,#e8f4ff 35%,#9ab6d4 70%,#5d7896);box-shadow:0 6px 6px #0008,inset 0 -3px 4px #0003;animation:dolly .4s cubic-bezier(.3,1.6,.5,1)}
+.rlDolly::after{content:'';position:absolute;left:50%;bottom:-3px;width:22px;height:6px;transform:translateX(-50%);border-radius:50%;background:#e6c35a;box-shadow:0 1px 2px #0009}
+.rlDolly[hidden]{display:none}
+@keyframes dolly{from{transform:translate(-50%,-180%);opacity:0}}
+.rlPist{position:absolute;inset:8px;z-index:5;width:calc(100% - 16px);height:calc(100% - 16px);background:radial-gradient(ellipse at 50% 45%,#13693a,#0a3f20);border-radius:10px}
+.rlPist[hidden]{display:none}
+.rlPist .pS{cursor:pointer}.rlPist .pS polygon{stroke:#f3e3b0;stroke-width:1.2}.rlPist .pS .rK{fill:#a3141c}.rlPist .pS .rS{fill:#111}.rlPist .pS .rY{fill:#128a3f}
+.rlPist .pS:active polygon{filter:brightness(1.6)}
+.rlPist text{font:600 12px 'Oswald',sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.rlPist .pC{cursor:pointer}.rlPist .pC rect{fill:#0f6233;stroke:#f3e3b0;stroke-width:1.2}.rlPist .pC:active rect{fill:#1b8a49}.rlPist .pC text{font:700 clamp(9px,2.6vw,13px) 'Cinzel',serif;fill:#f6ecd0;letter-spacing:.5px}
+.rlAlt{padding:4px 6px 2px;display:flex;flex-direction:column;gap:5px}
+.rlCipRay{display:flex;gap:4px;justify-content:center;align-items:center;padding:4px 6px;border-radius:30px;background:linear-gradient(#2a1608,#110702);border:1px solid #6b4a1a;box-shadow:inset 0 2px 6px #000a}
+.rlCipB{border:0;background:none;padding:2px;border-radius:50%;cursor:pointer;transition:transform .15s}.rlCipB .cip{--cb:40px}.rlCipB .cip b{font-size:11px}
+.rlCipB.sec{transform:translateY(-5px)}.rlCipB.sec .cip{box-shadow:0 0 0 2.5px #fff,0 0 16px #ffd54a,0 2px 0 #0009}
+.rlCipB[hidden]{display:none}
+.rlTus{display:flex;gap:5px;align-items:stretch}
+.rlIk{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 1px;border-radius:12px;border:1px solid #6b4a1a;background:linear-gradient(#2e1b0c,#150a03);color:#f3d27a;font:600 18px/1 'Oswald',sans-serif;min-height:46px;cursor:pointer}
+.rlIk small{font:500 9.5px/1.1 'Oswald',sans-serif;color:#d9c79f;letter-spacing:.2px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.rlIk:disabled{opacity:.38}.rlIk.sec{border-color:#ffd54a;background:linear-gradient(#4a3010,#241405);box-shadow:inset 0 0 10px #ffd54a55}
+.rlCevir{flex:1.9;border-radius:14px;border:1px solid #2f7d28;background:linear-gradient(#5bc54a,#1f7a1f);color:#fff;font:700 20px 'Oswald',sans-serif;letter-spacing:2px;text-shadow:0 2px 0 #0007;box-shadow:inset 0 1px 0 #fff6,0 4px 0 #0d3d0d;cursor:pointer}
+.rlCevir:disabled{filter:grayscale(.7) brightness(.7)}
+@media (orientation:portrait) and (max-height:780px){
+ /* kısa telefonlarda masa öncelikli: çark yalnızca çevirirken açılır */
+ .rlCarkAlan{height:38px}
+ .rlCarkIc{background:none;box-shadow:none}
+ .rlCark{opacity:0;transition:opacity .35s}
+ .rl.donus .rlCark{opacity:1}
+ .rl.donus .rlCarkIc{height:min(58vh,520px);background:radial-gradient(ellipse at 50% 60%,#0f4a28 0%,#0a3019 60%,#06180c 100%);box-shadow:inset 0 0 30px #000c,0 10px 30px #000c}
+ .rlGecmis{flex-direction:row;top:4px;bottom:auto;right:4px;max-width:58%;padding:2px 4px}
+ .rlGecmis span{width:22px;height:22px}.rlGecmis span:first-child{height:22px}
+ .rlDurumY{top:6px;left:4px}
+ .rl.donus .rlGecmis{display:none}
+ .rlOyuncular{padding-top:12px}
+ .rlCipB .cip{--cb:36px}.rlIk{min-height:42px}
 }
 @media (orientation:landscape){
- .rlSahne{flex-direction:row;align-items:center;gap:10px}
- .rlSol{flex:0 0 auto;width:min(38vw,62vh)}.rlCarkKutu{width:min(34vw,56vh,320px)}
- .rlTahta{max-width:none;flex:1;height:min(70vh,330px);grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))}
- .rlH{grid-row:var(--lr);grid-column:var(--lc)}
- .rlH.dis{font-size:12px}
+ .rlSahne{flex-direction:row;gap:8px}
+ .rlCarkAlan{height:auto!important;width:min(38vw,64vh);align-self:stretch}
+ .rl.donus .rlCarkIc{height:100%;width:min(64vw,125vh)}
+ .rlOyuncular{padding-top:12px}
+ .rlAlt{flex-direction:row;align-items:center;gap:8px;padding:3px 8px 2px}
+ .rlCipRay{flex:0 1 auto}.rlCipB .cip{--cb:34px}.rlCipB .cip b{font-size:10px}
+ .rlTus{flex:1}.rlIk{min-height:40px;font-size:16px}.rlCevir{font-size:17px}
 }
-@media (orientation:landscape) and (max-height:620px){.rlAlt .bjSatir .b{min-height:36px;font-size:13px}.rlAlt #rlCevir{font-size:16px}.rlGecmis span{min-width:20px;height:20px;font-size:10px}.rlCarkKutu{width:min(32vw,52vh,300px)}}
+.cipB.sec{transform:translateY(-4px);box-shadow:0 0 0 3px #fff,0 0 14px #ffd54a,0 3px 0 #000a}
 #rehber{position:fixed;inset:0;z-index:80;pointer-events:none}#rehber[hidden]{display:none}
 #rehber .rDelik{position:fixed;border-radius:14px;box-shadow:0 0 0 200vmax rgba(5,3,1,.62);outline:2px solid #f2c94c;transition:left .25s,top .25s,width .25s,height .25s}
 #rehber.bos{background:rgba(5,3,1,.62)}#rehber.bos .rDelik{display:none}
@@ -1204,7 +1297,7 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
 </main>
 
 <section id="ekranMasa" hidden>
- <div class="ust"><span id="masaBaslik"></span><span style="display:flex;gap:6px"><button class="b gri" id="herkeseBtn" style="min-height:30px;padding:2px 8px"><img class="ik3" src="a/ik3/hediyelik.webp" alt="Herkese ısmarla"></button><button class="b gri" id="kalkBtn" style="min-height:30px;padding:3px 10px">Masadan kalk</button></span></div>
+ <div class="ust"><span id="masaBaslik"></span><span style="display:flex;gap:6px"><button class="donBtn" data-don aria-label="Ekranı döndür" title="Ekranı döndür"><svg viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="15" rx="2" transform="rotate(-35 12 10.5)"/><path d="M3.5 13.5a8.5 8.5 0 0 0 6 6.6l-1.2-2.4M20.5 10.5a8.5 8.5 0 0 0-6-6.6l1.2 2.4"/></svg></button><button class="b gri" id="herkeseBtn" style="min-height:30px;padding:2px 8px"><img class="ik3" src="a/ik3/hediyelik.webp" alt="Herkese ısmarla"></button><button class="b gri" id="kalkBtn" style="min-height:30px;padding:3px 10px">Masadan kalk</button></span></div>
  <div class="tbar" id="tbar" hidden></div>
  <div class="evpanel" id="evPanel" hidden></div>
  <div class="salon"><div class="masa" id="masa"><div class="ray"></div><div class="kece"><div class="logoKece">VARDAN</div></div><div class="krupiye"><img src="a/krupiye_foto.webp" alt=""><span>KRUPİYE</span></div>
@@ -1221,7 +1314,7 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
  <button class="b gri tam" data-geri>Lobiye dön</button></div></main>
 
 <section id="ekranBJ" class="bj" hidden>
- <div class="bjUst"><button class="b gri" id="bjLobi">‹ Lobi</button><b class="bjBaslik">BLACKJACK</b>
+ <div class="bjUst"><button class="b gri" id="bjLobi">‹ Lobi</button><b class="bjBaslik">BLACKJACK</b><button class="donBtn" data-don aria-label="Ekranı döndür" title="Ekranı döndür"><svg viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="15" rx="2" transform="rotate(-35 12 10.5)"/><path d="M3.5 13.5a8.5 8.5 0 0 0 6 6.6l-1.2-2.4M20.5 10.5a8.5 8.5 0 0 0-6-6.6l1.2 2.4"/></svg></button>
   <div class="bjBakiye"><small>MASADA</small><b id="bjBakiye">0</b><em>Cüzdan <span id="bjCuzdan">0</span></em></div></div>
  <div class="bjOdaYazi" id="bjOdaYazi"></div>
  <div class="bjMasa" id="bjMasa"><div class="bjDeste"><span class="k arka"></span><span class="k arka"></span><span class="k arka"></span></div>
@@ -1239,19 +1332,21 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
 
 <section id="ekranSlotSalon" class="bj kh salon2" hidden>
  <div class="bjUst"><button class="b gri" id="salonLobi">‹ Lobi</button><b class="bjBaslik">SLOT SALONU</b>
-  <div class="bjBakiye"><small>CÜZDAN</small><b id="salonCuzdan">0</b><em>10 makine</em></div></div>
+  <div class="bjBakiye"><small>CÜZDAN</small><b id="salonCuzdan">0</b><em id="salonSay">15 makine</em></div></div>
  <div class="salonListe" id="slotSalonListe"></div>
  <p class="khNot">Makineler seviye atladıkça açılır · yalnızca eğlence içindir · fasulye paraya ya da ödüle çevrilemez</p>
 </section>
 
 <section id="ekranSlot" class="bj kh" hidden>
- <div class="bjUst"><button class="b gri" id="slotLobi">‹ Salon</button><b class="bjBaslik" id="slotAd">SLOT</b>
+ <div class="bjUst"><button class="b gri" id="slotLobi">‹ Salon</button><b class="bjBaslik" id="slotAd">SLOT</b><button class="donBtn" data-don aria-label="Ekranı döndür" title="Ekranı döndür"><svg viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="15" rx="2" transform="rotate(-35 12 10.5)"/><path d="M3.5 13.5a8.5 8.5 0 0 0 6 6.6l-1.2-2.4M20.5 10.5a8.5 8.5 0 0 0-6-6.6l1.2 2.4"/></svg></button>
   <div class="bjBakiye"><small>CÜZDAN</small><b id="slotCuzdan">0</b><em>Son kazanç <span id="slotSon">0</span></em></div></div>
  <div class="slotSahne"><div class="slotMakine" id="slotMakine">
   <div class="slotTepe"><span class="lamba"></span><b id="slotAlt2"></b><span class="lamba"></span></div>
   <div class="slotDurum" id="slotDurum"></div>
+  <div class="slotPanel" id="slotPanel" hidden></div>
   <div class="slotIzgaraKutu" id="slotIzgaraKutu"><div class="slotIzgara" id="slotIzgara"><svg class="slotCizgi" id="slotCizgi" preserveAspectRatio="none"></svg></div>
    <div class="slotBanner" id="slotBanner"></div></div>
+  <div class="slotTutlar" id="slotTutlar" hidden></div>
   <div class="slotKazan" id="slotKazan"></div>
  </div>
  <div class="secimPanel" id="secimPanel" hidden><div class="secimKutu"><h3>HAZİNE BONUSU</h3><p id="secimYazi"></p><div class="secimIzgara" id="secimIzgara"></div></div></div>
@@ -1264,15 +1359,15 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
 </section>
 
 <section id="ekranRulet" class="bj kh rl" hidden>
- <div class="bjUst"><button class="b gri" id="rlLobi">‹ Lobi</button><b class="bjBaslik">RULET</b>
+ <div class="bjUst"><button class="b gri" id="rlLobi">‹ Lobi</button><b class="bjBaslik">RULET</b><button class="donBtn" data-don aria-label="Ekranı döndür" title="Ekranı döndür"><svg viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="15" rx="2" transform="rotate(-35 12 10.5)"/><path d="M3.5 13.5a8.5 8.5 0 0 0 6 6.6l-1.2-2.4M20.5 10.5a8.5 8.5 0 0 0-6-6.6l1.2 2.4"/></svg></button>
   <div class="bjBakiye"><small>CÜZDAN</small><b id="rlCuzdan">0</b><em>Masada <span id="rlMasada">0</span></em></div></div>
  <div class="rlSahne">
-  <div class="rlSol"><div class="rlCarkKutu"><div class="rlCark" id="rlCark"></div><div class="rlSonuc" id="rlSonuc"></div></div>
-   <div class="rlGecmis" id="rlGecmis"></div></div>
-  <div class="rlTahta" id="rlTahta"></div>
+  <div class="rlCarkAlan"><div class="rlCarkIc"><div class="rlCark" id="rlCark"></div><div class="rlDurumY" id="rlDurumY"></div><div class="rlGecmis" id="rlGecmis"></div><div class="rlSonuc" id="rlSonuc"></div></div></div>
+  <div class="rlMasaAlan"><div class="rlOyuncular" id="rlOyuncular"></div>
+   <div class="rlKece" id="rlKece"><div class="rlTahta" id="rlTahta"></div><svg class="rlPist" id="rlPist" hidden></svg></div></div>
  </div>
- <div class="bjAlt rlAlt"><div class="bjCipler" id="rlCipler"></div>
-  <div class="bjSatir"><button class="b gri" id="rlTablo">Kurallar</button><button class="b gri" id="rlTemizle">Temizle</button><button class="b gri" id="rlTekrar">Tekrarla</button><button class="b gri" id="rlIkiye">×2</button><button class="b yesil" id="rlCevir">ÇEVİR</button></div></div>
+ <div class="rlAlt"><div class="rlCipRay" id="rlCipler"></div>
+  <div class="rlTus"><button class="rlIk" id="rlTablo">?<small>Kurallar</small></button><button class="rlIk" id="rlPistBtn">◎<small>Pist</small></button><button class="rlIk" id="rlGeri">↶<small>Geri al</small></button><button class="rlIk" id="rlTemizle">✕<small>Temizle</small></button><button class="rlIk" id="rlTekrar">⟲<small>Tekrarla</small></button><button class="rlIk" id="rlIkiye">×2<small>İkiye katla</small></button><button class="rlCevir" id="rlCevir">ÇEVİR</button></div></div>
  <p class="khNot">Yalnızca eğlence içindir · fasulye paraya ya da ödüle çevrilemez</p>
 </section>
 
@@ -1359,9 +1454,11 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
  <p class="ipucu"><b>Ödemeler:</b> 21'i geçersen bahsini kaybedersin. Krupiye 21'i geçerse ya da senin elin yüksekse bahsinin 1 katını kazanırsın. İlk iki kartta 21 (<b>Blackjack</b>) 1,5 katını öder. Eşitlikte bahsin geri döner. Krupiye Blackjack yaparsa Blackjack'i olmayan herkes kaybeder. Sigorta ve teslim yoktur.</p>
  </div>
  <div data-kural="2" hidden>
- <p class="ipucu"><b>Slot salonu:</b> 10 farklı makine var; her biri seviye atladıkça açılır. Toplam bahsini − ve + ile seç, <b>ÇEVİR</b>'e bas. <b>Oto ×10</b> art arda 10 kez çevirir; büyük kazançta, bonusta ya da <b>DUR</b>'a basınca durur. Her makinenin kuralları ve şu anki bahsine göre ödemeleri makinedeki <b>Bilgi</b> düğmesinde. Bedava çevirme, Tut ve Çevir gibi bonuslar kendiliğinden oynanır; yarıda çıkarsan makineye döndüğünde kaldığı yerden sürer. Uzun vadede her makinede bahislerin yaklaşık %94–96'sı geri döner.</p>
- <p class="ipucu"><b>Makineler:</b> Nostalji 7 (klasik meyve, 5 çizgi) · Altın Fasulye (Tut ve Çevir) · İstanbul Nostaljisi (çarpanlı nazar) · Uzay Yolu (genişleyen yıldız, iki yönlü çizgi) · Safari (243 yol, ×3 bedava çevirme) · Şeker Diyarı (her yerde öder, patlayan şekerler, bombalar) · Mücevher Madeni (kümeler, büyüyen çarpan) · Korsan Hazinesi (sandık seçme bonusu) · Derin Okyanus (boyu değişen makaralar, 46.656 yola kadar) · Kış Masalı (yapışkan jokerli bedava çevirme).</p>
- <p class="ipucu"><b>Rulet (Avrupa, tek sıfır):</b> fiş seç, tahtada bahis yapmak istediğin yere dokun, <b>ÇEVİR</b>'e bas. Tek sayı 35'e 1; düzine (1. 12, 2. 12, 3. 12) ve sütun (2:1) 2'ye 1; kırmızı/siyah, tek/çift, 1–18/19–36 1'e 1 öder. Top 0'a düşerse 0 dışındaki bahisler kaybeder. <b>Tekrarla</b> son bahisleri yeniden koyar, <b>×2</b> ikiye katlar. Kasa avantajı %2,7.</p>
+ <p class="ipucu"><b>Slot salonu:</b> 15 farklı makine var: eski usul nostaljik makaralar ve yeni nesil makineler. Her biri seviye atladıkça açılır. Toplam bahsini − ve + ile seç, <b>ÇEVİR</b>'e bas. <b>Oto ×10</b> art arda 10 kez çevirir; büyük kazançta, bonusta ya da <b>DUR</b>'a basınca durur. Her makinenin kuralları ve şu anki bahsine göre ödemeleri makinedeki <b>Bilgi</b> düğmesinde. Bedava çevirme, Tut ve Çevir gibi bonuslar kendiliğinden oynanır; yarıda çıkarsan makineye döndüğünde kaldığı yerden sürer. Uzun vadede her makinede bahislerin yaklaşık %94–96'sı geri döner.</p>
+ <p class="ipucu"><b>Nostaljik makineler:</b> Kahvehane Meyvecisi (tek çizgi, TUT ile makara tutma) · Nostalji 7 (klasik meyve, 5 çizgi) · Elmas Bar (BAR'lar, ×2 elmas joker).</p>
+ <p class="ipucu"><b>Yeni nesil makineler:</b> Altın Fasulye (Tut ve Çevir) · İstanbul Nostaljisi (çarpanlı nazar) · Uzay Yolu (genişleyen yıldız, iki yönlü çizgi) · Safari (243 yol, ×3 bedava çevirme) · Şeker Diyarı (her yerde öder, patlayan şekerler, bombalar) · Altın Kumbara (paralar kumbarada birikir, dolunca kırılır) · Mücevher Madeni (kümeler, büyüyen çarpan) · Ejder Ateşi (her çevirmede büyüyen 4 büyük ödül) · Korsan Hazinesi (sandık seçme bonusu) · Büyük Av (olta balıkları toplar, seviye atlayan çarpan) · Derin Okyanus (boyu değişen makaralar, 46.656 yola kadar) · Kış Masalı (yapışkan jokerli bedava çevirme).</p>
+ <p class="ipucu"><b>Biriktiren makineler:</b> Altın Kumbara'nın kumbarası ve Ejder Ateşi'nin büyük ödülleri her bahis tutarı için ayrı birikir ve uygulamayı kapatsan da kaybolmaz.</p>
+ <p class="ipucu"><b>Rulet (Avrupa, tek sıfır):</b> fiş seç, masada bahis yapmak istediğin yere dokun, <b>ÇEVİR</b>'e bas. Tek sayı 35'e 1, bölünmüş 17'ye 1, sokak ve üçlü 11'e 1, köşe ve ilk dört 8'e 1, altılı 5'e 1; düzine ve sütun 2'ye 1; kırmızı/siyah, tek/çift, 1–18/19–36 1'e 1 öder. <b>Pist</b> çark sırasıyla komşu ve bölge bahisleri (Voisins, Tiers, Orphelins, Zéro) koyar. Masadaki diğer oyuncular bilgisayar oyuncularıdır. Top 0'a düşerse dış bahisler kaybeder. Kasa avantajı %2,7.</p>
  <p class="ipucu"><b>Sınırlar:</b> slotta çizgi başına bahis ve rulette masa sınırı seviyenle yükselir (slotta toplam bahis / rulette masa: seviye 1–4: 500 / 5.000; 5–9: 5.000 / 50.000; 10–19: 25.000 / 250.000; 20 ve üstü: 50.000 / 1.000.000).</p>
  <p class="ipucu">Slot ve rulet yalnızca eğlence içindir; fasulye paraya ya da ödüle çevrilemez. Uzun süre oynadığında mola vermeyi unutma.</p>
  </div>
@@ -1512,7 +1609,15 @@ const EKRANLAR=['ekranAna','ekranKur','ekranKatil','ekranMasa','ekranBasarim','e
 function modYaziSigdir(){document.querySelectorAll('.modYazi').forEach(e=>{e.style.transform='';const k=e.parentElement.clientWidth*.92,w=e.scrollWidth;if(w>k)e.style.transform='scale('+(k/w).toFixed(3)+')'})}
 addEventListener('resize',()=>setTimeout(modYaziSigdir,50));setTimeout(modYaziSigdir,60);setTimeout(modYaziSigdir,1500);
 let sonEkran='';
-function goster(id){const oyundan=['ekranMasa','ekranBJ','ekranSlot','ekranRulet','ekranSlotSalon'].includes(sonEkran);sonEkran=id;if(id==='ekranAna'&&oyundan)setTimeout(()=>Reklam.ara(),350);if(!['ekranMasa','ekranBJ','ekranSlot','ekranRulet'].includes(id))try{window.Rehber&&Rehber.cik()}catch(e){}EKRANLAR.forEach(e=>$(e).hidden=e!==id);document.body.classList.toggle('masada',id==='ekranMasa');document.body.classList.toggle('lobide',id==='ekranAna');document.body.classList.toggle('bjde',id==='ekranBJ');document.body.classList.toggle('slotta',id==='ekranSlot'||id==='ekranSlotSalon');document.body.classList.toggle('rulette',id==='ekranRulet');window.scrollTo(0,0);ustGuncelle();if(id==='ekranAna')lobiCiz()}
+/* Ekranı döndür: Android'de yönü kilitler; tarayıcıda tam ekran + yön kilidi dener, olmazsa telefonu çevirmeyi söyler */
+function ekranDondur(){cal('pas',0,.4);const yatay=innerWidth>innerHeight,hedef=yatay?'dikey':'yatay';
+ if(window.Kopru&&Kopru.dondur){try{Kopru.dondur(hedef);return}catch(e){}}
+ const kilitle=()=>screen.orientation&&screen.orientation.lock?screen.orientation.lock(yatay?'portrait':'landscape'):Promise.reject();
+ const tam=document.fullscreenElement||!document.documentElement.requestFullscreen?Promise.resolve():document.documentElement.requestFullscreen({navigationUI:'hide'});
+ tam.then(kilitle).catch(()=>tost(T('Telefonunu yan çevir')))}
+document.querySelectorAll('[data-don]').forEach(b=>b.onclick=ekranDondur);
+if(!(window.Kopru&&Kopru.dondur)&&!matchMedia('(pointer:coarse)').matches)document.body.classList.add('donYok');
+function goster(id){const oyundan=['ekranMasa','ekranBJ','ekranSlot','ekranRulet','ekranSlotSalon'].includes(sonEkran);sonEkran=id;if(id==='ekranAna'&&oyundan)setTimeout(()=>Reklam.ara(),350);if(!['ekranMasa','ekranBJ','ekranSlot','ekranRulet'].includes(id))try{window.Rehber&&Rehber.cik()}catch(e){}EKRANLAR.forEach(e=>$(e).hidden=e!==id);document.body.classList.toggle('masada',id==='ekranMasa');document.body.classList.toggle('lobide',id==='ekranAna');document.body.classList.toggle('bjde',id==='ekranBJ');document.body.classList.toggle('slotta',id==='ekranSlot'||id==='ekranSlotSalon');document.body.classList.toggle('rulette',id==='ekranRulet');window.scrollTo(0,0);ustGuncelle();if(id==='ekranAna'){lobiCiz();try{window.Kopru&&Kopru.dondur&&Kopru.dondur('serbest')}catch(e){}}}
 document.querySelectorAll('[data-geri]').forEach(b=>b.onclick=()=>goster('ekranAna'));
 document.querySelectorAll('[data-sekme]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-sekme]').forEach(x=>x.classList.toggle('sec',x===b));
  document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.sekme)});
@@ -2155,6 +2260,7 @@ goster(tok?'ekranMasa':'ekranAna');if(tok)baslatDongu();
  addEventListener('resize',ol);setInterval(ol,1500);ol()})();
 </script>
 <script src="a/slotlar.js"></script>
+<script src="a/rulet.js"></script>
 <script src="a/kumarhane.js"></script>
 <script src="a/rehber.js"></script>
 <script src="a/hesap.js"></script></body></html>

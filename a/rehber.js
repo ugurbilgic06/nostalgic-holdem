@@ -23,8 +23,10 @@
       {s: '#slotCevir', b: 'Çevir', m: '<b>ÇEVİR</b> bir kez çevirir, <b>Oto ×10</b> art arda 10 kez. Bedava çevirme ve bonuslar kendiliğinden oynanır.'}],
     rulet: [
       {s: '#rlCipler', b: 'Fişini seç', m: 'Önce koymak istediğin fişe dokun.'},
-      {s: '#rlTahta', b: 'Bahsini koy', m: 'Tahtada bir sayıya (35\'e 1), düzineye ya da sütuna (2\'ye 1), kırmızı/siyah, tek/çift ya da 1–18/19–36\'ya (1\'e 1) dokun. Aynı yere tekrar dokunursan fiş eklenir.'},
-      {s: '#rlCevir', b: 'Çevir', m: '<b>ÇEVİR</b>\'e bas, bilye bir cebe düşsün. <b>Tekrarla</b> son bahislerini yeniden koyar. Kurallar ve ödemeler <b>Kurallar</b> düğmesinde.'}]};
+      {s: '#rlKece', b: 'Bahsini koy', m: 'Bir sayıya (35\'e 1) ya da iki sayının arasındaki çizgiye, dört sayının köşesine, sıranın dış kenarına dokunarak iç bahis koyabilirsin. Düzine, sütun, kırmızı/siyah, tek/çift ve 1–18/19–36 dış bahislerdir. Aynı yere tekrar dokunursan fiş eklenir.'},
+      {s: '#rlPistBtn', b: 'Yarış pisti', m: '<b>Pist</b> sayıları çarktaki sırasıyla açar: bir sayıya dokunursan o sayı ve komşularına, Voisins, Tiers, Orphelins ya da Zéro bölgesine dokunursan o bölgeye bahis konur.'},
+      {s: '#rlOyuncular', b: 'Masadakiler', m: 'Masada bilgisayar oyuncuları da oynar; renkli küçük fişler onlarındır. Bahisleri seninkini etkilemez.'},
+      {s: '#rlCevir', b: 'Çevir', m: '<b>ÇEVİR</b>\'e bas, top bir cebe düşsün. <b>Geri al</b> son fişi kaldırır, <b>Tekrarla</b> son bahislerini yeniden koyar. Kurallar ve ödemeler <b>?</b> düğmesinde.'}]};
   let adimlar = null, i = 0, anahtar = '', kok = null, zaman = 0, siraGosterildi = false;
   function kur() {
     if (kok) return;
