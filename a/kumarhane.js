@@ -72,10 +72,13 @@
   function durumSakla() { v.kh = Object.assign({}, v.kh); v.kh.d = Object.assign({}, v.kh.d, {[S.m.id]: S.durum}); v.kh.b = Object.assign({}, v.kh.b, {[S.m.id]: S.bi}); kaydet(); }
   // ---- ızgara çizimi ----
   function olc() {
-    const m = S.m, K = $('slotIzgaraKutu');
+    const m = S.m, K = $('slotIzgaraKutu'), E = $('ekranSlot');
+    E.classList.remove('sik'); // ölçmeden önce kabin tam boyunda
     const W = K.clientWidth - 20, Hh = K.clientHeight - 20;
     const sat = m.degisken ? m.degisken[1] : m.sat;
     const hucre = Math.max(24, Math.floor(Math.min(W / m.sut, Hh / sat)));
+    // dik ekranda makaralar genişliğe göre sınırlıysa kabin boş uzamasın: içeriğe göre toplanıp ortalanır
+    E.classList.toggle('sik', Hh - hucre * sat > 90);
     return {hucre, sat, w: hucre * m.sut, h: hucre * sat};
   }
   function izgaraKur() {

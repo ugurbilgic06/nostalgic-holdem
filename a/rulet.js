@@ -239,12 +239,14 @@
     if (grup) grup.push([a, d]); else R.yigin.push([[a, d]]);
     cal('fis', 0, grup ? .5 : 1); ruletUst();
     const f = $('rlFisler').querySelector('[data-b="' + a + '"]'); if (f) { f.classList.add('yeni'); }
-    if (!grup && !v.rlIpucu) { v.rlIpucu = 1; kaydet(); setTimeout(() => tost(T('İpucu: parmağını basılı tutarsan fiş eklemeye devam eder')), 600); }
+    if (!grup && (v.rlIpucu || 0) < 2) { v.rlIpucu = 2; kaydet(); setTimeout(() => tost(T('İpucu: parmağını basılı tut, fiş eklemeye devam eder; basılı tutup gezdirirsen geçtiğin her bahse fiş koyar')), 600); }
     return true;
   }
   // basılı tutma: 0,55 sn bekler (yanlışlıkla dokunmada koymaz), sonra giderek hızlanarak fiş ekler.
   // Parmak kayarsa iptal; bir tutuşta en çok 40 fiş; sınır ya da cüzdan yetmezse durur.
-  const BAS_ESIK = 550, BAS_EN = 40;
+  // basılı tutma: 0,55 sn sonra seri fiş; parmak gezdirilirse geçtiği her bahse bir fiş (kumarhane makinelerindeki gibi)
+  const BAS_ESIK = 550, BAS_EN = 40, BAS_TOPLAM = 150;
+  const titret = () => { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} };
   let bas = null;
   function basBitir(yut) {
     if (!bas) return;
@@ -254,10 +256,25 @@
     bas = null;
   }
   function basAdim() {
-    if (!bas) return;
-    if (!bahisKoy(bas.a, bas.grup) || ++bas.n >= BAS_EN) { basSayYaz(); basBitir(true); return; }
+    if (!bas || !bas.a) return;
+    bas.aktif = true;
+    if (!bahisKoy(bas.a, bas.grup)) { basSayYaz(); basBitir(true); return; }
+    titret(); bas.n++; bas.ns++;
     basSayYaz();
-    bas.z = setTimeout(basAdim, Math.max(140, 360 - bas.n * 22));
+    if (bas.n >= BAS_TOPLAM) { basBitir(true); return; }
+    bas.z = bas.ns >= BAS_EN ? 0 : setTimeout(basAdim, Math.max(140, 360 - bas.ns * 22));
+  }
+  // basılı tutarken parmak başka bir bahse geçti
+  function basGezdir(a) {
+    if (!bas || a === bas.a) return;
+    clearTimeout(bas.z); bas.z = 0;
+    // gezdirirken çizgi üstündeki bölünmüş bahisler atlanır; yalnız sayılar ve dış bahisler (başlangıç bölünmüşse o kalır)
+    if (!a || (/^g/.test(a) && !/^g/.test(bas.ilk))) { bas.a = null; return; }
+    bas.a = a; bas.ns = 0;
+    if (!bahisKoy(a, bas.grup)) { basBitir(true); return; }
+    titret(); bas.n++; bas.ns = 1; basSayYaz();
+    if (bas.n >= BAS_TOPLAM) { basBitir(true); return; }
+    bas.z = setTimeout(basAdim, BAS_ESIK);
   }
   function basSayYaz() {
     if (!bas) return;
@@ -273,10 +290,15 @@
       if (R.donuyor) return;
       const r = K.getBoundingClientRect(), a = noktaBahis(x - r.left, y - r.top);
       if (!a) return;
-      bas = {a, x, y, n: 0, grup: [], z: 0};
+      bas = {a, ilk: a, x, y, n: 0, ns: 0, grup: [], z: 0, aktif: false};
       bas.z = setTimeout(() => { if (!bas) return; R.yigin.push(bas.grup); basAdim(); }, BAS_ESIK);
     };
-    const hareket = (x, y, tol) => { if (bas && Math.hypot(x - bas.x, y - bas.y) > tol) basBitir(bas.n > 0); };
+    const hareket = (x, y, tol) => {
+      if (!bas) return;
+      if (!bas.aktif) { if (Math.hypot(x - bas.x, y - bas.y) > tol) basBitir(false); return; }
+      const r = K.getBoundingClientRect();
+      basGezdir(noktaBahis(x - r.left, y - r.top));
+    };
     // Dokunmatik: Android WebView'de uzun basış metin seçimi/kaydırma olarak algılanıp parmak olayını
     // iptal ediyordu (tek fiş). Dokunuşu tamamen biz yönetiyoruz: kısa dokunuş = bir fiş, basılı tutma = seri fiş.
     K.addEventListener('touchstart', e => {
@@ -497,7 +519,7 @@
       od('ORPHELINS', '5 fiş: 1, 6/9, 14/17, 17/20, 31/34') + od('ZÉRO', '4 fiş: 0/3, 12/15, 26, 32/35') +
       '<p class="ipucu">Top 0\'a düşerse dış bahislerin hepsi kaybeder. Kasa avantajı her bahiste %2,7\'dir: uzun vadede bahislerin bu kadarı kasada kalır.</p>' +
       '<p class="ipucu">Masadaki diğer oyuncular bilgisayar oyuncularıdır 🤖; bahisleri seninkileri etkilemez.</p>' +
-      '<p class="ipucu">Bir yere parmağını basılı tutarsan yarım saniye sonra fiş eklenmeye başlar ve giderek hızlanır; parmağını kaldırınca durur. Geri al, tutuşta eklenen fişlerin hepsini birden kaldırır.</p>' +
+      '<p class="ipucu">Bir yere parmağını basılı tutarsan yarım saniye sonra fiş eklenmeye başlar ve giderek hızlanır. Basılı tutarken parmağını gezdirirsen geçtiğin her sayıya ve dış bahse birer fiş konur; parmağını kaldırınca durur. Geri al, bir tutuşta eklenen fişlerin hepsini birden kaldırır.</p>' +
       '<p class="ipucu"><b>Geri al</b> son koyduğun fişi kaldırır, <b>Tekrarla</b> son elin bahislerini yeniden koyar, <b>×2</b> masadaki bahisleri ikiye katlar. Masa sınırı seviyenle yükselir. Yalnızca eğlence içindir; fasulye paraya ya da ödüle çevrilemez.</p>');
   }
 

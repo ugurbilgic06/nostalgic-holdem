@@ -620,6 +620,19 @@ body:not(.lobide) .lAltBar{display:none}
 .eller,.kartlar,.bjEl,.bjKartlar,.elSira{align-items:flex-end}
 .masa.omaha .koltuk.ben .eller .k+.k{margin-left:calc(min(9.4vw,40px)*-.3)}
 @media (orientation:landscape) and (max-height:620px){body.masada .masa.omaha .koltuk.ben .eller .k+.k{margin-left:calc(min(10vh,46px)*-.3)}}
+/* 1.28 dikey 9 kişilik: rakip kartları avatarın masaya bakan yanına küçük yerleşir; koltuklar alt alta binmez */
+@media (orientation:portrait){
+ .masa.m9 .koltuk:not(.ben) .eller{position:absolute;left:calc(50% + var(--fs)/2 - 9px);top:calc(var(--fs)*.06);height:auto;margin:0;z-index:2;gap:0}
+ .masa.m9 .koltuk.sag:not(.ben) .eller{left:auto;right:calc(50% + var(--fs)/2 - 9px)}
+ .masa.m9 .koltuk:not(.ben) .eller .k{width:min(6.4vw,27px);font-size:min(3.1vw,13px)}
+ .masa.m9 .koltuk:not(.ben) .eller .k+.k{margin-left:calc(min(6.4vw,27px)*-.42)}
+ .masa.m9 .koltuk:not(.ben) .eller:has(.k:not(.arka)){z-index:6}
+ .masa.m9 .koltuk:not(.ben) .eller .k:not(.arka){width:min(8.4vw,35px);font-size:min(4vw,16px);box-shadow:0 3px 8px #000c}
+ .masa.m9 .koltuk:not(.ben) .eller .k:not(.arka)+.k:not(.arka){margin-left:calc(min(8.4vw,35px)*-.3)}
+ .masa.m9 #ortaKart .k{width:min(8.6vw,38px);font-size:min(3.9vw,17px)}
+ /* el sürerken hamleler koltuk etiketlerinde; ortadaki yazı bahislerle çakışmasın */
+ .masa.m9.aktif #olay{visibility:hidden}
+}
 @media (orientation:portrait){.masa .koltuk.ben .eller .k,.masa.m9 .koltuk.ben .eller .k{width:min(12.5vw,52px);font-size:min(5.2vw,22px)}
  .masa.omaha .koltuk.ben .eller .k{width:min(10.5vw,44px);font-size:min(4.5vw,19px)}.masa.omaha .koltuk.ben .eller .k+.k{margin-left:calc(min(10.5vw,44px)*-.3)}}
 /* 1.9 · 5 koltuklu Blackjack masası */
@@ -970,6 +983,7 @@ body.slotta .bar,body.rulette .bar{display:none}
 .slotDurum{min-height:20px;text-align:center;font:500 12px 'Oswald',sans-serif;color:#f3e7c9;letter-spacing:.3px;margin-bottom:4px}.slotDurum b{color:#ffe680}
 #ekranSlot.bonusta .slotMakine{box-shadow:0 0 0 2px #000,0 0 30px var(--t3),inset 0 2px 0 #ffffff22}
 .slotIzgaraKutu{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px}
+#ekranSlot.sik .slotSahne{align-items:center}#ekranSlot.sik .slotIzgaraKutu{flex:0 0 auto;padding:16px 4px}
 .slotIzgaraKutu>.slotIzgara{box-sizing:content-box;border-radius:12px;background:#0009;outline:2px solid var(--t3);outline-offset:3px;box-shadow:0 0 0 5px #0008,inset 0 0 18px #000}
 .slotIzgara{display:flex;gap:0;position:relative}
 .sutun{flex:1;height:100%;position:relative;overflow:hidden;background:linear-gradient(90deg,#00000022,#ffffff10 50%,#00000022);border-left:1px solid #ffffff14}
@@ -1167,6 +1181,10 @@ body.slotta .bar,body.rulette .bar{display:none}
 .kuralSekme{display:flex;gap:6px;margin:0 0 10px}.kuralSekme .b{flex:1;margin:0;min-height:34px;padding:4px 6px}
 #bilgiModal{z-index:60}#secimModal{z-index:55}#onayModal{z-index:58}
 #hesapAlan{margin:10px 0 8px;display:grid;gap:8px}#hesapAlan[hidden]{display:none}
+.kayitAlan{margin:12px 0 10px;padding:10px;border:1px solid #8a6a2a66;border-radius:10px;background:#0004;text-align:left;display:grid;gap:6px}
+.kayitAlan>b{color:#ffd54a;font:600 15px 'Oswald',sans-serif;letter-spacing:.04em}.kayitAlan small{color:#d9c9a3;font-size:12px;line-height:1.35}
+.kayitDug{display:flex;gap:6px;flex-wrap:wrap}.kayitDug .b{flex:1;min-height:34px;padding:2px 8px;font-size:14px}.kayitDug[hidden],#kodKutu[hidden]{display:none}
+#kodKutu{width:100%;box-sizing:border-box;font:12px/1.3 ui-monospace,monospace;background:#0008;color:#f3e6c8;border:1px solid #8a6a2a;border-radius:8px;padding:6px;resize:none;word-break:break-all}
 .hesapKutu{display:grid;gap:3px;padding:10px 12px;border-radius:10px;background:#0006;border:1px solid #b8862b66;font-size:13px;line-height:1.35}.hesapKutu b{font-size:15px;color:var(--altin,#f2c94c)}.hesapKutu span{color:var(--kremS,#d8c9a8)}
 .hesapDug{display:flex;gap:8px}.hesapDug .b{flex:1;margin:0}
 .hesapSilLink{background:none;border:0;color:#e8a0a0;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px;justify-self:center;display:block;margin:2px auto}
@@ -1468,7 +1486,11 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
  <input type="text" id="adGir" maxlength="16" placeholder="Adın">
  <div class="avatarlar" id="avatarlar"></div>
  <div id="hesapAlan" hidden></div>
- <button class="b yesil tam" data-kapat>Tamam</button></div></div>
+ <div class="kayitAlan" id="kayitAlan"><b>Kayıt kodu</b><small>İlerlemeni (seviye, fasulye ve profil) başka bir telefona ya da web sürümüne taşımak için bu kodu kullan.</small>
+  <div class="kayitDug"><button class="b gri" id="kodAl">Kodumu al</button><button class="b gri" id="kodYukle">Kodla yükle</button></div>
+  <textarea id="kodKutu" rows="3" spellcheck="false" autocomplete="off" data-cevirme hidden></textarea>
+  <div class="kayitDug" id="kodIslem" hidden><button class="b sari" id="kodKopya">Kopyala</button><button class="b gri" id="kodPaylas">Paylaş</button><button class="b yesil" id="kodUygula">Yükle</button></div></div>
+ <button class="b yesil tam" id="profilTamam" data-kapat>Tamam</button></div></div>
 <div class="modal" id="hesapModal" hidden><div class="kutu hesapModalKutu"><h2>Hesabın</h2>
  <div class="secim" id="hesapSekme"></div>
  <label class="hsEt">E-posta<input type="email" id="hsEposta" autocomplete="email" inputmode="email" maxlength="120"></label>
@@ -1563,8 +1585,13 @@ const EL_ORNEK=[['Royal Floş',[12,11,10,9,8]],['Sıralı Renk',[20,19,18,17,16]
 let izle=false,oturTercih=-1,masaSifre='',kurSifre='',sifreSonra=null;
 let v=oku(),st=null,sunucu=K?null:'',tok=null,evSahibi=false,hata=0,dongu=null,evAdres=[],evAg=false,sonSecim=null,elimde=false,turTip=0,kor=1,botSay=3,gSec=0,acikKoltuk=-1;
 function oku(){let x={};try{x=JSON.parse(localStorage.getItem(ANAHTAR)||'{}')}catch(e){}
+ // 1.28: tarayıcı verisi silinmişse uygulamadaki kopyadan (ve Android yedeğinden) geri gel
+ if(!x||!Object.keys(x).length)try{const y=K&&typeof K.kayitOku==='function'?K.kayitOku():'';if(y){x=JSON.parse(y)||{};try{localStorage.setItem(ANAHTAR,y)}catch(e){}}}catch(e){x={}}
  const o=Object.assign({ad:'',av:AVATAR[0],cuzdan:20000,hediye:0,ses:true,sesAyar:{},hiz:0,oturum:null,xp:0,bas:{},ark:[],ist:{el:0,kaz:0,pot:0,sng:0,sngOyn:0,seri:0,enSeri:0,hd:0}},x);if(!(o.av==='foto'&&o.foto)&&!/^p\d\d$/.test(o.av))o.av=AVATAR[0];return o}
-function kaydet(){try{localStorage.setItem(ANAHTAR,JSON.stringify(v))}catch(e){}}
+function kaydet(){try{localStorage.setItem(ANAHTAR,JSON.stringify(v))}catch(e){}
+ if(K&&typeof K.kayitYaz==='function'){clearTimeout(kaydet.z);kaydet.z=setTimeout(kayitYansit,1200)}}
+function kayitYansit(){try{K.kayitYaz(JSON.stringify(v,(k,x)=>k==='hesap'?undefined:x))}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&K&&typeof K.kayitYaz==='function'){clearTimeout(kaydet.z);kayitYansit()}});
 function kisa(x){x=+x||0;const f=d=>(Math.round(d*10)/10).toString().replace('.',window.DIL?DIL.ondalik:',');return x>=1e6?f(x/1e6)+'M':x>=1e3?f(x/1e3)+'K':String(x)}
 function tamSayi(x){return (+x||0).toLocaleString(window.DIL?DIL.yerel:'tr-TR')}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -1659,7 +1686,7 @@ function fotoSec(){const g=document.createElement('input');g.type='file';g.accep
 function avatarCiz(){$('avatarlar').innerHTML='';const fb=document.createElement('button');fb.className='fotoEkle'+(v.av==='foto'?' sec':'');fb.innerHTML=v.foto?'<img class="avi" src="'+v.foto+'" alt="">':'<svg class="ik"><use href="#i-arti"/></svg><small>Fotoğrafın</small>';
  fb.onclick=()=>{if(v.foto&&v.av!=='foto'){v.av='foto';kaydet();avatarCiz();ustGuncelle()}else fotoSec()};$('avatarlar').appendChild(fb);AVATAR.forEach(a=>{const b=document.createElement('button');b.innerHTML=avH(a);b.className=a===v.av?'sec':'';
  b.onclick=()=>{v.av=a;kaydet();avatarCiz();ustGuncelle()};$('avatarlar').appendChild(b)})}
-$('profilBtn').onclick=()=>{avatarCiz();$('profilModal').hidden=false};
+$('profilBtn').onclick=()=>{avatarCiz();profilBaslik(false);$('profilModal').hidden=false};
 document.querySelectorAll('[data-kapat]').forEach(b=>b.onclick=()=>b.closest('.modal').hidden=true);
 function adGerekli(){if(!v.ad){v.ad='Oyuncu'+Math.floor(Math.random()*90+10);$('adGir').value=v.ad;kaydet()}}
 // ---- ekranlar ----
@@ -1795,10 +1822,16 @@ $('kalkBtn').onclick=()=>{if(izle&&!tok){izleBitir();return}const t=st&&st.tur;l
  if(t&&t.bitti){kalk();return}onay('','Masadan kalk',m,'Evet, kalk',()=>kalk())};
 const DIKEY={k:[[50,90],[15,70],[15,31],[50,9],[85,31],[85,70]],b:[[50,74],[31,61],[30,45],[66,22],[70,45],[69,61]],r:[50,27],p:[50,40]},
  YATAY={k:[[50,82],[13,72],[11,38],[33,19],[67,19],[89,40]],b:[[61,64],[25,63],[23,47],[37,36],[63,36],[77,50]],r:[50,9],p:[50,38]},
- DIKEY9={k:[[50,91],[17,81],[11,60],[12,33],[31,10],[69,10],[88,33],[89,60],[83,81]],b:[[50,75],[31,72],[30,61],[30,47],[32,24],[68,24],[70,47],[70,61],[69,72]],r:[50,27],p:[50,41]},
+ DIKEY9={k:[[50,91],[17,83],[11,63],[12,35],[31,10],[69,10],[88,35],[89,63],[83,83]],b:[[50,67.5],[33,72],[36,61.5],[27,45],[34,24],[66,24],[73,45],[64,61.5],[67,72]],d:[[66,87],[33,88],[26,69],[27,40],[17,17],[83,17],[73,40],[74,69],[67,88]],r:[50,27],p:[50,41]},
  YATAY9={k:[[50,83],[36,83],[10,60],[10,31],[33,17],[67,17],[90,31],[90,55],[64,83]],b:[[57,66],[38,66],[22,57],[22,40],[37,31],[63,31],[78,40],[78,54],[63,66]],r:[50,9],p:[50,38]};
 // 2, 3 ve 5 kişilik masalar 6'lı düzenin simetrik alt kümesini kullanır (saat yönü sırası korunur)
 const ALT_DUZEN={2:{d:[0,3],y:[0,4]},3:{d:[0,2,4],y:[0,3,4]},5:{d:[0,1,2,4,5],y:[0,2,3,4,5]}};
+// 1.28: koltuk masanın görünür alanından taşarsa (alt eylem çubuğu, üst başlık, kenarlar) içeri kaydır
+function koltukSigdir(m){const S=(m.closest('.salon')||m.parentElement).getBoundingClientRect();if(!S.height)return;
+ m.querySelectorAll('.koltuk').forEach(k=>{const r=k.getBoundingClientRect();let dy=0,dx=0;
+  if(r.bottom>S.bottom-2)dy=S.bottom-2-r.bottom;else if(r.top<S.top+2)dy=S.top+2-r.top;
+  if(r.right>S.right-2)dx=S.right-2-r.right;else if(r.left<S.left+2)dx=S.left+2-r.left;
+  if(dy)k.style.top='calc('+k.style.top+' + '+Math.round(dy)+'px)';if(dx)k.style.left='calc('+k.style.left+' + '+Math.round(dx)+'px)'})}
 function duzen(N){if(N===9)return yatay()?YATAY9:DIKEY9;const B=yatay()?YATAY:DIKEY,a=ALT_DUZEN[N];if(!a)return B;const ix=yatay()?a.y:a.d;return {k:ix.map(i=>B.k[i]),b:ix.map(i=>B.b[i]),r:B.r,p:B.p}}
 const yatay=()=>matchMedia('(orientation:landscape) and (max-height:620px)').matches;
 const DEGER=[[1000,'#e0a800'],[500,'#7b3fb3'],[100,'#2a2a2a'],[25,'#1f9e4a'],[5,'#d62b2b'],[1,'#f2f2f2']];
@@ -1858,7 +1891,8 @@ function ciz(d,sessiz){
    b.style.setProperty('--dx',((x-bx)/100*W)+'px');b.style.setProperty('--dy',((y-by)/100*H)+'px');b.innerHTML=yigin(p.bet,d.kucuk)+kisa(p.bet);m.appendChild(b);
    if(b.classList.contains('uc'))taneUcur(m,x,y,bx,by,taneAdet(p.bet-(o?o.bet:0),d.kucuk),0,.42)}
   if(d.dagitici===i&&(d.el||d.kartlar.length)){const dd=document.createElement('div');dd.className='d';dd.textContent='D';
-   dd.style.left=Math.max(3,Math.min(97,x<50?x-12:x>50?x+12:x+19))+'%';dd.style.top=(x===50?y:y<30?y+12:y-7)+'%';m.appendChild(dd)}}
+   if(L.d&&L.d[j]){dd.style.left=L.d[j][0]+'%';dd.style.top=L.d[j][1]+'%'}else{dd.style.left=Math.max(3,Math.min(97,x<50?x-12:x>50?x+12:x+19))+'%';dd.style.top=(x===50?y:y<30?y+12:y-7)+'%'}m.appendChild(dd)}}
+ koltukSigdir(m);
  m.querySelectorAll('[data-koltuk]').forEach(e=>e.onclick=()=>oyuncuAc(+e.dataset.koltuk));
  // olaylar: ses, XP, başarımlar
  if(!sessiz){ses_.forEach(a=>cal(a));
@@ -2084,7 +2118,8 @@ document.querySelectorAll('[data-yasal]').forEach(a=>a.onclick=e=>{e.preventDefa
 $('yasalKutu').onchange=()=>$('yasalTamam').disabled=!$('yasalKutu').checked;
 $('yasalKucuk').onclick=()=>{$('yasalUyari').hidden=false;$('yasalKutu').checked=false;$('yasalTamam').disabled=true};
 $('yasalTamam').onclick=()=>{if(!$('yasalKutu').checked)return;v.yasal={s:2,t:Date.now()};kaydet();$('yasalModal').hidden=true;ilkAcilis()};
-function ilkAcilis(){if(!v.yasal||v.yasal.s!==2){$('yasalModal').hidden=false;return}if(!v.ad){avatarCiz();$('profilModal').hidden=false}}
+function ilkAcilis(){if(!v.yasal||v.yasal.s!==2){$('yasalModal').hidden=false;return}if(!v.ad){avatarCiz();profilBaslik(true);$('profilModal').hidden=false}}
+function profilBaslik(ilk){$('profilModal').querySelector('h2').textContent=ilk?'Profilini oluştur':'Profilin';$('profilTamam').textContent=ilk?'Oluştur':'Tamam';$('profilModal').classList.toggle('ilk',!!ilk)}
 let molaDk=0;
 setInterval(()=>{if(document.hidden||!v.yasal)return;molaDk++;if(molaDk%60===0)onay('<img src="a/ik3/hediyelik.webp" alt="" style="width:72px">',molaDk/60+' saattir oynuyorsun','Kısa bir mola vermeye ne dersin? Su iç, biraz dolaş; masa seni bekler.','Devam et',()=>{})},60000);
 
@@ -2381,4 +2416,5 @@ function perdeSesi(A){if(!A)return null;
 <script src="a/rulet.js"></script>
 <script src="a/kumarhane.js"></script>
 <script src="a/rehber.js"></script>
-<script src="a/hesap.js"></script></body></html>
+<script src="a/hesap.js"></script>
+<script src="a/profil.js"></script></body></html>
