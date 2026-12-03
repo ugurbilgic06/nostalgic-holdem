@@ -1,5 +1,5 @@
 /* Nostalgic Texas Hold'em — Avrupa ruleti (tek sıfır), 1.25.
- * Görünüm nostaljik, masa profesyonel: 3D çark (a/rulet3d.js, three.js), tüm iç bahisler (bölünmüş, sokak, köşe, altılı,
+ * Görünüm nostaljik, masa profesyonel: 3D çark (a/uc3d.js, three.js), tüm iç bahisler (bölünmüş, sokak, köşe, altılı,
  * ilk dört, üçlü), yarış pisti (komşular, Voisins, Tiers, Orphelins, Jeu Zéro) ve masada bot oyuncular.
  * Sonuç kriptografik rastgele sayıyla önce belirlenir; çark yalnızca gösterir. Kasa avantajı her bahiste 1/37 (%2,7).
  * Yalnızca eğlence: fasulye paraya ya da ödüle çevrilemez. */
@@ -409,9 +409,8 @@
     };
     if (window.Rulet3D) return kur3d();
     R.cark = {bekliyor: true};
-    const s = document.createElement('script'); s.src = 'a/rulet3d.js'; s.async = true;
-    s.onload = () => { R.cark = null; kur3d(); }; s.onerror = () => { R.cark = null; svgCark(); };
-    document.head.appendChild(s);
+    const yukle = window.uc3dYukle ? window.uc3dYukle() : new Promise((ok, red) => { const s = document.createElement('script'); s.src = 'a/uc3d.js'; s.async = true; s.onload = ok; s.onerror = red; document.head.appendChild(s); });
+    yukle.then(() => { R.cark = null; kur3d(); }, () => { R.cark = null; svgCark(); });
   }
   // WebGL yoksa düz SVG çark
   function svgCark() {

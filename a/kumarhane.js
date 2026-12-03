@@ -27,12 +27,29 @@
     if (d.bos) return '';
     // 7, BAR ve harfler three.js ile 3B işlenmiş görseller (araclar/sembol3d); diğerleri Fluent 3D
     const u3 = d.yedi ? 'yedi' : d.bar !== undefined ? 'bar' + d.bar : d.t ? d.t : '';
-    let h = u3 ? '<img class="s3d" src="a/s/3d_' + u3 + '.webp" alt="' + (d.yedi ? '7' : d.bar !== undefined ? 'BAR' : d.t) + '">' : '<img src="' + d.g + '" alt="">';
+    let h = u3 ? '<img class="s3d" src="a/s/3d_' + u3.toLowerCase() + '.webp" alt="' + (d.yedi ? '7' : d.bar !== undefined ? 'BAR' : d.t) + '">' : '<img src="' + d.g + '" alt="">';
     if (d.etiket) h += '<em>' + d.etiket + '</em>';
     if (ek) h += '<b class="rozet' + (/^[A-Z]{4,}$/.test(ek) ? ' jp' : '') + '">' + ek + '</b>';
     return h;
   }
   const bolum = m => m.bolum || (m.id === 'nostalji7' ? 'nostalji' : 'yeni');
+  // ---- 3B makaralar (a/uc3d.js, three.js). Patlayan/kayan ızgaralı makinelerde düz görünüm sürer. ----
+  let uc3dSoz = null, M3 = null;
+  window.uc3dYukle = () => uc3dSoz || (uc3dSoz = window.Makara3D ? Promise.resolve() : new Promise((ok, red) => {
+    const sc = document.createElement('script'); sc.src = 'a/uc3d.js'; sc.async = true; sc.onload = ok; sc.onerror = () => { uc3dSoz = null; red(); };
+    document.head.appendChild(sc);
+  }));
+  const uc3Uygun = m => !m.degisken && m.tip !== 'heryer' && m.tip !== 'kume' && v.uc3 !== 0;
+  const semKaynak = (m, s) => { const d = m.sem[s] || {}; if (d.bos) return null; const u3 = d.yedi ? 'yedi' : d.bar !== undefined ? 'bar' + d.bar : d.t ? d.t : ''; return u3 ? 'a/s/3d_' + u3.toLowerCase() + '.webp' : d.g || null; };
+  function uc3Hazirla(m) {
+    if (!M3 && window.Makara3D) { try { M3 = Makara3D.kur(); } catch (e) { M3 = null; } if (!M3) v.uc3 = 0; }
+    if (!M3 || !uc3Uygun(m)) return false;
+    const kaynak = {}, oran = {}, buyuk = {};
+    for (const sm in m.sem) { const k = semKaynak(m, sm); if (!k) continue; kaynak[sm] = k; if (/\/3d_/.test(k)) { oran[k] = 0.96; buyuk[sm] = 1; } else oran[k] = 0.82; }
+    const dolgu = c => { if (m.serit) return m.serit[c]; return Object.keys(m.a || {}).filter(x => x !== m.bonus && x !== m.scatter && x !== m.bomba && x !== m.wild); };
+    M3.makine({sut: m.sut, sat: m.sat, kaynak, oran, buyuk, dolgu, koyu: bolum(m) !== 'nostalji', renk: bolum(m) === 'nostalji' ? '#f3ead6' : m.tema[1]});
+    return true;
+  }
   function salonCiz() {
     const L = $('slotSalonListe'); L.innerHTML = '';
     const sirali = ['nostalji', 'yeni'].flatMap(b => SM.MAKINE.filter(m => bolum(m) === b).sort((a, c) => a.sv - c.sv));
@@ -56,7 +73,7 @@
     }
     $('salonCuzdan').textContent = tamSayi(v.cuzdan); $('salonSay').textContent = T('{0} makine', SM.MAKINE.length);
   }
-  function slotSalonAc() { adGerekli(); S.oto = 0; goster('ekranSlotSalon'); salonCiz(); }
+  function slotSalonAc() { adGerekli(); S.oto = 0; if (M3) M3.dur(); goster('ekranSlotSalon'); salonCiz(); window.uc3dYukle().catch(() => {}); }
   function makineAc(m) {
     if (S.donuyor) return;
     S.m = m; S.durum = (v.kh && v.kh.d && v.kh.d[m.id]) || {}; S.son = 0;
@@ -66,6 +83,8 @@
     $('slotAd').textContent = m.ad.toLocaleUpperCase('tr'); $('slotAlt2').textContent = m.alt;
     $('slotKazan').className = 'slotKazan'; $('slotKazan').textContent = '';
     izgaraKur(); slotUst(); durumYaz();
+    // 3B paket henüz yüklenmediyse yüklenince aynı makineyi 3B'ye geçir
+    if (!window.Makara3D && uc3Uygun(m)) window.uc3dYukle().then(() => { if (S.m === m && !S.donuyor && !$('ekranSlot').hidden) izgaraKur(); }).catch(() => {});
     if (S.durum.secim) secimAc();
     window.Rehber && Rehber.ozel && Rehber.ozel('slot');
   }
@@ -91,6 +110,9 @@
     for (let c = 0; c < m.sut; c++) { const k = document.createElement('div'); k.className = 'sutun'; k.innerHTML = '<div class="serit"></div>'; I.appendChild(k); }
     const ilk = S.sonIz && S.sonIz.id === m.id ? S.sonIz.iz : null;
     const iz = ilk || Array.from({length: m.sut}, (_, c) => Array.from({length: m.degisken ? 4 : m.sat}, () => rastSem(m, c)));
+    S.uc3 = uc3Hazirla(m);
+    I.classList.toggle('uc3', S.uc3);
+    if (S.uc3) { I.appendChild(M3.tuval); M3.boyut(S.boyut.w, S.boyut.h); }
     for (let c = 0; c < m.sut; c++) sutunCiz(c, iz[c]);
     I.appendChild(svg);
     $('slotCizgi').setAttribute('viewBox', '0 0 ' + (m.sut * 100) + ' ' + ((m.degisken ? m.degisken[1] : m.sat) * 100));
@@ -154,6 +176,7 @@
     S.boyut = y; const I = $('slotIzgara');
     I.style.width = y.w + 'px'; I.style.height = y.h + 'px'; I.style.setProperty('--hc', y.hucre + 'px');
     [...I.querySelectorAll('.sutun .serit')].forEach(sr => { const n = sr.children.length; [...sr.children].forEach(h => h.style.height = (y.h / n) + 'px'); });
+    if (S.uc3 && M3) M3.boyut(y.w, y.h);
   }
   function rastSem(m, c) { const l = Object.keys(m.a || {}).filter(s => s !== m.bonus && s !== m.scatter && s !== m.bomba && s !== m.wild); if (m.serit) { const s = m.serit[c]; return s[rnd(s.length)]; } return l[rnd(l.length)]; }
   const hucreH = (c, n) => S.boyut.h / n;
@@ -161,8 +184,13 @@
     const sr = $('slotIzgara').children[c].firstChild, h = hucreH(c, kol.length);
     sr.style.transition = 'none'; sr.style.transform = 'translateY(0)';
     sr.innerHTML = kol.map((s, r) => '<div class="hucre' + (s === ' ' ? ' bos' : '') + '" style="height:' + h + 'px" data-s="' + s + '">' + semHtml(S.m, s, ekler && ekler[r]) + '</div>').join('');
+    if (S.uc3 && M3) M3.ayarla(c, kol);
   }
   function sutunDondur(c, kol, sure, ekler) {
+    if (S.uc3 && M3) {
+      const su = $('slotIzgara').children[c]; su.classList.add('donuyor3');
+      return M3.dondur(c, kol, sure).then(() => { sutunCiz(c, kol, ekler); su.classList.remove('donuyor3'); ses(200 + c * 40, .05, 'square'); });
+    }
     const m = S.m, sr = $('slotIzgara').children[c].firstChild, h = hucreH(c, kol.length);
     const eskiN = sr.children.length, eskiH = eskiN ? S.boyut.h / eskiN : h;
     const n = 10 + c * 3, dolgu = [];
@@ -195,6 +223,7 @@
     const m = S.m, I = $('slotIzgara');
     I.querySelectorAll('.hucre.kaz').forEach(x => x.classList.remove('kaz'));
     const svg = $('slotCizgi'); svg.innerHTML = '';
+    if (S.uc3 && M3) M3.vurgu(adim.kaz.flatMap(k => k.h));
     const sat = m.degisken ? m.degisken[1] : m.sat;
     adim.kaz.forEach((k, i) => {
       k.h.forEach(([c, r]) => { const x = I.children[c] && I.children[c].firstChild.children[r]; if (x) x.classList.add('kaz'); });
@@ -365,7 +394,7 @@
     S.donuyor = true;
     if (!bonusta) { v.cuzdan -= b; cal('fis'); }
     kaydet(); ustGuncelle();
-    kazancYaz(0); $('slotCizgi').innerHTML = '';
+    kazancYaz(0); $('slotCizgi').innerHTML = ''; if (S.uc3 && M3) M3.temizle();
     $('slotIzgara').querySelectorAll('.sutun.genis').forEach(x => x.classList.remove('genis'));
     slotUst();
     if (S.oto && S.durum.tutTeklif && !S.durum.tutulan) S.durum.tutulan = SM.tutOner(m, S.sonIz && S.sonIz.id === m.id ? S.sonIz.iz : [[], [], []]);
@@ -486,6 +515,6 @@
     window.Rulet && Rulet.kur();
     kolKur();
   }
-  window.Kumarhane = {acik: KUMARHANE_ACIK, slotSalonAc, makineAc, ruletAc, _khModal: khModal, get _tutar() { return window.Rulet && Rulet._tutar; }, get _katsayi() { return window.Rulet && Rulet._katsayi; }, get _R() { return window.Rulet && Rulet._R; }, _S: S, _BAHIS: BAHIS};
+  window.Kumarhane = {acik: KUMARHANE_ACIK, slotSalonAc, makineAc, ruletAc, _khModal: khModal, get _m3() { return S.uc3 ? M3 : null; }, get _donuyor() { return S.donuyor; }, get _tutar() { return window.Rulet && Rulet._tutar; }, get _katsayi() { return window.Rulet && Rulet._katsayi; }, get _R() { return window.Rulet && Rulet._R; }, _S: S, _BAHIS: BAHIS};
   kur();
 })();
