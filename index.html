@@ -527,6 +527,13 @@ body.kumarhaneYok .modlar{grid-template-columns:repeat(2,1fr)!important}
 .lobi2 .hemenOyna b{font-size:28px}
 .lOduller{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .lOduller .lHediye{margin:0;grid-column:1/-1}
+/* 1.33: günlük bedava çark */
+.carkSatir{background:linear-gradient(90deg,#7a1f8a,#2a0d40);border-color:#ffd54a}
+.carkKutu{max-width:380px}.carkSahne{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:8px auto 6px}
+#carkTuval{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 6px #d4af37,0 0 0 9px #6a4300,0 10px 30px #000a,0 0 40px #ffd54a55;transition:transform 4.6s cubic-bezier(.12,.62,.08,1)}
+.carkOk{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid #ffd54a;filter:drop-shadow(0 3px 3px #000a);z-index:2}
+.carkGobek{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#d4af37 45%,#7a5200);display:grid;place-items:center;color:#5a3a00;font-size:26px;box-shadow:0 3px 10px #000a}
+.carkSonuc{text-align:center;min-height:30px;font-size:20px;font-weight:700;color:#ffd54a;margin:4px 0 8px}
 .turKart{grid-column:1/-1;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#3e2c10,#1a1006);border-color:#d4af37}
 .turKart img{width:40px;height:40px}.turKart b{display:block;color:#ffd54a}
 .lobi2 #uygulamaLobi2{margin-top:12px}
@@ -1293,6 +1300,7 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
     <button class="hemenOyna" id="hemenOyna"><span class="hoIk">♠</span><b>HEMEN OYNA</b><small id="hemenAlt">Sana uygun masaya otur</small></button>
     <div class="lOduller">
      <div class="lHediye" id="hediyeKutu" hidden><span class="lhIk"><img src="a/fy/4.webp" alt="" style="width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 3px 4px #0008)"></span><span><b>Günlük hediyen hazır!</b><span id="hediyeAlt">5.000 bedava fasulye seni bekliyor.</span><i class="seriNok" id="seriNok"></i></span><button class="b sari" id="hediyeAl">Topla</button></div>
+     <div class="lHediye carkSatir" id="carkKutu" hidden><span class="lhIk">🎡</span><span><b>Günlük çark hazır</b><span>Günde bir kez bedava çevir.</span></span><button class="b sari" id="carkAc">Çevir</button></div>
      <div class="lHediye" id="bonusKutu" hidden><span class="lhIk">⏰</span><span><b>Saat bonusu hazır</b><span id="bonusAlt"></span></span><button class="b gri" id="bonusReklam" hidden>📺 ×2</button><button class="b sari" id="bonusAl">Topla</button></div>
      <div class="lHediye" id="bedavaKutu" hidden><span class="lhIk">💰</span><span><b>Fasulyelerin azaldı</b><span id="bedavaAlt">Masaya dönmek için bedava 10.000 fasulye.</span></span><button class="b sari" id="bedavaAl">Al</button></div>
      <button class="lKart turKart gorevKart" id="gorevKart"><img src="a/ik3/basarim.webp" alt=""><span><b>Günlük görevler</b><small id="gorevAlt"></small></span><span class="rozet" id="rozGorev" hidden></span></button>
@@ -1554,12 +1562,16 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
  <p class="ipucu"><b>Günlük görevler:</b> her gün 3 yeni görev gelir (gece yarısı yenilenir). Her görev 1.000–5.000 fasulye, 20 XP ve 30 lig puanı verir. Biten görevin ödülünü lobideki <b>Günlük görevler</b> kartından <b>Topla</b>. Üçünü de toplayınca <b>günün sandığı</b> açılır: 5.000 fasulye daha.</p>
  <p class="ipucu"><b>Haftalık lig:</b> her pazartesi yeni hafta başlar; 20 kişilik bir grupta yarışırsın. Puanlar: oynadığın her el 1, kazandığın el 11 ve üstü (pot büyüdükçe artar, en çok 51), Blackjack'te kazandığın el 5, Sit &amp; Go'da 1., 2. ve 3.lük 150, 80 ve 50, toplanan her görev 30 puan.</p>
  <p class="ipucu"><b>Lig atlama:</b> hafta sonunda ilk 5 bir üst lige çıkar, son 5 bir alt lige iner: Bronz → Gümüş → Altın → Elmas → Efsane. Haftalık ödül: 1. 50.000; 2–3. 25.000; 4–5. 15.000; 6–15. 5.000; diğerleri 2.000 fasulye. Her üst ligde ödüllere Bronz ödülünün yarısı kadar eklenir (Gümüş 1,5 kat, Altın 2 kat, Elmas 2,5 kat, Efsane 3 kat). Ödül, yeni haftada oyunu ilk açtığında verilir. Sıralamanı <b>Sıralama</b> ekranında görürsün. Arkadaş masasındaki eller lig puanı kazandırmaz.</p>
+  <p><b>Günlük çark:</b> günde bir kez bedava çevrilir. Ödül yalnızca oyun içi fasulyedir; çark satın alınamaz, tekrar çevirme hakkı satılmaz.</p>
  <p class="ipucu"><b>Görünüm:</b> <b>Mağaza</b>'da masa rengini (Gece mavisi, Bordo kadife, Mor salon, Gece kulübü) ve kart arkasını (Mavi, Yeşil, Siyah altın) fasulyeyle açabilirsin. Bir kez açılan görünüm kalıcıdır; dilediğin zaman değiştirirsin. Görünümler yalnızca süstür, oyunun sonucunu etkilemez.</p>
  <p class="ipucu"><b>Seviye:</b> oynadıkça XP kazanır, seviye atlarsın. Yüksek masalar ve turnuvalar belirli bir seviyede açılır.</p>
  </div>
  <button class="b gri tam" id="rehberTekrar">Masa rehberini yeniden göster</button>
  <button class="b yesil tam" data-kapat>Anladım</button></div></div>
 
+<div class="modal" id="carkModal" hidden><div class="kutu carkKutu"><h2 style="text-align:center">🎡 Günlük çark</h2><p class="ipucu" style="text-align:center">Günde bir kez bedava. Ödül yalnızca oyun içi fasulyedir.</p>
+ <div class="carkSahne"><div class="carkOk"></div><canvas id="carkTuval" width="560" height="560"></canvas><div class="carkGobek">★</div></div>
+ <div class="carkSonuc" id="carkSonuc"></div><button class="b sari tam" id="carkCevir">ÇEVİR</button><button class="b gri tam" id="carkKapat" data-kapat>Kapat</button></div></div>
 <div class="modal" id="khModal" hidden><div class="kutu"><h2 id="khBaslik"></h2><div id="khMetin"></div><button class="b yesil tam" data-kapat>Tamam</button></div></div>
 <div class="modal" id="sonucModal" hidden><div class="kutu"><div class="kupa" id="sonucKupa">🏆</div><h2 id="sonucBaslik" style="text-align:center"></h2>
  <div id="sonucListe"></div>
@@ -1671,8 +1683,28 @@ const SERI=[5000,6000,7500,9000,11000,13000,20000],BONUS_ARA=3*36e5,BONUS=2000;
 function seriGun(){const s=v.seri||{n:0};return Date.now()-(v.hediye||0)<2*864e5&&s.n?s.n%7+1:1}
 function odulKutulari(){const g=seriGun(),m=SERI[g-1];$('hediyeAlt').textContent=T('{0}. gün · {1} bedava fasulye',g,tamSayi(m));
  $('seriNok').innerHTML=SERI.map((x,i)=>'<i class="'+(i<g-1?'ok':i===g-1?'bu':'')+'">'+(i+1)+'</i>').join('');
+ $('carkKutu').hidden=!carkHazir();
  const bh=Date.now()-(v.bonus||0)>=BONUS_ARA;$('bonusKutu').hidden=!bh;$('bonusAlt').textContent=T('{0} bedava fasulye · 3 saatte bir',tamSayi(BONUS));$('bonusReklam').hidden=!Reklam.var();
  $('bedavaAlt').textContent=Reklam.var()?T('Kısa bir reklam izle, 10.000 fasulye al.'):T('Masaya dönmek için bedava 10.000 fasulye.');$('bedavaAl').textContent=Reklam.var()?'📺 '+T('Al'):T('Al')}
+// 1.33: günlük bedava çark — günde bir kez, satın alınamaz, tekrar çevirme hakkı satılmaz; ödül yalnız oyun içi fasulye
+const CARK=[[500,22],[1000,22],[1500,18],[2000,14],[3000,10],[5000,8],[7500,4],[15000,2]],CARK_RENK=['#ff4d6d','#ffb703','#2ec4b6','#8338ec','#fb5607','#3a86ff','#06d6a0','#ffd54a'];
+let carkAci=0,carkDon=false;
+function carkHazir(){return v.cark!==gunAnahtar()}
+function carkCiz(){const c=$('carkTuval'),g=c.getContext('2d'),n=CARK.length,r=c.width/2,dil=2*Math.PI/n;g.clearRect(0,0,c.width,c.height);
+ for(let i=0;i<n;i++){const a0=-Math.PI/2+i*dil-dil/2;g.beginPath();g.moveTo(r,r);g.arc(r,r,r,a0,a0+dil);g.closePath();
+  const gr=g.createRadialGradient(r,r,r*.15,r,r,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(.35,CARK_RENK[i]);gr.addColorStop(1,CARK_RENK[i]);g.fillStyle=gr;g.fill();
+  g.strokeStyle='#fff8';g.lineWidth=3;g.stroke();
+  g.save();g.translate(r,r);g.rotate(a0+dil/2+Math.PI/2);g.textAlign='center';g.fillStyle='#fff';g.font='800 '+Math.round(r*.15)+'px system-ui,sans-serif';g.shadowColor='#0009';g.shadowBlur=6;
+  g.fillText(kisa(CARK[i][0]),0,-r*.66);g.restore()}
+ for(let i=0;i<n*2;i++){const a=i*dil/2;g.beginPath();g.arc(r+Math.cos(a)*r*.94,r+Math.sin(a)*r*.94,r*.025,0,7);g.fillStyle=i%2?'#fff':'#ffe9a0';g.fill()}}
+function carkAcModal(){if(!carkHazir()){tost(T('Bugünkü çarkı çevirdin. Yarın yine gel.'));return}$('carkSonuc').textContent='';$('carkCevir').disabled=false;carkCiz();$('carkModal').hidden=false}
+function carkSec(){const t=CARK.reduce((s,x)=>s+x[1],0);let u;try{u=crypto.getRandomValues(new Uint32Array(1))[0]/4294967296}catch(e){u=Math.random()}let k=u*t;for(let i=0;i<CARK.length;i++){k-=CARK[i][1];if(k<0)return i}return 0}
+$('carkAc').onclick=carkAcModal;
+$('carkCevir').onclick=()=>{if(carkDon||!carkHazir())return;carkDon=true;$('carkCevir').disabled=true;$('carkKapat').disabled=true;
+ const i=carkSec(),m=CARK[i][0],dil=360/CARK.length,hedef=-i*dil+(Math.random()-.5)*dil*.6;
+ carkAci=carkAci-carkAci%360+360*6+hedef;$('carkTuval').style.transform='rotate('+carkAci+'deg)';SES.fis();
+ v.cark=gunAnahtar();v.cuzdan+=m;kaydet();
+ setTimeout(()=>{carkDon=false;$('carkKapat').disabled=false;ustGuncelle();odulKutulari();SES.kazan();$('carkSonuc').textContent='+'+tamSayi(m)+' '+T('fasulye!');parti('+'+tamSayi(m)+' '+T('fasulye!'))},4700)};
 function reklamlaKatla(miktar,baslik){if(!Reklam.var()||!Reklam.hazir('odul'))return;
  onay('<div style="font-size:54px">📺</div>',baslik,T('Kısa bir reklam izle, {0} fasulye daha kazan. İstemezsen sorun değil.',tamSayi(miktar)),T('Reklam izle'),()=>Reklam.odullu(r=>{if(r==='kapandi'){tost(T('Reklam tamamlanmadı'));return}v.cuzdan+=miktar;kaydet();ustGuncelle();SES.kazan();parti('+'+tamSayi(miktar)+' '+T('fasulye!'))}))}
 $('hediyeAl').onclick=()=>{if(Date.now()-v.hediye<864e5)return;const g=seriGun(),m=SERI[g-1];v.seri={n:g};v.hediye=Date.now();v.cuzdan+=m;kaydet();ustGuncelle();SES.kazan();parti('+'+tamSayi(m)+' '+T('fasulye!'));
