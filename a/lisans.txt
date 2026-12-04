@@ -37,3 +37,5 @@ Vardan Poker — üçüncü taraf varlıkların lisansları
 three.js (a/rulet3d.js — 3D rulet çarkı)
 Copyright © 2010-2024 three.js authors — MIT License
 https://github.com/mrdoob/three.js/blob/dev/LICENSE
+
+Rulet top sesleri (a/rulet_dus.mp3, a/rulet_yuv.mp3): Kenney "Casino Audio" kayıtlarından (CC0 1.0, kenney.nl) üretildi.

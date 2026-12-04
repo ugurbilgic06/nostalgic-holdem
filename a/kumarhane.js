@@ -107,10 +107,33 @@
     E.classList.remove('sik'); // ölçmeden önce kabin tam boyunda
     const W = K.clientWidth - 20, Hh = K.clientHeight - 20;
     const sat = m.degisken ? m.degisken[1] : m.sat;
+    // 1.35: hücreler biraz uzayabilir (en çok 1,25×), artan yer makaraların üstünde/altında yarım görünen sembollerle dolar
     const hucre = Math.max(24, Math.floor(Math.min(W / m.sut, Hh / sat)));
-    // dik ekranda makaralar genişliğe göre sınırlıysa kabin boş uzamasın: içeriğe göre toplanıp ortalanır
-    E.classList.toggle('sik', Hh - hucre * sat > 90);
-    return {hucre, sat, w: hucre * m.sut, h: hucre * sat};
+    const hy = S.uc3 ? hucre : Math.max(hucre, Math.floor(Math.min(Hh / sat, hucre * 1.25)));
+    const artan = Hh - hy * sat, peek = S.uc3 || m.degisken ? 0 : Math.max(0, Math.min(Math.floor(hy * .95), Math.floor((artan - 16) / 2)));
+    E.classList.toggle('sik', artan - 2 * peek > 90);
+    return {hucre, hy, sat, peek, w: hucre * m.sut, h: hy * sat};
+  }
+  // makaraların üstünde ve altında yarım görünen semboller (yalnız süs; oyuna dahil değil)
+  function peekKur() {
+    const K = $('slotIzgaraKutu'), m = S.m, b = S.boyut;
+    K.querySelectorAll('.slotPeek').forEach(x => x.remove());
+    if (!b || !b.peek) return;
+    ['ust', 'alt'].forEach(yer => {
+      const P = document.createElement('div'); P.className = 'slotPeek ' + yer;
+      P.style.width = b.w + 'px'; P.style.height = b.peek + 'px';
+      for (let c = 0; c < m.sut; c++) { const d = document.createElement('div'); d.className = 'pkSut'; d.style.setProperty('--hy', b.hy + 'px'); d.innerHTML = '<div class="pkHucre">' + semHtml(m, rastSem(m, c)) + '</div>'; P.appendChild(d); }
+      K.appendChild(P);
+    });
+    peekYer();
+  }
+  function peekYer() {
+    const K = $('slotIzgaraKutu'), I = $('slotIzgara'), b = S.boyut; if (!b || !b.peek) return;
+    const rk = K.getBoundingClientRect(), ri = I.getBoundingClientRect();
+    K.querySelectorAll('.slotPeek').forEach(P => { P.style.left = (ri.left - rk.left) + 'px'; P.style.top = (P.classList.contains('ust') ? ri.top - rk.top - b.peek - 6 : ri.bottom - rk.top + 6) + 'px'; });
+  }
+  function peekDondur(c, sure) {
+    document.querySelectorAll('#slotIzgaraKutu .slotPeek').forEach(P => { const d = P.children[c]; if (!d) return; d.classList.add('donuyor'); setTimeout(() => { d.classList.remove('donuyor'); d.firstChild.innerHTML = semHtml(S.m, rastSem(S.m, c)); }, Math.max(200, sure - 60)); });
   }
   function izgaraKur() {
     const m = S.m, I = $('slotIzgara'), svg = $('slotCizgi');
@@ -130,6 +153,7 @@
     I.appendChild(svg);
     $('slotCizgi').setAttribute('viewBox', '0 0 ' + (m.sut * 100) + ' ' + ((m.degisken ? m.degisken[1] : m.sat) * 100));
     $('slotCizgi').innerHTML = '';
+    requestAnimationFrame(peekKur);
   }
   // ---- kol: aşağı çekince (ya da dokununca) ÇEVİR'e basar ----
   function kolKur() {
@@ -185,11 +209,12 @@
   }
   function boyutla() {
     if (!S.m || S.donuyor || $('ekranSlot').hidden) return;
-    const y = olc(); if (S.boyut && y.w === S.boyut.w && y.h === S.boyut.h) return;
+    const y = olc(); if (S.boyut && y.w === S.boyut.w && y.h === S.boyut.h && y.peek === S.boyut.peek) { requestAnimationFrame(peekYer); return; }
     S.boyut = y; const I = $('slotIzgara');
     I.style.width = y.w + 'px'; I.style.height = y.h + 'px'; I.style.setProperty('--hc', y.hucre + 'px');
     [...I.querySelectorAll('.sutun .serit')].forEach(sr => { const n = sr.children.length; [...sr.children].forEach(h => h.style.height = (y.h / n) + 'px'); });
     if (S.uc3 && R3) R3.boyut(y.w, y.h);
+    requestAnimationFrame(peekKur);
   }
   function rastSem(m, c) { const l = Object.keys(m.a || {}).filter(s => s !== m.bonus && s !== m.scatter && s !== m.bomba && s !== m.wild); if (m.serit) { const s = m.serit[c]; return s[rnd(s.length)]; } return l[rnd(l.length)]; }
   const hucreH = (c, n) => S.boyut.h / n;
@@ -204,6 +229,7 @@
       const su = $('slotIzgara').children[c]; su.classList.add('donuyor3');
       return R3.dondur(c, kol, sure).then(() => { sutunCiz(c, kol, ekler); su.classList.remove('donuyor3'); ses(200 + c * 40, .05, 'square'); });
     }
+    peekDondur(c, sure);
     const m = S.m, sr = $('slotIzgara').children[c].firstChild, h = hucreH(c, kol.length);
     const eskiN = sr.children.length, eskiH = eskiN ? S.boyut.h / eskiN : h;
     const n = 10 + c * 3, dolgu = [];

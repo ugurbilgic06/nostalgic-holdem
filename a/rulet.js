@@ -402,26 +402,15 @@
   let gurultu = null, tikSay = 0;
   function sesBag() { if (!v.ses || (v.sesAyar || {}).efekt === false) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume(); } catch (e) { return null; }
     if (!gurultu) { const n = ac.sampleRate, b = ac.createBuffer(1, n, n), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; gurultu = b; } return ac; }
-  // topun cebe düşüşü ve sekmeleri: kısa gürültü patlaması + rezonanslı tık; ilki en güçlü
+  // 1.35: gerçek kayıtlar (Kenney Casino Audio, CC0): ilk temas anında tüm düşüş/sekme dizisi bir kez çalar
   function topTik() {
+    if (tikSay++ > 0) return;
+    if (typeof tampon !== 'undefined' && tampon.rulet_dus) { cal('rulet_dus', 0, 1); return; }
     const a = sesBag(); if (!a) return;
-    const t = a.currentTime, g0 = tikSay === 0 ? .9 : Math.max(.25, .7 - tikSay * .08); tikSay++;
-    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-    s.buffer = gurultu; f.type = 'bandpass'; f.frequency.value = 2600 + Math.random() * 1400; f.Q.value = 6;
-    g.gain.setValueAtTime(g0, t); g.gain.exponentialRampToValueAtTime(.001, t + .09);
-    s.connect(f); f.connect(g); g.connect(a.destination); s.start(t, Math.random() * .5, .12);
-    const o = a.createOscillator(), og = a.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1900 + Math.random() * 600, t); o.frequency.exponentialRampToValueAtTime(900, t + .05);
-    og.gain.setValueAtTime(g0 * .35, t); og.gain.exponentialRampToValueAtTime(.001, t + .07); o.connect(og); og.connect(a.destination); o.start(t); o.stop(t + .09);
+    [0, 260, 470, 640, 780, 900].forEach((ms, k) => setTimeout(() => { try { const o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = 'triangle'; o.frequency.setValueAtTime(2300, t); o.frequency.exponentialRampToValueAtTime(1100, t + .04); g.gain.setValueAtTime(.5 * Math.pow(.75, k), t); g.gain.exponentialRampToValueAtTime(.001, t + .06); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .08); } catch (e) {} }, ms));
   }
-  // topun yolda yuvarlanma uğultusu, düşüş anına kadar giderek azalır
-  function topYuvarlan(sure) {
-    const a = sesBag(); if (!a) return;
-    const t = a.currentTime, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-    s.buffer = gurultu; s.loop = true; f.type = 'bandpass'; f.Q.value = 1.2;
-    f.frequency.setValueAtTime(1500, t); f.frequency.linearRampToValueAtTime(650, t + sure);
-    g.gain.setValueAtTime(.001, t); g.gain.linearRampToValueAtTime(.22, t + .4); g.gain.linearRampToValueAtTime(.08, t + sure * .85); g.gain.linearRampToValueAtTime(.001, t + sure);
-    s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); s.stop(t + sure + .05);
-  }
+  // topun yolda yuvarlanması: kayıttan; yoksa sessiz (rüzgâr gibi uğultu yok)
+  function topYuvarlan(sure) { if (typeof tampon !== 'undefined' && tampon.rulet_yuv) cal('rulet_yuv', 0, .9); }
 
   // ---------- çark ----------
   function carkHazirla() {
@@ -475,10 +464,11 @@
   function saatYaz() {
     const C = $('rlCevir'); if (!C) return;
     const k = R.donuyor ? 0 : Math.max(0, (R.bitis || 0) - Date.now());
-    $('rlSure').textContent = R.donuyor ? '' : Math.ceil(k / 1000);
+    const yeni = !R.donuyor && !R.bitis && R.sonraki ? Math.max(0, Math.ceil((R.sonraki - Date.now()) / 1000)) : 0;
+    $('rlSure').textContent = R.donuyor ? '' : R.bitis ? Math.ceil(k / 1000) : (yeni || '');
     $('rlSureBar').style.transform = 'scaleX(' + (k / TUR_SURE).toFixed(3) + ')';
     C.classList.toggle('son', !R.donuyor && k <= SON_UYARI); C.classList.toggle('kapali', !!R.donuyor || !R.bitis);
-    $('rlSureY').textContent = R.donuyor ? T('Bahisler kapandı') : !R.bitis ? T('Yeni tur hazırlanıyor') : k <= SON_UYARI ? T('Son bahisler!') : T('Bahisler açık');
+    $('rlSureY').textContent = R.donuyor ? T('Bahisler kapandı') : !R.bitis ? T('Yeni tur') : k <= SON_UYARI ? T('Son bahisler!') : T('Bahisler açık');
   }
   function turBasla() {
     clearInterval(R.saatZ); clearTimeout(R.turZ);
@@ -555,7 +545,8 @@
     setTimeout(() => $('ekranRulet').classList.remove('donus'), 2400);
     R.temizleZ = setTimeout(() => { if (R.temizle) { tabloTemizle(); ruletUst(); } }, 6500);
     setTimeout(botlarOynasin, 3200);
-    R.bitis = 0; saatYaz();
+    R.bitis = 0; R.sonraki = Date.now() + 5500; saatYaz();
+    clearInterval(R.araZ); R.araZ = setInterval(() => { if (R.bitis || !R.acik) { clearInterval(R.araZ); return; } saatYaz(); }, 250);
     R.turZ = setTimeout(turBasla, 5500);
   }
 
@@ -575,8 +566,35 @@
       od('ORPHELINS', '5 fiş: 1, 6/9, 14/17, 17/20, 31/34') + od('ZÉRO', '4 fiş: 0/3, 12/15, 26, 32/35') +
       '<p class="ipucu">Top 0\'a düşerse dış bahislerin hepsi kaybeder. Kasa avantajı her bahiste %2,7\'dir: uzun vadede bahislerin bu kadarı kasada kalır.</p>' +
       '<p class="ipucu">Masadaki diğer oyuncular bilgisayar oyuncularıdır 🤖; bahisleri seninkileri etkilemez.</p>' +
-      '<p class="ipucu">Bir yere parmağını basılı tutarsan kısa bir an sonra fiş eklenmeye başlar ve giderek hızlanır. Basılı tutarken parmağını gezdirirsen geçtiğin her sayıya ve dış bahse birer fiş konur; parmağını kaldırınca durur. Geri al, bir tutuşta eklenen fişlerin hepsini birden kaldırır.</p>' +
+      '<p class="ipucu"><b>Otomatik fiş:</b> bir yere parmağını basılı tutarsan kısa bir an sonra fiş eklenmeye başlar ve giderek hızlanır. Basılı tutarken parmağını gezdirirsen geçtiğin her sayıya ve dış bahse birer fiş konur; parmağını kaldırınca durur. Geri al, bir tutuşta eklenen fişlerin hepsini birden kaldırır.</p>' +
       '<p class="ipucu"><b>Geri al</b> son koyduğun fişi kaldırır, <b>Tekrarla</b> son elin bahislerini yeniden koyar, <b>×2</b> masadaki bahisleri ikiye katlar. Masa sınırı seviyenle yükselir. Yalnızca eğlence içindir; fasulye paraya ya da ödüle çevrilemez.</p>');
+  }
+
+  // ---------- 1.35: girişte otomatik fiş gösterimi (basılı tut + gezdir) ----------
+  function demoGoster(zorla) {
+    const n = v.rlDemo || 0;
+    if (!zorla && n >= 3) return;
+    v.rlDemo = n + 1; kaydet();
+    const K = $('rlKece'); if (!K || K.querySelector('.rlDemo')) return;
+    const D = document.createElement('div'); D.className = 'rlDemo';
+    D.innerHTML = '<div class="rlDemoYazi"><b>' + T('Otomatik fiş') + '</b><span>' + T('Basılı tut: fişler kendiliğinden eklenir. Parmağını gezdir: geçtiğin her sayıya fiş konur.') + '</span><button class="b gri" type="button">' + T('Anladım') + '</button></div><i class="rlDemoEl">👆</i><div class="rlDemoSay"></div>';
+    K.appendChild(D);
+    const T0 = $('rlTahta'), r0 = K.getBoundingClientRect(), rt = T0.getBoundingClientRect(), ox = rt.left - r0.left, oy = rt.top - r0.top;
+    const el = D.querySelector('.rlDemoEl'), say = D.querySelector('.rlDemoSay'), zz = [];
+    const git = (a, ms) => { const [x, y] = fisYeri(a); el.style.transition = 'left ' + ms + 'ms ease-in-out,top ' + ms + 'ms ease-in-out'; el.style.left = (ox + x) + 'px'; el.style.top = (oy + y) + 'px'; return [ox + x, oy + y]; };
+    const fis = (a, k) => { const [x, y] = fisYeri(a); const f = document.createElement('div'); f.className = 'rlF rlDemoF'; f.style.left = (ox + x) + 'px'; f.style.top = (oy + y - k * 3) + 'px'; f.innerHTML = cipHtml(CIP[R.cip][0], ' '); D.appendChild(f); cal('fis', 0, .35); };
+    const plan = [];
+    let t = 600; plan.push([t, () => { git('n17', 10); el.classList.add('bas'); }]);
+    for (let k = 0; k < 4; k++) { t += k ? 320 : 450; plan.push([t, () => { fis('n17', k); say.textContent = '×' + (k + 1); const [x, y] = fisYeri('n17'); say.style.left = (ox + x) + 'px'; say.style.top = (oy + y) + 'px'; say.classList.add('acik'); }]); }
+    t += 500; plan.push([t, () => say.classList.remove('acik')]);
+    const yol = ['n20', 'n23', 'n26', 'n29'];
+    yol.forEach((a, i) => { t += 420; plan.push([t, () => { git(a, 380); }]); plan.push([t + 360, () => fis(a, 0)]); });
+    t += 700; plan.push([t, () => el.classList.remove('bas')]);
+    t += 2600; plan.push([t, kapat]);
+    function kapat() { zz.forEach(clearTimeout); D.classList.add('bitti'); setTimeout(() => D.remove(), 400); }
+    plan.forEach(([ms, f]) => zz.push(setTimeout(() => { if (D.isConnected) f(); }, ms)));
+    D.querySelector('button').onclick = kapat;
+    T0.addEventListener('pointerdown', kapat, {once: true});
   }
 
   // ---------- açılış ----------
@@ -586,6 +604,7 @@
     cipKur();
     requestAnimationFrame(() => { tahtaCiz(); if (R.pist) pistCiz(); carkHazirla(); R.cark && R.cark.gorunur && R.cark.gorunur(true); ruletUst(); });
     botlarOynasin(); turBasla();
+    setTimeout(() => { if (R.acik && !(window.Rehber && Rehber.acik && Rehber.acik())) demoGoster(); }, 1400);
     window.Rehber && Rehber.ozel && Rehber.ozel('rulet');
   }
   function ruletKapat() { R.acik = false; clearTimeout(R.botZ); turDurdur(); basBitir(); if (R.carkBekle) { R.carkBekle = 0; R.donuyor = false; } R.cark && R.cark.gorunur && R.cark.gorunur(false); }
@@ -621,5 +640,5 @@
     addEventListener('resize', yeniden);
     document.addEventListener('visibilitychange', () => { if (document.hidden) ruletKapat(); else if (!$('ekranRulet').hidden) { R.acik = true; R.cark && R.cark.gorunur && R.cark.gorunur(true); botlarOynasin(); turBasla(); } });
   }
-  window.Rulet = {_turBasla: turBasla, _cevir: ruletCevir, ac: ruletAc, kapat: ruletKapat, kur, _tutar: tutar, _katsayi: katsayi, _R: R, _noktaBahis: noktaBahis, _fisYeri: fisYeri, _anahtar: anahtar, _CAGRI: CAGRI, _bahisAdi: bahisAdi};
+  window.Rulet = {demo: () => demoGoster(true), _turBasla: turBasla, _cevir: ruletCevir, ac: ruletAc, kapat: ruletKapat, kur, _tutar: tutar, _katsayi: katsayi, _R: R, _noktaBahis: noktaBahis, _fisYeri: fisYeri, _anahtar: anahtar, _CAGRI: CAGRI, _bahisAdi: bahisAdi};
 })();
