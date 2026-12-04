@@ -994,7 +994,10 @@ body.slotta .bar,body.rulette .bar{display:none}
 /* 1.29: 3B makaralar (three.js tuvali ızgaranın altında; hücreler yalnız rozet/çerçeve/etiket taşır) */
 .slotIzgara .makara3d{position:absolute;left:0;top:0;z-index:0;pointer-events:none;border-radius:inherit}
 .slotIzgara.uc3 .sutun{z-index:1;background:none;border-left-color:#0000}.slotIzgara.uc3 .sutun.genis{background:radial-gradient(circle,#ffffff30,#ffffff00);box-shadow:inset 0 0 18px var(--t3)}
-.slotIzgara.uc3 .sutun::after{background:linear-gradient(#000a,#0000 16%,#0000 84%,#000a)}
+.slotIzgara.uc3 .sutun::after{background:linear-gradient(#0005,#0000 14%,#0000 86%,#0005)}
+/* 1.31: patlayan/değişken ızgara 3B karolarla; arka plan temanın canlı renginden aydınlık bir panel */
+.slotIzgaraKutu>.slotIzgara.uc3iz{background:var(--t1);background:radial-gradient(120% 95% at 50% 28%,color-mix(in srgb,var(--t1) 62%,#fff 38%),var(--t1) 58%,color-mix(in srgb,var(--t1) 70%,#000 30%));box-shadow:0 0 0 5px #0006,inset 0 0 16px #0005}
+.slotIzgara.uc3iz .sutun::after{display:none}.slotIzgara.uc3iz .sutun{border-left-color:#0000}
 .slotIzgara.uc3 .hucre>img{visibility:hidden}.slotIzgara.uc3 .sutun.donuyor3 .hucre>*{visibility:hidden}
 .slotIzgara.uc3 .hucre.kaz{animation:none;box-shadow:inset 0 0 0 2px var(--t3),inset 0 0 14px #ffd54a66;border-radius:8px}
 .slotIzgara.uc3 .hucre.bos{background:none}

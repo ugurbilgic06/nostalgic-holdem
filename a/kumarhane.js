@@ -33,21 +33,33 @@
     return h;
   }
   const bolum = m => m.bolum || (m.id === 'nostalji7' ? 'nostalji' : 'yeni');
-  // ---- 3B makaralar (a/uc3d.js, three.js). Patlayan/kayan ızgaralı makinelerde düz görünüm sürer. ----
-  let uc3dSoz = null, M3 = null;
+  // ---- 3B makaralar (a/uc3d.js, three.js). Klasik makaralar tambur (Makara3D), patlayan/kayan/değişken satırlı
+  // makineler karo ızgarası (Izgara3D). R3: o anki makinenin çizicisi. ----
+  let uc3dSoz = null, M3 = null, I3 = null, R3 = null;
   window.uc3dYukle = () => uc3dSoz || (uc3dSoz = window.Makara3D ? Promise.resolve() : new Promise((ok, red) => {
     const sc = document.createElement('script'); sc.src = 'a/uc3d.js'; sc.async = true; sc.onload = ok; sc.onerror = () => { uc3dSoz = null; red(); };
     document.head.appendChild(sc);
   }));
-  const uc3Uygun = m => !m.degisken && m.tip !== 'heryer' && m.tip !== 'kume' && v.uc3 !== 0;
+  const uc3Uygun = m => v.uc3 !== 0;
+  const izgaraMi = m => !!m.degisken || m.tip === 'heryer' || m.tip === 'kume';
+  // 1.31: canlı tambur rengi — yeni nesilde temanın açık vurgusundan pastel, klasikte parlak fildişi
+  const tamburRenk = m => { if (bolum(m) === 'nostalji') return '#fbf4e2'; const h = (m.tema[2] || '#ffffff').replace('#', ''), n = parseInt(h.length === 3 ? h.replace(/./g, '$&$&') : h, 16); const k = (x, i) => Math.round(x + (255 - x) * i); const r = k(n >> 16 & 255, .55), g = k(n >> 8 & 255, .55), b = k(n & 255, .55); return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1); };
   const semKaynak = (m, s) => { const d = m.sem[s] || {}; if (d.bos) return null; const u3 = d.yedi ? 'yedi' : d.bar !== undefined ? 'bar' + d.bar : d.t ? d.t : ''; return u3 ? 'a/s/3d_' + u3.toLowerCase() + '.webp' : d.g || null; };
   function uc3Hazirla(m) {
-    if (!M3 && window.Makara3D) { try { M3 = Makara3D.kur(); } catch (e) { M3 = null; } if (!M3) v.uc3 = 0; }
-    if (!M3 || !uc3Uygun(m)) return false;
+    R3 = null;
+    if (!uc3Uygun(m)) return false;
+    if (izgaraMi(m)) {
+      if (!I3 && window.Izgara3D) { try { I3 = Izgara3D.kur(); } catch (e) { I3 = null; } if (!I3) v.uc3 = 0; }
+      if (!I3) return false;
+    } else {
+      if (!M3 && window.Makara3D) { try { M3 = Makara3D.kur(); } catch (e) { M3 = null; } if (!M3) v.uc3 = 0; }
+      if (!M3) return false;
+    }
     const kaynak = {}, oran = {}, buyuk = {};
     for (const sm in m.sem) { const k = semKaynak(m, sm); if (!k) continue; kaynak[sm] = k; if (/\/3d_/.test(k)) { oran[k] = 0.96; buyuk[sm] = 1; } else oran[k] = 0.82; }
     const dolgu = c => { if (m.serit) return m.serit[c]; return Object.keys(m.a || {}).filter(x => x !== m.bonus && x !== m.scatter && x !== m.bomba && x !== m.wild); };
-    M3.makine({sut: m.sut, sat: m.sat, kaynak, oran, buyuk, dolgu, koyu: bolum(m) !== 'nostalji', renk: bolum(m) === 'nostalji' ? '#f3ead6' : m.tema[1]});
+    if (izgaraMi(m)) { R3 = I3; I3.makine({sut: m.sut, kaynak, oran, buyuk, renk: tamburRenk(m)}); }
+    else { R3 = M3; M3.makine({sut: m.sut, sat: m.sat, kaynak, oran, buyuk, dolgu, koyu: false, renk: tamburRenk(m)}); }
     return true;
   }
   function salonCiz() {
@@ -73,7 +85,7 @@
     }
     $('salonCuzdan').textContent = tamSayi(v.cuzdan); $('salonSay').textContent = T('{0} makine', SM.MAKINE.length);
   }
-  function slotSalonAc() { adGerekli(); S.oto = 0; if (M3) M3.dur(); goster('ekranSlotSalon'); salonCiz(); window.uc3dYukle().catch(() => {}); }
+  function slotSalonAc() { adGerekli(); S.oto = 0; if (M3) M3.dur(); if (I3) I3.dur(); goster('ekranSlotSalon'); salonCiz(); window.uc3dYukle().catch(() => {}); }
   function makineAc(m) {
     if (S.donuyor) return;
     S.m = m; S.durum = (v.kh && v.kh.d && v.kh.d[m.id]) || {}; S.son = 0;
@@ -112,7 +124,8 @@
     const iz = ilk || Array.from({length: m.sut}, (_, c) => Array.from({length: m.degisken ? 4 : m.sat}, () => rastSem(m, c)));
     S.uc3 = uc3Hazirla(m);
     I.classList.toggle('uc3', S.uc3);
-    if (S.uc3) { I.appendChild(M3.tuval); M3.boyut(S.boyut.w, S.boyut.h); }
+    I.classList.toggle('uc3iz', S.uc3 && R3 === I3);
+    if (S.uc3) { I.appendChild(R3.tuval); R3.boyut(S.boyut.w, S.boyut.h); }
     for (let c = 0; c < m.sut; c++) sutunCiz(c, iz[c]);
     I.appendChild(svg);
     $('slotCizgi').setAttribute('viewBox', '0 0 ' + (m.sut * 100) + ' ' + ((m.degisken ? m.degisken[1] : m.sat) * 100));
@@ -176,20 +189,20 @@
     S.boyut = y; const I = $('slotIzgara');
     I.style.width = y.w + 'px'; I.style.height = y.h + 'px'; I.style.setProperty('--hc', y.hucre + 'px');
     [...I.querySelectorAll('.sutun .serit')].forEach(sr => { const n = sr.children.length; [...sr.children].forEach(h => h.style.height = (y.h / n) + 'px'); });
-    if (S.uc3 && M3) M3.boyut(y.w, y.h);
+    if (S.uc3 && R3) R3.boyut(y.w, y.h);
   }
   function rastSem(m, c) { const l = Object.keys(m.a || {}).filter(s => s !== m.bonus && s !== m.scatter && s !== m.bomba && s !== m.wild); if (m.serit) { const s = m.serit[c]; return s[rnd(s.length)]; } return l[rnd(l.length)]; }
   const hucreH = (c, n) => S.boyut.h / n;
-  function sutunCiz(c, kol, ekler) {
+  function sutunCiz(c, kol, ekler, uc3Atla) {
     const sr = $('slotIzgara').children[c].firstChild, h = hucreH(c, kol.length);
     sr.style.transition = 'none'; sr.style.transform = 'translateY(0)';
     sr.innerHTML = kol.map((s, r) => '<div class="hucre' + (s === ' ' ? ' bos' : '') + '" style="height:' + h + 'px" data-s="' + s + '">' + semHtml(S.m, s, ekler && ekler[r]) + '</div>').join('');
-    if (S.uc3 && M3) M3.ayarla(c, kol);
+    if (S.uc3 && R3 && !uc3Atla) R3.ayarla(c, kol);
   }
   function sutunDondur(c, kol, sure, ekler) {
-    if (S.uc3 && M3) {
+    if (S.uc3 && R3) {
       const su = $('slotIzgara').children[c]; su.classList.add('donuyor3');
-      return M3.dondur(c, kol, sure).then(() => { sutunCiz(c, kol, ekler); su.classList.remove('donuyor3'); ses(200 + c * 40, .05, 'square'); });
+      return R3.dondur(c, kol, sure).then(() => { sutunCiz(c, kol, ekler); su.classList.remove('donuyor3'); ses(200 + c * 40, .05, 'square'); });
     }
     const m = S.m, sr = $('slotIzgara').children[c].firstChild, h = hucreH(c, kol.length);
     const eskiN = sr.children.length, eskiH = eskiN ? S.boyut.h / eskiN : h;
@@ -223,7 +236,7 @@
     const m = S.m, I = $('slotIzgara');
     I.querySelectorAll('.hucre.kaz').forEach(x => x.classList.remove('kaz'));
     const svg = $('slotCizgi'); svg.innerHTML = '';
-    if (S.uc3 && M3) M3.vurgu(adim.kaz.flatMap(k => k.h));
+    if (S.uc3 && R3) R3.vurgu(adim.kaz.flatMap(k => k.h));
     const sat = m.degisken ? m.degisken[1] : m.sat;
     adim.kaz.forEach((k, i) => {
       k.h.forEach(([c, r]) => { const x = I.children[c] && I.children[c].firstChild.children[r]; if (x) x.classList.add('kaz'); });
@@ -242,6 +255,23 @@
   async function dusAnim(onceki, adim) {
     // kazanan hücreler söner, kalanlar kayar, yeniler üstten düşer
     const I = $('slotIzgara'), sil = new Set(onceki.kaz.flatMap(k => k.h.map(([c, r]) => c + ',' + r)));
+    if (S.uc3 && R3 && R3.izgara) {
+      // 3B: karolar patlar, kalanlar kayar, yeniler yağar; DOM (ek yazılar, çerçeveler) sonda yeni hâline geçer
+      cal('topla', 0, .6);
+      const sutunEl = [...I.children].filter(x => x.classList.contains('sutun'));
+      sutunEl.forEach(x => x.classList.add('donuyor3'));
+      await R3.patlat([...sil].map(x => x.split(',').map(Number)));
+      const sozler = [];
+      for (let c = 0; c < S.m.sut; c++) {
+        const kol = adim.iz[c], n = kol.length, kalanEski = [];
+        for (let r = 0; r < n; r++) if (!sil.has(c + ',' + r)) kalanEski.push(r);
+        sutunCiz(c, kol, ekHarita(adim, c, kol), true);
+        if (kalanEski.length < n) sozler.push(R3.dus(c, kol, kalanEski));
+      }
+      await Promise.all(sozler);
+      sutunEl.forEach(x => x.classList.remove('donuyor3'));
+      return;
+    }
     I.querySelectorAll('.hucre.kaz').forEach(x => x.classList.add('patla'));
     cal('topla', 0, .6);
     await bekle(330);
@@ -394,7 +424,7 @@
     S.donuyor = true;
     if (!bonusta) { v.cuzdan -= b; cal('fis'); }
     kaydet(); ustGuncelle();
-    kazancYaz(0); $('slotCizgi').innerHTML = ''; if (S.uc3 && M3) M3.temizle();
+    kazancYaz(0); $('slotCizgi').innerHTML = ''; if (S.uc3 && R3) R3.temizle();
     $('slotIzgara').querySelectorAll('.sutun.genis').forEach(x => x.classList.remove('genis'));
     slotUst();
     if (S.oto && S.durum.tutTeklif && !S.durum.tutulan) S.durum.tutulan = SM.tutOner(m, S.sonIz && S.sonIz.id === m.id ? S.sonIz.iz : [[], [], []]);
@@ -515,6 +545,6 @@
     window.Rulet && Rulet.kur();
     kolKur();
   }
-  window.Kumarhane = {acik: KUMARHANE_ACIK, slotSalonAc, makineAc, ruletAc, _khModal: khModal, get _m3() { return S.uc3 ? M3 : null; }, get _donuyor() { return S.donuyor; }, get _tutar() { return window.Rulet && Rulet._tutar; }, get _katsayi() { return window.Rulet && Rulet._katsayi; }, get _R() { return window.Rulet && Rulet._R; }, _S: S, _BAHIS: BAHIS};
+  window.Kumarhane = {acik: KUMARHANE_ACIK, slotSalonAc, makineAc, ruletAc, _khModal: khModal, get _m3() { return S.uc3 ? R3 : null; }, get _donuyor() { return S.donuyor; }, get _tutar() { return window.Rulet && Rulet._tutar; }, get _katsayi() { return window.Rulet && Rulet._katsayi; }, get _R() { return window.Rulet && Rulet._R; }, _S: S, _BAHIS: BAHIS};
   kur();
 })();
