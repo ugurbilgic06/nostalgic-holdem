@@ -26,7 +26,7 @@
       {s: '#rlKece', b: 'Bahsini koy', m: 'Bir sayıya (35\'e 1) ya da iki sayının arasındaki çizgiye, dört sayının köşesine, sıranın dış kenarına dokunarak iç bahis koyabilirsin. Düzine, sütun, kırmızı/siyah, tek/çift ve 1–18/19–36 dış bahislerdir. Aynı yere tekrar dokunursan fiş eklenir.'},
       {s: '#rlPistBtn', b: 'Yarış pisti', m: '<b>Pist</b> sayıları çarktaki sırasıyla açar: bir sayıya dokunursan o sayı ve komşularına, Voisins, Tiers, Orphelins ya da Zéro bölgesine dokunursan o bölgeye bahis konur.'},
       {s: '#rlOyuncular', b: 'Masadakiler', m: 'Masada bilgisayar oyuncuları da oynar; renkli küçük fişler onlarındır. Bahisleri seninkini etkilemez.'},
-      {s: '#rlCevir', b: 'Çevir', m: '<b>ÇEVİR</b>\'e bas, top bir cebe düşsün. <b>Geri al</b> son fişi kaldırır, <b>Tekrarla</b> son bahislerini yeniden koyar. Kurallar ve ödemeler <b>?</b> düğmesinde.'}]};
+      {s: '#rlCevir', b: 'Bahis süresi', m: 'Her turda 20 saniye bahis süresi var. Süre dolunca bahisler kapanır, çark kendiliğinden döner ve top bir cebe düşer. <b>Geri al</b> son fişi kaldırır, <b>Tekrarla</b> son bahislerini yeniden koyar. Kurallar ve ödemeler <b>?</b> düğmesinde.'}]};
   let adimlar = null, i = 0, anahtar = '', kok = null, zaman = 0, siraGosterildi = false;
   function kur() {
     if (kok) return;

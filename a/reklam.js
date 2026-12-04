@@ -68,6 +68,7 @@
   /** Oyundan lobiye dönüşte çağrılır; kurallara uymuyorsa hiçbir şey yapmaz. */
   function ara() {
     if (!varMi() || gosteriliyor) return;
+    if (window.Uyelik && (Uyelik.aboneAktif() || Uyelik.kurucu())) return; // 1.34: VIP ve kurucu reklamsız
     const t = Date.now();
     if (t - ACILIS < 3 * 60e3 || t - sonAra < 5 * 60e3) return;
     if (!hazir('ara')) return;

@@ -40,7 +40,7 @@
     const sc = document.createElement('script'); sc.src = 'a/uc3d.js'; sc.async = true; sc.onload = ok; sc.onerror = () => { uc3dSoz = null; red(); };
     document.head.appendChild(sc);
   }));
-  const uc3Uygun = m => v.uc3 !== 0;
+  const uc3Uygun = m => v.uc3 === 1; // 1.34: varsayılan düz (2B) makaralar; 3B yalnızca açıkça seçilirse
   const izgaraMi = m => !!m.degisken || m.tip === 'heryer' || m.tip === 'kume';
   // 1.31: canlı tambur rengi — yeni nesilde temanın açık vurgusundan pastel, klasikte parlak fildişi
   const tamburRenk = m => { if (bolum(m) === 'nostalji') return '#fbf4e2'; const h = (m.tema[2] || '#ffffff').replace('#', ''), n = parseInt(h.length === 3 ? h.replace(/./g, '$&$&') : h, 16); const k = (x, i) => Math.round(x + (255 - x) * i); const r = k(n >> 16 & 255, .55), g = k(n >> 8 & 255, .55), b = k(n & 255, .55); return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1); };

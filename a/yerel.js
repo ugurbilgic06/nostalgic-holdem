@@ -168,7 +168,7 @@
   function yeniOyuncu() {
     return {ad: '', avatar: '', token: '', bot: false, ayrilacak: false, uzakta: false, yigin: 0, buTur: 0, toplam: 0, kazandi: 0,
       katildi: false, cekildi: false, hepsi: false, hareketEtti: false, goster: false, kart: [0, 0, 0, 0], sonHamle: '', elAdi: '',
-      zamanAsimi: 0, sv: 1, fasulye: -1, derece: 0, gorulme: 0, odul: 0, girisUcret: 0, elendi: false, hediye: '', stil: 0};
+      zamanAsimi: 0, sv: 1, fasulye: -1, ref: '', derece: 0, gorulme: 0, odul: 0, girisUcret: 0, elendi: false, hediye: '', stil: 0};
   }
 
   class Motor {
@@ -332,6 +332,7 @@
     }
     geriDon(token) { const i = this.bul(token); if (i >= 0) { this.k[i].uzakta = false; this.k[i].zamanAsimi = 0; this.surum++; } }
     // 1.30: arkadaş sıralaması için oyuncunun bildirdiği cüzdan; masadaki fişle ilgisi yok
+    refYaz(token, r) { const i = this.bul(token); if (i >= 0 && r != null) { this.k[i].ref = String(r).toUpperCase().replace(/[^A-Z0-9>]/g, '').slice(0, 24); this.surum++; } }
     fasulyeYaz(token, fs) { const i = this.bul(token); if (i >= 0 && fs >= 0) { this.k[i].fasulye = Math.min(fs, 999999999999); this.surum++; } }
     yaz(token, m) {
       const i = this.bul(token);
@@ -892,7 +893,7 @@
         if (p == null) return null;
         const o = {ad: p.ad, av: p.avatar, yigin: p.yigin, bet: p.buTur, bot: p.bot, el: p.katildi && this.elVar || p.goster,
           cek: p.cekildi, hepsi: p.hepsi, uzak: p.uzakta, hamle: p.sonHamle, kaz: p.kazandi, elAdi: p.elAdi,
-          sv: p.sv, fs: p.fasulye, hd: p.hediye, elendi: p.elendi, derece: p.derece};
+          sv: p.sv, fs: p.fasulye, rf: p.ref || '', hd: p.hediye, elendi: p.elendi, derece: p.derece};
         const gor = (i === ben || p.goster) && (p.katildi || p.goster) && !(p.cekildi && i !== ben);
         if (gor && (this.elVar || p.goster || i === ben) && (p.toplam > 0 || p.katildi)) o.kart = p.kart.slice(0, this.kartSay);
         return o;
@@ -934,6 +935,7 @@
         const tk = a.k;
         const tok = motor.katil(a.ad, a.av, giris, sayi(a.sv), tk == null || tk === '' ? -1 : sayi(tk));
         if (!tok.startsWith('!') && a.fs != null) motor.fasulyeYaz(tok, sayi(a.fs));
+        if (!tok.startsWith('!') && a.rf != null) motor.refYaz(tok, a.rf);
         j = tok.startsWith('!') ? {hata: tok.slice(1)} : {t: tok, giris: motor.turnuva ? giris : Math.min(giris, motor.girisMax()), turnuva: motor.turnuva};
       }
     } else if (yol === '/api/hamle') {
