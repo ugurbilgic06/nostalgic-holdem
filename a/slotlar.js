@@ -1,4 +1,4 @@
-/* Nostalgic Texas Hold'em — slot motoru ve 19 makine (3 nostaljik, 16 yeni nesil).
+/* Nostalgic Texas Hold'em — slot motoru ve 20 makine (3 nostaljik, 17 yeni nesil).
  * Saf hesap: ekrana dokunmaz; tarayıcıda window.SlotMotor, Node'da module.exports.
  * Izgara: izgara[sütun][satır] (satır 0 en üst). Ödemeler toplam bahsin katı × makinenin k katsayısı.
  * k katsayıları simülasyonla geri ödeme oranı (RTP) %94–96 olacak şekilde ayarlandı (araclar/slot_rtp.js). */
@@ -146,7 +146,15 @@
       sem: {M: g('fr_maske'), N: g('fr_anubis'), B: g('fr_bocek'), H: g('fr_ankh'), G: g('fr_goz'), A: g('fr_a'), K: g('fr_k'), Q: g('fr_q'), J: g('fr_j'), '10': g('fr_10'), X: {g: 'a/s/fr_kitap.webp', etiket: 'KİTAP'}},
       a: {'10': 16, J: 15, Q: 14, K: 13, A: 12, G: 9, H: 9, B: 7, N: 5, M: 3.5, X: 2.99},
       o: {M: [0, 0, 5, 40, 150, 500], N: [0, 0, 3, 30, 100, 300], B: [0, 0, 0, 20, 60, 200], H: [0, 0, 0, 15, 40, 150], G: [0, 0, 0, 15, 40, 150], A: [0, 0, 0, 5, 20, 100], K: [0, 0, 0, 5, 20, 100], Q: [0, 0, 0, 5, 15, 80], J: [0, 0, 0, 5, 15, 80], '10': [0, 0, 0, 5, 15, 80], X: [0, 0, 0, 2, 20, 200]},
-      bilgi: 'Kitap hem joker hem bedava sembolüdür: çizgide her sembolün yerine geçer, ekranın herhangi bir yerinde 3 ya da daha fazla kitap toplam bahsin katını öder ve 10 bedava çevirme verir. Bedava çevirmeler başlarken bir özel sembol seçilir. Özel sembol yeterince makarada çıkarsa makaralarını baştan aşağı kaplar ve yan yana olmasa bile 10 çizginin hepsinde öder. Bedavada yeniden 3 kitap +10 çevirme.'}
+      bilgi: 'Kitap hem joker hem bedava sembolüdür: çizgide her sembolün yerine geçer, ekranın herhangi bir yerinde 3 ya da daha fazla kitap toplam bahsin katını öder ve 10 bedava çevirme verir. Bedava çevirmeler başlarken bir özel sembol seçilir. Özel sembol yeterince makarada çıkarsa makaralarını baştan aşağı kaplar ve yan yana olmasa bile 10 çizginin hepsinde öder. Bedavada yeniden 3 kitap +10 çevirme.'},
+    {id: 'atesli7', bolum: 'yeni', biriktir: 1, onizle: ['R', 'W', 'B'], ad: 'Ateşli 7', alt: 'Kaplayan ateş jokeri · Tut ve Çevir · 4 büyük ödül', sv: 7, tema: ['#8a1208', '#1a0302', '#ffb347'], tip: 'cizgi', sut: 5, sat: 3, cizgi: C5x3_20, k: 0.8325, bolen: 20,
+      wild: 'W', genisle: 1, wildMakara: [0, 1, 1, 1, 0], bonus: 'B', tutMin: 6, tutOlasilik: 0.06, buyukOdul: 0,
+      torba: [[1, 38], [2, 24], [3, 14], [5, 9], [8, 5], [10, 4], [15, 2], ['MINI', 2.4], ['MINOR', .7], ['MAJOR', .12]],
+      jp: {MINI: [10, 0], MINOR: [25, .0025], MAJOR: [100, .006], GRAND: [1000, .012]},
+      sem: {R: g('a7_kirmizi'), M: g('a7_mavi'), G: g('a7_altin'), '3': g('a7_bar3'), '2': g('a7_bar2'), '1': g('a7_bar1'), Z: g('a7_zil'), W: {g: 'a/s/a7_joker.webp', etiket: 'JOKER'}, B: {g: 'a/s/a7_ates.webp', torba: 1}},
+      a: {Z: 17, '1': 16, '2': 14, '3': 12, G: 9, M: 7, R: 4, W: 1.6, B: 11.72},
+      o: {Z: [0, 0, 0, 5, 12, 40], '1': [0, 0, 0, 5, 12, 40], '2': [0, 0, 0, 6, 15, 50], '3': [0, 0, 0, 10, 30, 100], G: [0, 0, 0, 15, 50, 150], M: [0, 0, 0, 25, 80, 250], R: [0, 0, 0, 40, 150, 600]},
+      bilgi: 'Ateş jokeri yalnızca 2, 3 ve 4. makarada çıkar; gelince bütün makarayı kaplar, yerinde kalır ve diğer makaralar bir kez daha döner (yeni joker gelirse tekrar, en çok 3 kez). Ateş topları tek tek ödemez: 6 ya da daha fazla ateş topu gelirse Tut ve Çevir başlar, toplar kilitlenir, 3 tekrar çevirme hakkın olur ve her yeni top hakkı 3\'e tamamlar. Bazı toplarda MINI, MINOR ya da MAJOR vardır; 15 hücrenin hepsi dolarsa GRAND kazanırsın. MINOR, MAJOR ve GRAND her çevirmede büyür ve her bahis tutarı için ayrı birikir.'},
   ];
   // Nostalji 7'nin eski yolları düzelt
   MAKINE[0].sem = {K: g('kiraz'), L: g('limon'), U: g('uzum'), R: g('karpuz'), C: g('can'), Y: g('yonca'), E: g('n7_zar'), '7': {t: '7', yedi: 1}, F: {g: 'a/s/n7_yildiz.webp', etiket: 'JOKER'}};

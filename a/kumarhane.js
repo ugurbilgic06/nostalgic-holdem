@@ -1,4 +1,4 @@
-/* Nostalgic Texas Hold'em — Slot salonu (19 makine; rulet a/rulet.js).
+/* Nostalgic Texas Hold'em — Slot salonu (20 makine; rulet a/rulet.js).
  * Yalnızca eğlence: fasulye paraya ya da ödüle çevrilemez.
  * KUMARHANE_ACIK=false yapılırsa iki oyun lobiden kalkar (ör. Türkiye/BAE yayını için). */
 (function () {
@@ -12,7 +12,7 @@
   const ist = () => (v.ist.kh = v.ist.kh || {sc: 0, sk: 0, se: 0, rt: 0, rk: 0, re: 0});
   const seviyeSinir = () => { const s = sv(v.xp); return s < 5 ? 1 : s < 10 ? 2 : s < 20 ? 3 : 4; };
 
-  // ================= SLOT SALONU (19 makine, motor: a/slotlar.js) =================
+  // ================= SLOT SALONU (20 makine, motor: a/slotlar.js) =================
   const SM = window.SlotMotor;
   SM.rngAyarla(() => rnd(1 << 30) / (1 << 30));
   const BAHIS = [500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1250000, 2500000];
@@ -274,7 +274,7 @@
     });
   }
   // 1.38: risk (dalgalanma) etiketi — 40 bin çevirmelik ölçüme göre
-  const RISK = {nostalji7: 1, istanbul: 1, uzay: 1, mucevher: 1, okyanus: 1, kumbara: 1, altinas: 1, meyve: 2, elmasbar: 2, safari: 2, korsan: 2, kis: 2, firavun: 2, altinfasulye: 3, seker: 3, ejder: 3, olta: 3, olimpos: 3, parayagmuru: 3};
+  const RISK = {nostalji7: 1, istanbul: 1, uzay: 1, mucevher: 1, okyanus: 1, kumbara: 1, altinas: 1, meyve: 2, elmasbar: 2, safari: 2, korsan: 2, kis: 2, firavun: 2, altinfasulye: 3, atesli7: 3, seker: 3, ejder: 3, olta: 3, olimpos: 3, parayagmuru: 3};
   const RISK_AD = ['', 'Düşük risk', 'Orta risk', 'Yüksek risk'];
   // 1.38: şans çubuğu — bahsi aşmayan her ücretli çevirmede dolar, 60'ta biriken değeri öder (görünür, gizli ayar yok)
   const SANS_HEDEF = 60, SANS_PAY = 0.05;
@@ -427,7 +427,8 @@
     olimpos: '8+ aynı sembol her yerde öder · küreler kazancı katlar',
     altinas: 'Altın kartlar jokere döner · her düşüşte kombo büyür',
     parayagmuru: '6 altın para Tut ve Çevir\'i başlatır · büyük ödüller büyüyor',
-    firavun: '3 kitap → 10 bedava · özel sembol makarayı kaplar'
+    firavun: '3 kitap → 10 bedava · özel sembol makarayı kaplar',
+    atesli7: 'Ateş jokeri makarayı kaplar · 6 ateş topu Tut ve Çevir · büyük ödüller büyüyor'
   };
   // makineye özel üst panel: kumbara, büyük ödüller, olta seviyesi
   function panelCiz() {

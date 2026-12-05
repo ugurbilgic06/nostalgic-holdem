@@ -78,7 +78,7 @@
   function basla() {
     sekmeYama();
     const P = $('profilTamam'); if (P) P.addEventListener('click', () => setTimeout(() => { if (!v.tanitim && v.ad) ac(); }, 400));
-    setTimeout(() => { if (!v.tanitim && v.ad && v.yasal && v.yasal.s === 2 && $('profilModal').hidden && $('yasalModal').hidden) ac(); }, 1800);
+    setTimeout(() => { if (!v.tanitim && v.ad && v.yasal && v.yasal.s === 3 && $('profilModal').hidden && $('yasalModal').hidden) ac(); }, 1800);
   }
   window.Tanitim = {ac, kapat};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();

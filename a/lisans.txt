@@ -24,7 +24,7 @@ Vardan Poker — üçüncü taraf varlıkların lisansları
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE
 
-2) Yazı tipleri: Oswald (The Oswald Project Authors) ve Cinzel (The Cinzel Project Authors), SIL Open Font License 1.1 — https://openfontlicense.org
+2) Yazı tipleri: Playfair Display (The Playfair Project Authors) ve Manrope (The Manrope Project Authors), SIL Open Font License 1.1 — https://openfontlicense.org
 
 3) Masa, salon, logo ve kart arkası görselleri: Vardan Nostalgic Poker deposundaki proje varlıkları.
 
