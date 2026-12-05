@@ -1431,7 +1431,14 @@ input[type=text],input[type=tel],input:not([type]),.yaz input{background:#071a14
  .masa:not(.m9) .krupiye{top:35%!important}
  .masa:not(.m9)~.x,body.masada .masa:not(.m9) .orta{top:46%}
 }
-</style><style id="duzen150">#ekranRulet.rlYan .bjUst>.bjBaslik{visibility:hidden}
+</style><style id="duzen150">/* 1.52: rulet dönerken yalnızca büyük çark; geçmiş şeridinde yarım numara yok */
+#ekranRulet.donus .rlCarkIc{position:fixed!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;z-index:30!important;border-radius:0!important;animation:none!important}
+#ekranRulet.donus .rlCark{top:0!important}
+#ekranRulet.donus .rlDurumY,#ekranRulet.donus .rlGecmis{display:none!important}
+.rlGecmis{flex-wrap:wrap!important;align-content:flex-start;height:30px;box-sizing:border-box}
+#ekranRulet.donus .rlOyuncular{visibility:hidden}
+.rlGecmis{max-width:calc(100% - 158px)!important;right:6px!important}
+#ekranRulet.rlYan .bjUst>.bjBaslik{visibility:hidden}
 #ekranRulet.rlYan .rlOyuncular{position:fixed;z-index:8;padding-top:0!important}
 #ekranRulet.rlYan .rlMasaAlan{padding-top:0}
 .rlNo{width:64%!important;height:64%!important;max-width:38px!important;max-height:25px!important;font-size:13px!important}
