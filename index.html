@@ -1772,13 +1772,13 @@ function basarim(id){if(v.bas[id])return;const b=BASARIM.find(x=>x[0]===id);if(!
 let ac=null;function ses(f,s,tip){if(!v.ses)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();
  const o=ac.createOscillator(),g=ac.createGain();o.type=tip||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.05,ac.currentTime);
  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+(s||.12));o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+(s||.12)+.02)}catch(e){}}
-const SES_AD=['zil','fis1','fis2','fis3','fiscok','kart','kart2','kart3','vus','pas','alkis','kazan','topla','seviye','rulet_dus','rulet_yuv','kh_kucuk','kh_orta','kh_buyuk'],tampon={};let sesYuklendi=false;
+const SES_AD=['zil','fis1','fis2','fis3','fiscok','kart','kart2','kart3','vus','pas','alkis','kazan','topla','seviye','rulet_dus','rulet_yuv','kh_buyuk'],tampon={};let sesYuklendi=false;
 function sesHazirla(){if(sesYuklendi)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}sesYuklendi=true;
  SES_AD.forEach(a=>fetch('a/'+a+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(x=>{tampon[a]=x}).catch(()=>{}))}
 ['pointerdown','touchstart','keydown'].forEach(e=>document.addEventListener(e,sesHazirla,{once:true,passive:true}));
 const YEDEK={zil:()=>{ses(1568,.4,'sine')},fis:()=>ses(1300,.05,'square'),fiscok:()=>ses(1100,.2,'square'),kart:()=>ses(500,.05,'sawtooth'),vus:()=>ses(300,.15,'sawtooth'),pas:()=>ses(140,.08,'sine'),
  alkis:()=>{},kazan:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>ses(f,.2),i*110)),topla:()=>ses(900,.15,'square'),seviye:()=>[587,740,880,1175].forEach((f,i)=>setTimeout(()=>ses(f,.25),i*120))};
-const SES_TUR={kart:'kart',fis1:'fis',fis2:'fis',fis3:'fis',fiscok:'fis',topla:'fis',alkis:'alkis',zil:'sira',kazan:'kazan',seviye:'kazan',kh_kucuk:'kazan',kh_orta:'kazan',kh_buyuk:'kazan',pas:'efekt',vus:'efekt'};
+const SES_TUR={kart:'kart',fis1:'fis',fis2:'fis',fis3:'fis',fiscok:'fis',topla:'fis',alkis:'alkis',zil:'sira',kazan:'kazan',seviye:'kazan',kh_buyuk:'kazan',pas:'efekt',vus:'efekt'};
 function cal(a,gecikme,vol){if(!v.ses)return;const sa=v.sesAyar||{};if(sa[SES_TUR[a]||SES_TUR[a+'1']||'efekt']===false)return;if(a==='fis')a='fis'+(1+Math.floor(Math.random()*3));let hiz=1;if(a==='kart'){a=['kart','kart2','kart3'][Math.floor(Math.random()*3)];hiz=.94+Math.random()*.12;vol=(vol||1)*.7}const c=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();const b=tampon[a];
  if(!b){const y=YEDEK[a]||YEDEK[a.replace(/\d$/,'')];y&&y();return}const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=vol||1;s.buffer=b;s.playbackRate.value=hiz;s.connect(g);g.connect(ac.destination);s.start()}catch(e){}};
  gecikme?setTimeout(c,gecikme):c()}
