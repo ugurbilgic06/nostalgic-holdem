@@ -4,7 +4,7 @@
  * Android'de yerel köprü (window.Kopru) zaten var olduğundan bu dosya hiçbir şey yapmaz. */
 (function (G) {
   'use strict';
-  const KOLTUK_MAX = 9, RAKE_YUZDE = 5, RAKE_TAVAN_BB = 3, SNG_KASA_YUZDE = 10;
+  const KOLTUK_MAX = 9, RAKE_YUZDE = 4, RAKE_TAVAN_BB = 2, SNG_KASA_YUZDE = 10;
   const ZAMAN = {INSAN_NORMAL: 15000, INSAN_HIZLI: 8000, KOSU_ARA: 1600, KART_ARA: 140, DAGITIM_ARA: 500,
     TOPLAMA_ARA: 800, FLOP_ARA: 1200, SOKAK_ARA: 800, EL_ARASI_GOSTER: 5500, EL_ARASI_KISA: 3500, KOPMA: 20000, TEST_CARPAN: 1};
   const BOT_ADLARI = (window.DIL && DIL.adlar && DIL.adlar.bot) || ['Selin', 'Kemal', 'Rıza', 'Leyla', 'Ece', 'Mert', 'Tayfun', 'Cem'];

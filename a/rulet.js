@@ -531,7 +531,7 @@
       bal.hidden = false; bal.className = 'rlBalon ' + (s > 0 ? 'art' : 'eks'); bal.textContent = s > 0 ? '+' + kisa(s) : s < 0 ? '−' + kisa(-s) : '±0';
     });
     if (net > 0) { I.rk++; if (odeme > I.re) I.re = odeme; cal('topla'); cal('kazan', 200); if (kazanan.some(a => a[0] === 'n')) { parti(T('Tam isabet! {0}', sonuc)); ligPuan(10); } }
-    else if (odeme) cal('topla'); else if (t) cal('vus');
+    else if (odeme) cal('fis', 0, .3); else if (t) cal('vus'); // bahsin altındaki dönüş kutlanmaz (slotlardaki gibi)
     if (t) { xpEkle(2); R.son = Object.assign({}, R.bahis); }
     const oyuncuBahis = Object.assign({}, R.bahis); R.bahis = {}; R.yigin = [];
     kaydet(); ustGuncelle();
@@ -541,7 +541,7 @@
     $('rlFisler').innerHTML = '';
     for (const [a, m] of Object.entries(oyuncuBahis)) { const [x, y] = fisYeri(a), k = tutar(a, sonuc); $('rlFisler').insertAdjacentHTML('beforeend', '<div class="rlF ' + (k ? 'kaz' : 'kay') + '" style="left:' + x + 'px;top:' + y + 'px">' + cipHtml(m) + (k ? '<em>+' + kisa(Math.floor(m * katsayi(a))) + '</em>' : '') + '</div>'); }
     R.botBahis.forEach(b => { if (!b.a) return; const [x, y] = fisYeri(b.a), o = R.bot.indexOf(b.bot); $('rlFisler').insertAdjacentHTML('beforeend', '<div class="rlB ' + (tutar(b.a, sonuc) ? 'kaz' : 'soluk') + '" style="left:' + (x + 9 + o * 3) + 'px;top:' + (y - 9 + o * 2) + 'px;--c:' + b.bot.renk + '"></div>'); });
-    durumYaz(odeme ? T('Kazandın! +{0}', tamSayi(odeme)) : T('Bahislerinizi koyun'));
+    durumYaz(net > 0 ? T('Kazandın! +{0}', tamSayi(odeme)) : odeme ? T('Geri dönen') + ' ' + tamSayi(odeme) : T('Bahislerinizi koyun'));
     setTimeout(() => $('ekranRulet').classList.remove('donus'), 2400);
     R.temizleZ = setTimeout(() => { if (R.temizle) { tabloTemizle(); ruletUst(); } }, 6500);
     setTimeout(botlarOynasin, 3200);
