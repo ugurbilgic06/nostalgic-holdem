@@ -996,7 +996,9 @@ body.slotta .bar,body.rulette .bar{display:none}
 .kh .bjBaslik{font-family:'Cinzel',serif}
 /* 1.36: tüm kumarhane üst çubuklarında başlık tam ortada */
 .bjUst{position:relative}.bjUst>.bjBaslik{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;max-width:48%;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bjUst>.bjBaslik~*:not(.bjBaslik){margin-left:auto}.bjUst>.bjBaslik~*~*{margin-left:0}
-#slotAd{font-size:clamp(13px,4vw,22px);letter-spacing:2px}
+#slotAd{font-size:clamp(12px,3.8vw,22px);letter-spacing:1px;max-width:54%}
+/* 1.37: döndürme düğmesi ortadaki başlığın üstüne binmesin, üst çubuğun altında belirsin */
+.bjUst>.donBtn{position:absolute;top:100%;right:10px;margin:4px 0 0!important;z-index:7}
 .khNot{margin:0;padding:0 8px 6px;text-align:center;font:500 10px 'Oswald',sans-serif;color:#c9b48caa;letter-spacing:.4px}
 .salonListe{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:8px 10px 12px;align-content:start}
 .slotKart{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px 10px;border-radius:16px;cursor:pointer;color:#fff;text-align:center;
@@ -1059,6 +1061,9 @@ body.slotta .bar,body.rulette .bar{display:none}
 .hucre{display:flex;align-items:center;justify-content:center;position:relative;overflow:visible}
 .hucre img{width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 3px 2px #0006);pointer-events:none}
 .hucre img.s3d{width:92%;height:92%;filter:drop-shadow(0 4px 3px #0008)}
+.hucre img.s3d.altin,.odSem1 img.s3d.altin{filter:sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(1.12) drop-shadow(0 0 5px #ffd54a) drop-shadow(0 3px 3px #0008)}.hucre:has(img.altin){box-shadow:inset 0 0 0 2px #ffd54a99;border-radius:10px}
+.hucre.donus{animation:donusP .5s ease-out}@keyframes donusP{0%{transform:scale(1) rotateY(0)}50%{transform:scale(1.15) rotateY(90deg)}100%{transform:scale(1) rotateY(0)}}
+.ozelSem{display:inline-block;width:1.7em;height:1.7em;vertical-align:middle;position:relative}.ozelSem img{width:100%;height:100%;object-fit:contain}.ozelSem em{display:none}.slotBanner .ozelSem{width:56px;height:56px;display:block;margin:6px auto 0}
 .hucre em{position:absolute;bottom:3%;left:0;right:0;text-align:center;font:700 calc(var(--hc)*.12) 'Oswald',sans-serif;font-style:normal;color:#fff;text-shadow:0 1px 2px #000;letter-spacing:.5px}
 .hucre .rozet{position:absolute;top:4%;right:4%;min-width:22px;padding:1px 4px;border-radius:8px;background:#000c;border:1px solid var(--t3);color:#ffe680;font:700 calc(var(--hc)*.15) 'Oswald',sans-serif;line-height:1.1}
 .hucre[data-s="B"] .rozet{top:auto;bottom:6%;right:auto;left:50%;transform:translateX(-50%);font-size:calc(var(--hc)*.17)}
@@ -1355,7 +1360,7 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
     <button data-mod="shootout"><img src="a/mod_shootout.webp" alt="Shootout"></button>
     <button data-mod="sitgo"><img src="a/mod_sitgo.webp" alt="Sit &amp; Go"></button>
     <button data-mod="arkadas"><img src="a/mod_arkadas_y.webp" alt=""><span class="modYazi modSans">Arkadaş masası</span></button>
-    <button data-mod="slot" id="slotBtn"><img src="a/mod_slot_y.webp" alt=""><span class="modYazi">Slot<small>15 makine</small></span></button>
+    <button data-mod="slot" id="slotBtn"><img src="a/mod_slot_y.webp" alt=""><span class="modYazi">Slot<small>19 makine</small></span></button>
     <button data-mod="rulet" id="ruletBtn"><img src="a/mod_rulet_y.webp" alt=""><span class="modYazi">Rulet<small>Avrupa</small></span></button>
    </div>
    <section id="uygulamaLobi">
@@ -1485,7 +1490,7 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
 
 <section id="ekranSlotSalon" class="bj kh salon2" hidden>
  <div class="bjUst"><button class="b gri" id="salonLobi">‹ Lobi</button><b class="bjBaslik">SLOT SALONU</b>
-  <div class="bjBakiye"><small>CÜZDAN</small><b id="salonCuzdan">0</b><em id="salonSay">15 makine</em></div></div>
+  <div class="bjBakiye"><small>CÜZDAN</small><b id="salonCuzdan">0</b><em id="salonSay">19 makine</em></div></div>
  <div class="salonListe" id="slotSalonListe"></div>
  <p class="khNot">Makineler seviye atladıkça açılır · yalnızca eğlence içindir · fasulye paraya ya da ödüle çevrilemez</p>
 </section>
@@ -1616,6 +1621,7 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
  <p class="ipucu"><b>Nostaljik makineler:</b> Kahvehane Meyvecisi (tek çizgi, TUT ile makara tutma) · Nostalji 7 (klasik meyve, 5 çizgi) · Elmas Bar (BAR'lar, ×2 elmas joker).</p>
  <p class="ipucu"><b>Yeni nesil makineler:</b> Altın Fasulye (Tut ve Çevir) · İstanbul Nostaljisi (çarpanlı nazar) · Uzay Yolu (genişleyen yıldız, iki yönlü çizgi) · Safari (243 yol, ×3 bedava çevirme) · Şeker Diyarı (her yerde öder, patlayan şekerler, bombalar) · Altın Kumbara (paralar kumbarada birikir, dolunca kırılır) · Mücevher Madeni (kümeler, büyüyen çarpan) · Ejder Ateşi (her çevirmede büyüyen 4 büyük ödül) · Korsan Hazinesi (sandık seçme bonusu) · Büyük Av (olta balıkları toplar, seviye atlayan çarpan) · Derin Okyanus (boyu değişen makaralar, 46.656 yola kadar) · Kış Masalı (yapışkan jokerli bedava çevirme).</p>
  <p class="ipucu"><b>Biriktiren makineler:</b> Altın Kumbara'nın kumbarası ve Ejder Ateşi'nin büyük ödülleri her bahis tutarı için ayrı birikir ve uygulamayı kapatsan da kaybolmaz.</p>
+ <p class="ipucu"><b>Son eklenenler:</b> Olimpos Şimşeği (her yerde öder, çarpan küreleri) · Altın As (1.024 yol, jokere dönen altın kartlar, büyüyen kombo) · Para Yağmuru (Tut ve Çevir, 4 büyük ödül) · Firavunun Kitabı (kitap joker ve bedava, büyüyen özel sembol).</p>
  <p class="ipucu"><b>Rulet (Avrupa, tek sıfır):</b> fiş seç, masada bahis yapmak istediğin yere dokun. Her tur 20 saniye bahis süresi vardır; süre dolunca çark kendiliğinden döner. Tek sayı 35'e 1, bölünmüş 17'ye 1, sokak ve üçlü 11'e 1, köşe ve ilk dört 8'e 1, altılı 5'e 1; düzine ve sütun 2'ye 1; kırmızı/siyah, tek/çift, 1–18/19–36 1'e 1 öder. <b>Pist</b> çark sırasıyla komşu ve bölge bahisleri (Voisins, Tiers, Orphelins, Zéro) koyar. Masadaki diğer oyuncular bilgisayar oyuncularıdır. Top 0'a düşerse dış bahisler kaybeder. Kasa avantajı %2,7.</p>
  <p class="ipucu"><b>Sınırlar:</b> slotta çizgi başına bahis ve rulette masa sınırı seviyenle yükselir (slotta toplam bahis / rulette masa: seviye 1–4: 500 / 5.000; 5–9: 5.000 / 50.000; 10–19: 25.000 / 250.000; 20 ve üstü: 50.000 / 1.000.000).</p>
  <p class="ipucu">Slot ve rulet yalnızca eğlence içindir; fasulye paraya ya da ödüle çevrilemez. Uzun süre oynadığında mola vermeyi unutma.</p>

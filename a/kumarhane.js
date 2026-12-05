@@ -1,4 +1,4 @@
-/* Nostalgic Texas Hold'em — Slot salonu (15 makine; rulet a/rulet.js).
+/* Nostalgic Texas Hold'em — Slot salonu (19 makine; rulet a/rulet.js).
  * Yalnızca eğlence: fasulye paraya ya da ödüle çevrilemez.
  * KUMARHANE_ACIK=false yapılırsa iki oyun lobiden kalkar (ör. Türkiye/BAE yayını için). */
 (function () {
@@ -12,7 +12,7 @@
   const ist = () => (v.ist.kh = v.ist.kh || {sc: 0, sk: 0, se: 0, rt: 0, rk: 0, re: 0});
   const seviyeSinir = () => { const s = sv(v.xp); return s < 5 ? 1 : s < 10 ? 2 : s < 20 ? 3 : 4; };
 
-  // ================= SLOT SALONU (15 makine, motor: a/slotlar.js) =================
+  // ================= SLOT SALONU (19 makine, motor: a/slotlar.js) =================
   const SM = window.SlotMotor;
   SM.rngAyarla(() => rnd(1 << 30) / (1 << 30));
   const BAHIS = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 25000, 50000];
@@ -27,7 +27,7 @@
     if (d.bos) return '';
     // 7, BAR ve harfler three.js ile 3B işlenmiş görseller (araclar/sembol3d); diğerleri Fluent 3D
     const u3 = d.yedi ? 'yedi' : d.bar !== undefined ? 'bar' + d.bar : d.t ? d.t : '';
-    let h = u3 ? '<img class="s3d" src="a/s/3d_' + u3.toLowerCase() + '.webp" alt="' + (d.yedi ? '7' : d.bar !== undefined ? 'BAR' : d.t) + '">' : '<img src="' + d.g + '" alt="">';
+    let h = u3 ? '<img class="s3d' + (d.altin ? ' altin' : '') + '" src="a/s/3d_' + u3.toLowerCase() + '.webp" alt="' + (d.yedi ? '7' : d.bar !== undefined ? 'BAR' : d.t) + '">' : '<img src="' + d.g + '" alt="">';
     if (d.etiket) h += '<em>' + d.etiket + '</em>';
     if (ek) h += '<b class="rozet' + (/^[A-Z]{4,}$/.test(ek) ? ' jp' : '') + '">' + ek + '</b>';
     return h;
@@ -41,7 +41,7 @@
     document.head.appendChild(sc);
   }));
   const uc3Uygun = m => v.uc3 === 1; // 1.34: varsayılan düz (2B) makaralar; 3B yalnızca açıkça seçilirse
-  const izgaraMi = m => !!m.degisken || m.tip === 'heryer' || m.tip === 'kume';
+  const izgaraMi = m => !!m.degisken || !!m.dusme || m.tip === 'heryer' || m.tip === 'kume';
   // 1.31: canlı tambur rengi — yeni nesilde temanın açık vurgusundan pastel, klasikte parlak fildişi
   const tamburRenk = m => { if (bolum(m) === 'nostalji') return '#fbf4e2'; const h = (m.tema[2] || '#ffffff').replace('#', ''), n = parseInt(h.length === 3 ? h.replace(/./g, '$&$&') : h, 16); const k = (x, i) => Math.round(x + (255 - x) * i); const r = k(n >> 16 & 255, .55), g = k(n >> 8 & 255, .55), b = k(n & 255, .55); return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1); };
   const semKaynak = (m, s) => { const d = m.sem[s] || {}; if (d.bos) return null; const u3 = d.yedi ? 'yedi' : d.bar !== undefined ? 'bar' + d.bar : d.t ? d.t : ''; return u3 ? 'a/s/3d_' + u3.toLowerCase() + '.webp' : d.g || null; };
@@ -281,6 +281,11 @@
   async function dusAnim(onceki, adim) {
     // kazanan hücreler söner, kalanlar kayar, yeniler üstten düşer
     const I = $('slotIzgara'), sil = new Set(onceki.kaz.flatMap(k => k.h.map(([c, r]) => c + ',' + r)));
+    // 1.37: altın kartlar patlamaz, jokere döner
+    if (onceki.donen && onceki.donen.length) {
+      onceki.donen.forEach(([c, r]) => { sil.delete(c + ',' + r); const x = I.children[c] && I.children[c].firstChild.children[r]; if (x) { x.innerHTML = semHtml(S.m, S.m.wild); x.dataset.s = S.m.wild; x.classList.remove('kaz'); x.classList.add('donus'); } });
+      cal('kazan', 0, .45); await bekle(520);
+    }
     if (S.uc3 && R3 && R3.izgara) {
       // 3B: karolar patlar, kalanlar kayar, yeniler yağar; DOM (ek yazılar, çerçeveler) sonda yeni hâline geçer
       cal('topla', 0, .6);
@@ -345,9 +350,17 @@
       (adim.kilitli || []).forEach(c => $('slotIzgara').children[c].classList.add('genis'));
     } else if (adim.tip === 'dus') {
       await dusAnim(adimlar[i - 1], adim);
+      if (m.dusmeCarpan && adim.x > 1) $('slotDurum').innerHTML = '<b>' + T('KOMBO') + ' ×' + adim.x + '</b>';
+    } else if (adim.tip === 'ozel') {
+      // 1.37: büyüyen özel sembol makarayı kaplar
+      $('slotIzgara').querySelectorAll('.hucre.kaz').forEach(x => x.classList.remove('kaz')); $('slotCizgi').innerHTML = '';
+      await bekle(350);
+      for (const c of adim.genis) { sutunCiz(c, adim.iz[c]); $('slotIzgara').children[c].classList.add('genis'); cal('fis'); await bekle(260); }
+      $('slotDurum').innerHTML = '<b>' + T('ÖZEL SEMBOL BÜYÜDÜ') + '</b> · ' + T('{0} makara', adim.genis.length) + ' · +' + tamSayi(Math.floor(adim.d));
+      cal('kazan', 0, .6); await bekle(400);
     } else if (adim.tip === 'bomba') {
       $('slotIzgara').querySelectorAll('.hucre[data-s="' + m.bomba + '"]').forEach(x => x.classList.add('kaz'));
-      $('slotDurum').innerHTML = '<b>BOMBALAR ×' + adim.bt + '</b>'; cal('kazan'); await bekle(900);
+      $('slotDurum').innerHTML = '<b>' + (m.bombaAd ? T(m.bombaAd) : 'BOMBALAR') + ' ×' + adim.bt + '</b>'; cal('kazan'); await bekle(900);
     }
     if (S.durum.yapiskan || (adim.yapis)) yapiskanCiz();
     if (adim.topla) {
@@ -380,7 +393,7 @@
     $('slotCevir').disabled = S.donuyor && !S.oto;
     $('slotCevir').textContent = S.oto ? 'DUR · ' + S.oto : S.durum.bedava ? 'BEDAVA ÇEVİR' : S.durum.tut ? 'TEKRAR ÇEVİR' : 'ÇEVİR';
     $('slotOto').disabled = S.donuyor || !!S.oto || bonusta;
-    $('slotBahisAlt').textContent = m.tip === 'cizgi' ? (m.cizgi.length === 1 ? T('tek çizgi') : m.cizgi.length + ' çizgi') : m.tip === 'yol' ? (m.degisken ? 'en çok 46.656 yol' : '243 yol') : m.tip === 'heryer' ? 'her yerde öder' : 'kümeler';
+    $('slotBahisAlt').textContent = m.tip === 'cizgi' ? (m.cizgi.length === 1 ? T('tek çizgi') : m.cizgi.length + ' çizgi') : m.tip === 'yol' ? (m.degisken ? 'en çok 46.656 yol' : Math.pow(m.sat, m.sut).toLocaleString('tr-TR') + ' yol') : m.tip === 'heryer' ? 'her yerde öder' : 'kümeler';
   }
   const IPUCU = {
     nostalji7: 'Aynı 3 sembolü çizgiye diz · üç 7 en büyük ödül',
@@ -397,7 +410,11 @@
     elmasbar: 'Elmas joker kazancı ×2 yapar · karışık BAR da öder',
     kumbara: 'Altın paralar kumbaraya düşer · 30 parada kumbara kırılır',
     ejder: '6 ateş topu Tut ve Çevir\'i başlatır · büyük ödüller büyüyor',
-    olta: '3 tekne → bedava · olta balıkların değerini toplar'
+    olta: '3 tekne → bedava · olta balıkların değerini toplar',
+    olimpos: '8+ aynı sembol her yerde öder · küreler kazancı katlar',
+    altinas: 'Altın kartlar jokere döner · her düşüşte kombo büyür',
+    parayagmuru: '6 altın para Tut ve Çevir\'i başlatır · büyük ödüller büyüyor',
+    firavun: '3 kitap → 10 bedava · özel sembol makarayı kaplar'
   };
   // makineye özel üst panel: kumbara, büyük ödüller, olta seviyesi
   function panelCiz() {
@@ -431,8 +448,8 @@
   }
   function durumYaz() {
     const d = S.durum, D = $('slotDurum'), m = S.m;
-    if (d.bedava) D.innerHTML = '<b>BEDAVA ÇEVİRME ' + (d.bedavaTop - d.bedava + 1) + ' / ' + d.bedavaTop + '</b>' + (m.bedava && m.bedava.carpan ? ' · tüm kazançlar ×' + m.bedava.carpan : '') + (d.bedavaKaz ? ' · +' + tamSayi(Math.floor(d.bedavaKaz)) : '');
-    else if (d.tut) D.innerHTML = '<b>TUT VE ÇEVİR</b> · kalan hak ' + d.tut.kalan + ' · ' + Object.keys(d.tut.kilit).length + ' / ' + (m.sut * m.sat) + (m.jp ? ' ateş topu' : ' torba');
+    if (d.bedava) D.innerHTML = '<b>BEDAVA ÇEVİRME ' + (d.bedavaTop - d.bedava + 1) + ' / ' + d.bedavaTop + '</b>' + (m.bedava && m.bedava.carpan ? ' · tüm kazançlar ×' + m.bedava.carpan : '') + (d.ozel ? ' · ' + T('özel') + ' <span class="ozelSem">' + semHtml(m, d.ozel) + '</span>' : '') + (d.bedavaKaz ? ' · +' + tamSayi(Math.floor(d.bedavaKaz)) : '');
+    else if (d.tut) D.innerHTML = '<b>TUT VE ÇEVİR</b> · kalan hak ' + d.tut.kalan + ' · ' + Object.keys(d.tut.kilit).length + ' / ' + (m.sut * m.sat) + (m.jp ? ' ' + T(m.bonusAd || 'ateş topu') : ' torba');
     else if (d.tutTeklif) D.innerHTML = '<b>' + T('TUT yandı!') + '</b> ' + T('Tutmak istediğin makaraların altına dokun, sonra çevir');
     else D.textContent = IPUCU[m.id] || '';
     $('ekranSlot').classList.toggle('bonusta', !!(d.bedava || d.tut));
@@ -470,13 +487,13 @@
     if (!bonusta) xpEkle(1);
     kaydet(); ustGuncelle(); durumYaz();
     // olaylar
-    if (r.olay === 'bedava') { await banner(r.durum.bedava + ' BEDAVA ÇEVİRME!', m.bedava.carpan ? 'Tüm kazançlar ×' + m.bedava.carpan : m.bedava.yapiskan ? 'Kar taneleri yerinde kalır' : m.balik ? T('Olta balıkların değerini toplar') : 'Bombalar kazancı katlar'); }
+    if (r.olay === 'bedava') { await banner(r.durum.bedava + ' BEDAVA ÇEVİRME!', m.bedava.carpan ? 'Tüm kazançlar ×' + m.bedava.carpan : m.bedava.yapiskan ? 'Kar taneleri yerinde kalır' : m.balik ? T('Olta balıkların değerini toplar') : m.ozel ? T('Özel sembol') + ' <span class="ozelSem">' + semHtml(m, r.durum.ozel) + '</span>' : m.dusmeCarpanB ? T('Kombo ×2, ×4, ×6, ×10') : m.bombaHer ? T('Çarpan küreleri çok daha sık düşer') : 'Bombalar kazancı katlar'); }
     if (r.olay === 'tekrar') { await banner('+' + (m.bedava.tekrarAdet || m.bedava.adet) + ' BEDAVA ÇEVİRME'); }
     if (r.olay === 'tut') { await banner('TUT VE ÇEVİR!', '3 tekrar çevirme · her yeni torba hakkı 3\'e tamamlar'); }
     if (r.olay === 'tutBitti') {
       const son = r.adimlar[0].son;
       for (const [a, j] of (son.jp || [])) { cal('kazan'); await banner(a + '!', '+' + tamSayi(Math.floor(j))); }
-      await banner(son.dolu ? (m.jp ? 'GRAND!' : 'BÜYÜK ÖDÜL!') : m.jp ? T('ATEŞ TOPLARI TOPLANDI') : 'TORBALAR TOPLANDI', '+' + tamSayi(kaz));
+      await banner(son.dolu ? (m.jp ? 'GRAND!' : 'BÜYÜK ÖDÜL!') : m.jp ? T(m.bonusAd === 'para' ? 'PARALAR TOPLANDI' : 'ATEŞ TOPLARI TOPLANDI') : 'TORBALAR TOPLANDI', '+' + tamSayi(kaz));
     }
     if (r.olay === 'kumbara') { const kk = r.adimlar[r.adimlar.length - 1].kumbaraKir; parti(T('Kumbara kırıldı! +{0}', kisa(Math.floor(kk)))); await banner(T('KUMBARA KIRILDI!'), '+' + tamSayi(Math.floor(kk))); }
     if (r.olay === 'seviye') { const sv2 = S.durum.olta ? S.durum.olta.sev : 1; await banner(T('ÇARPAN ×{0}', m.toplaSeviye[sv2]), T('+10 bedava çevirme')); }

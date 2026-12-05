@@ -1,4 +1,4 @@
-/* Nostalgic Texas Hold'em — slot motoru ve 15 makine (3 nostaljik, 12 yeni nesil).
+/* Nostalgic Texas Hold'em — slot motoru ve 19 makine (3 nostaljik, 16 yeni nesil).
  * Saf hesap: ekrana dokunmaz; tarayıcıda window.SlotMotor, Node'da module.exports.
  * Izgara: izgara[sütun][satır] (satır 0 en üst). Ödemeler toplam bahsin katı × makinenin k katsayısı.
  * k katsayıları simülasyonla geri ödeme oranı (RTP) %94–96 olacak şekilde ayarlandı (araclar/slot_rtp.js). */
@@ -115,7 +115,38 @@
       a: {'10': 16, J: 15, Q: 14, K: 13, A: 12, Y: 9, L: 8, T: 7, F: 8, W: 1.6, S: 2.5},
       aBedava: {'10': 14, J: 13, Q: 12, K: 11, A: 10, Y: 8, L: 7, T: 6, F: 13, W: 3.1, S: 1.6},
       o: {'10': [0, 0, 0, 5, 10, 25], J: [0, 0, 0, 5, 10, 25], Q: [0, 0, 0, 6, 12, 30], K: [0, 0, 0, 6, 12, 30], A: [0, 0, 0, 8, 15, 40], Y: [0, 0, 0, 10, 25, 80], L: [0, 0, 0, 12, 30, 100], T: [0, 0, 0, 15, 50, 150], F: [0, 0, 0, 8, 20, 60], W: [0, 0, 0, 20, 100, 400], S: [0, 0, 0, 2, 20, 200]},
-      bilgi: '3, 4 ya da 5 tekne 10, 15 ya da 20 bedava çevirme verir. Bedava çevirmelerde balıkların üzerinde para değeri vardır; olta (joker) gelince ekrandaki bütün balıkların değerini toplar, birden fazla olta varsa her biri ayrı toplar. Toplanan her 4 olta +10 bedava çevirme verir ve toplama çarpanını büyütür: ×2, ×3, ×10. Olta 2–5. makaralarda çıkar ve her sembolün yerine geçer.'}
+      bilgi: '3, 4 ya da 5 tekne 10, 15 ya da 20 bedava çevirme verir. Bedava çevirmelerde balıkların üzerinde para değeri vardır; olta (joker) gelince ekrandaki bütün balıkların değerini toplar, birden fazla olta varsa her biri ayrı toplar. Toplanan her 4 olta +10 bedava çevirme verir ve toplama çarpanını büyütür: ×2, ×3, ×10. Olta 2–5. makaralarda çıkar ve her sembolün yerine geçer.'},
+    // ---- 1.37: yeni nesil dört makine ----
+    {id: 'olimpos', bolum: 'yeni', onizle: ['Y', 'X', 'S'], ad: 'Olimpos Şimşeği', alt: 'Her yerde öder · 6×5 · çarpan küreleri', sv: 6, tema: ['#3b2a8c', '#0b0624', '#ffd76a'], tip: 'heryer', sut: 6, sat: 5, k: 2.05, bolen: 1, dusme: 1,
+      scatter: 'S', bedava: {min: 4, adet: 15, tekrar: 3, tekrarAdet: 5}, bomba: 'X', bombaAd: 'ÇARPAN KÜRELERİ', bombaHer: .45, bombaAgirlik: 1.8,
+      bombaDeger: [[2, 35], [3, 25], [4, 12], [5, 10], [8, 6], [10, 5], [15, 3], [25, 2], [50, 1], [100, .3]],
+      sem: {Y: g('ol_simsek'), L: g('ol_defne'), M: g('ol_amfora'), H: g('ol_migfer'), R: g('ol_lir'), K: g('ol_kupa'), '1': g('ol_yakut'), '2': g('ol_zumrut'), '3': g('ol_ametist'), S: {g: 'a/s/ol_tapinak.webp', etiket: 'BEDAVA'}, X: {g: 'a/s/ol_kure.webp', bomba: 1}},
+      a: {'3': 18, '2': 17, '1': 16, K: 15, R: 13, M: 11, L: 9, H: 7, Y: 5, S: 1.7},
+      o: {'3': [0.25, 0.75, 2], '2': [0.4, 0.9, 4], '1': [0.5, 1, 5], K: [0.8, 1.2, 8], R: [1, 1.5, 10], M: [1.5, 2, 12], L: [2, 5, 15], H: [2.5, 10, 25], Y: [5, 15, 50], S: [0, 0, 0, 0, 3, 5, 100]},
+      bilgi: 'Aynı sembolden ekranın herhangi bir yerinde 8 ya da daha fazla olursa kazanırsın (8–9, 10–11, 12+). Kazananlar patlar, yenileri yukarıdan düşer. Mor çarpan küreleri her çevirmede düşebilir: bir düşme dizisi kazançla biterse ekrandaki kürelerin değerleri toplanır ve kazanç bu kadar katlanır. 4 ya da daha fazla tapınak 15 bedava çevirme verir; bedavada küreler çok daha sık düşer, 3 tapınak +5 çevirme.'},
+    {id: 'altinas', bolum: 'yeni', onizle: ['a', 'W', 'P'], ad: 'Altın As', alt: '1.024 yol · altın kartlar · büyüyen kombo', sv: 2, tema: ['#0f5132', '#03140c', '#ffd54a'], tip: 'yol', sut: 5, sat: 4, k: 0.57, bolen: 20, dusme: 1,
+      dusmeCarpan: [1, 2, 3, 5], dusmeCarpanB: [2, 4, 6, 10], wild: 'W', altin: {a: 'A', k: 'K', q: 'Q', j: 'J'}, altinMakara: [0, 1, 1, 1, 0],
+      scatter: 'S', bedava: {min: 3, adet: 10, tekrar: 1},
+      sem: {'10': harf('10'), J: harf('J'), Q: harf('Q'), K: harf('K'), A: harf('A'), a: {t: 'A', altin: 1}, k: {t: 'K', altin: 1}, q: {t: 'Q', altin: 1}, j: {t: 'J', altin: 1},
+        C: g('as_sinek'), D: g('as_karo'), H: g('as_kupa'), P: g('as_maca'), W: {g: 'a/s/as_joker.webp', etiket: 'JOKER'}, S: {g: 'a/s/as_fis.webp', etiket: 'BEDAVA'}},
+      a: {'10': 16, J: 15, Q: 14, K: 13, A: 12, C: 9, D: 8, H: 7, P: 6, a: 1.6, k: 1.8, q: 2, j: 2, S: 2.2},
+      o: {'10': [0, 0, 0, 2, 4, 8], J: [0, 0, 0, 2, 4, 8], Q: [0, 0, 0, 2, 5, 10], K: [0, 0, 0, 3, 6, 12], A: [0, 0, 0, 3, 8, 15], C: [0, 0, 0, 4, 10, 25], D: [0, 0, 0, 5, 12, 30], H: [0, 0, 0, 6, 15, 40], P: [0, 0, 0, 8, 25, 60], S: [0, 0, 0, 2, 10, 50]},
+      bilgi: 'Çizgi yok: soldan başlayarak art arda makaralarda aynı sembol varsa kazanırsın (4 satır, 1.024 yol). Kazanan kartlar patlar, yenileri düşer; her düşüşte kombo çarpanı büyür: ×1, ×2, ×3, ×5. 2–4. makaralardaki altın kenarlı kartlar kazanınca patlamaz, JOKER\'e döner. 3 ya da daha fazla altın fiş 10 bedava çevirme verir; bedavada kombo ×2, ×4, ×6, ×10 diye büyür.'},
+    {id: 'parayagmuru', bolum: 'yeni', biriktir: 1, onizle: ['B', 'G', 'V'], ad: 'Para Yağmuru', alt: 'Tut ve Çevir · 4 büyük ödül · 25 çizgi', sv: 8, tema: ['#14532d', '#04150b', '#ffd54a'], tip: 'cizgi', sut: 5, sat: 3, cizgi: C5x3_25, k: 3.552, bolen: 25,
+      wild: 'W', wildMakara: [0, 1, 1, 1, 1], bonus: 'B', bonusAd: 'para', tutMin: 6, tutOlasilik: 0.06, buyukOdul: 0,
+      torba: [[1, 38], [2, 24], [3, 14], [5, 9], [8, 5], [10, 4], [15, 2], ['MINI', 2.4], ['MINOR', .7], ['MAJOR', .12]],
+      jp: {MINI: [10, 0], MINOR: [25, .0025], MAJOR: [100, .006], GRAND: [1000, .012]},
+      sem: {G: g('py_kulce'), V: g('py_kasa'), N: g('py_deste'), U: g('py_nal'), E: g('elmas'), A: harf('A'), K: harf('K'), Q: harf('Q'), J: harf('J'), W: {g: 'a/s/py_sandik.webp', etiket: 'JOKER'}, B: {g: 'a/s/py_para.webp', torba: 1}},
+      a: {J: 17, Q: 16, K: 15, A: 14, U: 10, E: 9, N: 7, V: 6, G: 4, W: 2.2, B: 12.5},
+      o: {J: [0, 0, 0, 5, 12, 40], Q: [0, 0, 0, 5, 12, 40], K: [0, 0, 0, 6, 15, 50], A: [0, 0, 0, 6, 15, 50], U: [0, 0, 0, 10, 30, 100], E: [0, 0, 0, 12, 40, 120], N: [0, 0, 0, 15, 50, 150], V: [0, 0, 0, 25, 80, 250], G: [0, 0, 0, 40, 150, 600], W: [0, 0, 0, 50, 200, 1000]},
+      bilgi: 'Altın paralar tek tek ödemez. 6 ya da daha fazla para gelirse Tut ve Çevir başlar: paralar kilitlenir, 3 tekrar çevirme hakkın olur; her yeni para hakkı 3\'e tamamlar. Bonus bitince paralardaki değerler ödenir. Bazı paralarda MINI, MINOR ya da MAJOR vardır; 15 hücrenin hepsi dolarsa GRAND kazanırsın. MINOR, MAJOR ve GRAND her çevirmede büyür ve her bahis tutarı için ayrı birikir. Hazine sandığı (joker) 2–5. makaralarda çıkar.'},
+    {id: 'firavun', bolum: 'yeni', onizle: ['X', 'M', 'N'], ad: 'Firavunun Kitabı', alt: 'Büyüyen özel sembol · 10 çizgi', sv: 4, tema: ['#7a5410', '#1a1003', '#ffe08a'], tip: 'cizgi', sut: 5, sat: 3, cizgi: C5x3_20.slice(0, 10), k: 2.45, bolen: 10,
+      wild: 'X', scatter: 'X', bedava: {min: 3, adet: 10, tekrar: 1},
+      ozel: [['M', 1], ['N', 1.5], ['B', 2], ['H', 2.5], ['G', 2.5], ['A', 3], ['K', 3], ['Q', 3], ['J', 3], ['10', 3]],
+      sem: {M: g('fr_maske'), N: g('fr_anubis'), B: g('fr_bocek'), H: g('fr_ankh'), G: g('fr_goz'), A: harf('A'), K: harf('K'), Q: harf('Q'), J: harf('J'), '10': harf('10'), X: {g: 'a/s/fr_kitap.webp', etiket: 'KİTAP'}},
+      a: {'10': 16, J: 15, Q: 14, K: 13, A: 12, G: 9, H: 9, B: 7, N: 5, M: 3.5, X: 2.4},
+      o: {M: [0, 0, 5, 40, 150, 500], N: [0, 0, 3, 30, 100, 300], B: [0, 0, 0, 20, 60, 200], H: [0, 0, 0, 15, 40, 150], G: [0, 0, 0, 15, 40, 150], A: [0, 0, 0, 5, 20, 100], K: [0, 0, 0, 5, 20, 100], Q: [0, 0, 0, 5, 15, 80], J: [0, 0, 0, 5, 15, 80], '10': [0, 0, 0, 5, 15, 80], X: [0, 0, 0, 2, 20, 200]},
+      bilgi: 'Kitap hem joker hem bedava sembolüdür: çizgide her sembolün yerine geçer, ekranın herhangi bir yerinde 3 ya da daha fazla kitap toplam bahsin katını öder ve 10 bedava çevirme verir. Bedava çevirmeler başlarken bir özel sembol seçilir. Özel sembol yeterince makarada çıkarsa makaralarını baştan aşağı kaplar ve yan yana olmasa bile 10 çizginin hepsinde öder. Bedavada yeniden 3 kitap +10 çevirme.'}
   ];
   // Nostalji 7'nin eski yolları düzelt
   MAKINE[0].sem = {K: g('kiraz'), L: g('limon'), U: g('uzum'), R: g('karpuz'), C: g('can'), Y: g('yonca'), E: g('elmas'), '7': {t: '7', yedi: 1}, F: {g: 'a/fy/tek.webp', etiket: 'JOKER'}};
@@ -130,6 +161,7 @@
       for (const s in a) {
         if (s === m.wild && m.wildMakara && !m.wildMakara[c]) continue;
         if (s === m.bomba) continue;
+        if (m.altin && m.altin[s] && m.altinMakara && !m.altinMakara[c]) continue;
         l.push([s, a[s]]);
       }
       L.push(l);
@@ -138,7 +170,7 @@
     m._lB = m.aBedava ? liste(m.aBedava) : m._l;
   }
   function sembolCek(m, c, durum) {
-    if (m.bomba && durum && durum.bedava && r01() < m.bombaAgirlik / 100) return m.bomba;
+    if (m.bomba && durum && (durum.bedava || m.bombaHer) && r01() < (durum.bedava ? m.bombaAgirlik : m.bombaHer) / 100) return m.bomba;
     return sec(durum && durum.bedava ? m._lB[c] : m._l[c]);
   }
   function izgaraUret(m, durum) {
@@ -171,7 +203,8 @@
         for (const s of sm) { if (s === m.wild) { if (t === null) w0++; n++; continue; } if (s === m.scatter || s === m.bonus || s === m.bomba) break; if (t === null) { t = s; n++; continue; } if (s === t) { n++; continue; } break; }
         if (t === null) { t = m.wild; }
         let d = deger(m, t, n), kullan = n;
-        if (m.wild && w0 >= 3 && deger(m, m.wild, w0) > d) { d = deger(m, m.wild, w0); kullan = w0; t = m.wild; }
+        if (t === m.scatter) d = 0;
+        if (m.wild && m.wild !== m.scatter && w0 >= 3 && deger(m, m.wild, w0) > d) { d = deger(m, m.wild, w0); kullan = w0; t = m.wild; }
         if (m.kiraz2 && !d && sm[0] !== undefined) { const a = sm[0], b = sm[1]; if ('KF'.includes(a) && 'KF'.includes(b) && (a === 'K' || b === 'K')) { d = m.kiraz2; kullan = 2; } }
         if (m.kiraz1 && !d && sm[0] === 'K') { d = m.kiraz1; kullan = 1; }
         if (m.grup && !d) for (const gk in m.grup) {
@@ -196,7 +229,7 @@
     for (const s of semboller) {
       let yol = 1, n = 0; const hc = [];
       for (let c = 0; c < m.sut; c++) {
-        const say = iz[c].reduce((a, x, r) => { if (x === s || x === m.wild) { hc.push([c, r]); return a + 1; } return a; }, 0);
+        const say = iz[c].reduce((a, x, r) => { if (x === s || x === m.wild || (m.altin && m.altin[x] === s)) { hc.push([c, r]); return a + 1; } return a; }, 0);
         if (!say) break; yol *= say; n++;
       }
       while (hc.length && hc[hc.length - 1][0] >= n) hc.pop();
@@ -315,16 +348,19 @@
       let zincir = 0, seriTop = 0;
       while (true) {
         const kz = degerlendir(m, iz);
-        const x = m.dusmeCarpan ? m.dusmeCarpan[Math.min(zincir, m.dusmeCarpan.length - 1)] : 1;
+        const dc = bedavada && m.dusmeCarpanB ? m.dusmeCarpanB : m.dusmeCarpan;
+        const x = dc ? dc[Math.min(zincir, dc.length - 1)] : 1;
         const d = kz.reduce((a, q) => a + q.d, 0) * k * x;
         adimlar.push({iz: kopya(iz), tip: zincir ? 'dus' : 'cevir', kaz: kz.map(q => ({h: q.h, d: q.d * k * x})), d, x, bomba: bombalar ? Object.assign({}, bombalar) : null});
         seriTop += d;
         if (!kz.length) break;
         const tum = []; const gor = new Set(); kz.forEach(q => q.h.forEach(([c, r]) => { if (!gor.has(H(c, r))) { gor.add(H(c, r)); tum.push([c, r]); } }));
-        iz = dusur(m, iz, tum, durum, bombalar); zincir++;
+        let silinecek = tum;
+        if (m.altin) { const don = []; silinecek = tum.filter(([c, r]) => { if (m.altin[iz[c][r]]) { don.push([c, r]); return false; } return true; }); iz = kopya(iz); don.forEach(([c, r]) => { iz[c][r] = m.wild; }); if (don.length) adimlar[adimlar.length - 1].donen = don; }
+        iz = dusur(m, iz, silinecek, durum, bombalar); zincir++;
       }
       // bombalar (bedava çevirmede)
-      if (bombalar && bedavada && seriTop > 0) {
+      if (bombalar && (bedavada || m.bombaHer) && seriTop > 0) {
         const bt = Object.values(bombalar).reduce((a, b) => a + b, 0);
         if (bt > 0) { const ek = seriTop * (bt - 1); adimlar.push({iz: kopya(iz), tip: 'bomba', kaz: [], d: ek, bomba: Object.assign({}, bombalar), bt}); seriTop += ek; }
       }
@@ -334,6 +370,15 @@
       const d = kz.reduce((a, x) => a + x.d, 0) * k * xBedava;
       adimlar.push({iz: kopya(iz), tip: 'cevir', kaz: kz.map(x => ({h: x.h, d: x.d * k * xBedava, cz: x.cz, x: x.x})), d, carp, xBedava});
       top += d;
+      if (m.ozel && bedavada && durum.ozel) {
+        const oz = durum.ozel, sut = []; iz.forEach((kol, c) => { if (kol.includes(oz)) sut.push(c); });
+        const od = deger(m, oz, sut.length);
+        if (od) {
+          const izG = iz.map((kol, c) => sut.includes(c) ? kol.map(() => oz) : kol.slice());
+          const dd = od * m.cizgi.length * k; top += dd;
+          adimlar.push({iz: izG, tip: 'ozel', genis: sut, ozel: oz, kaz: [{h: sut.flatMap(c => izG[c].map((_, r) => [c, r])), d: dd}], d: dd});
+        }
+      }
     }
     const sonIz = adimlar[adimlar.length - 1].iz, sonA = adimlar[adimlar.length - 1];
     // altın para → kumbara (her bahis tutarı için ayrı ve kalıcı)
@@ -365,7 +410,7 @@
       const sd = deger(m, m.scatter, n) * m.k * bahis * xBedava;
       const sh = []; (m.dusme ? sonIz : ilkIz).forEach((kol, c) => kol.forEach((s, r) => { if (s === m.scatter) sh.push([c, r]); }));
       if (sd > 0) { top += sd; adimlar[adimlar.length - 1].kaz.push({h: sh, d: sd, sc: 1}); adimlar[adimlar.length - 1].d += sd; }
-      if (m.bedava && !bedavada && n >= m.bedava.min) { const ad = m.bedavaAdet ? m.bedavaAdet[Math.min(n, m.bedavaAdet.length - 1)] : m.bedava.adet; durum.bedava = ad; durum.bedavaTop = ad; if (m.balik) durum.olta = {n: 0, sev: 0}; durum.bedavaKaz = 0; if (m.bedava.yapiskan) durum.yapiskan = {}; olay = 'bedava'; adimlar[adimlar.length - 1].tetik = sh; }
+      if (m.bedava && !bedavada && n >= m.bedava.min) { const ad = m.bedavaAdet ? m.bedavaAdet[Math.min(n, m.bedavaAdet.length - 1)] : m.bedava.adet; durum.bedava = ad; durum.bedavaTop = ad; if (m.balik) durum.olta = {n: 0, sev: 0}; durum.bedavaKaz = 0; if (m.bedava.yapiskan) durum.yapiskan = {}; if (m.ozel) durum.ozel = sec(m.ozel); olay = 'bedava'; adimlar[adimlar.length - 1].tetik = sh; }
       else if (m.bedava && bedavada && m.bedava.tekrar && n >= (m.bedava.tekrar === 1 ? m.bedava.min : m.bedava.tekrar)) { const ek = m.bedava.tekrarAdet || m.bedava.adet; if (durum.bedavaTop < 100) { durum.bedava += ek; durum.bedavaTop += ek; olay = 'tekrar'; adimlar[adimlar.length - 1].tetik = sh; } }
       if (m.secim && n >= m.secim.min) { const dg = []; for (let i = 0; i < m.secim.sandik; i++) dg.push(sec(m.secim.deger)); durum.secim = {degerler: dg}; olay = 'secim'; adimlar[adimlar.length - 1].tetik = sh; }
     }
@@ -377,7 +422,7 @@
     if (m.bedava && m.bedava.yapiskan && bedavada) {
       sonIz.forEach((kol, c) => kol.forEach((s, r) => { if (s === m.wild) durum.yapiskan[H(c, r)] = 1; }));
     }
-    if (bedavada) { durum.bedava--; durum.bedavaKaz = (durum.bedavaKaz || 0) + top; if (durum.bedava <= 0) { olay = olay || 'bedavaBitti'; durum.sonBedavaKaz = durum.bedavaKaz; delete durum.bedava; delete durum.bedavaTop; delete durum.yapiskan; delete durum.olta; } }
+    if (bedavada) { durum.bedava--; durum.bedavaKaz = (durum.bedavaKaz || 0) + top; if (durum.bedava <= 0) { olay = olay || 'bedavaBitti'; durum.sonBedavaKaz = durum.bedavaKaz; delete durum.bedava; delete durum.bedavaTop; delete durum.yapiskan; delete durum.olta; delete durum.ozel; } }
     // eski usul TUT: kazanmayan çevirmeden sonra bazen yanar, sıradaki çevirmede makara tutulabilir
     if (m.tutOlasi) {
       const tutuldu = durum.tutulan && durum.tutulan.some(Boolean); delete durum.tutulan;
