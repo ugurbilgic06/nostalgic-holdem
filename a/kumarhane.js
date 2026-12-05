@@ -16,17 +16,17 @@
 
   // ================= 1.44 GERÇEK MAKİNE SESLERİ (Fusehive · Mechanical Casino Slots, lisanslı) =================
   // a/fh/ içindeki kayıtlar WebAudio ile çalınır; dosya yoksa (ör. web sürümü) sentez seslere düşer.
-  const FH_AD = ['don', 'dur1', 'dur2', 'ozel', 'kucuk_l', 'kucuk_s', 'orta_l', 'orta_s', 'zil_l', 'zil_s', 'jeton_l', 'orta', 'buyuk', 'jp', 'kredi'];
+  const FH_AD = ['ding', 'don', 'dur1', 'dur2', 'ozel', 'kucuk_l', 'kucuk_s', 'orta_l', 'orta_s', 'zil_l', 'zil_s', 'jeton_l', 'orta', 'buyuk', 'jp', 'kredi'];
   const FH = {}; let fhYuklendi = false;
   function fhYukle() {
     if (fhYuklendi) return; fhYuklendi = true;
     try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
-    FH_AD.forEach(a => fetch('a/fh/' + a + (/_l$|^don$/.test(a) ? '.wav' : '.mp3')).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(x => { FH[a] = x; }).catch(() => {}));
+    FH_AD.forEach(a => fetch('a/fh/' + a + (/_l$|^don$|^ding$/.test(a) ? '.wav' : '.mp3')).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(x => { FH[a] = x; }).catch(() => {}));
   }
   const fhVar = a => !!FH[a] && v.ses && (v.sesAyar || {}).kazan !== false;
-  function fhCal(a, vol, t0) {
+  function fhCal(a, vol, t0, hiz) {
     if (!fhVar(a)) return false;
-    try { ac.resume && ac.resume(); const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = FH[a]; g.gain.value = vol || 1; s.connect(g); g.connect(ac.destination); s.start(ac.currentTime + (t0 || 0)); return true; } catch (e) { return false; }
+    try { ac.resume && ac.resume(); const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = FH[a]; if (hiz) s.playbackRate.value = hiz; g.gain.value = vol || 1; s.connect(g); g.connect(ac.destination); s.start(ac.currentTime + (t0 || 0)); return true; } catch (e) { return false; }
   }
   function fhDongu(a, vol) {
     if (!fhVar(a)) return null;
@@ -40,7 +40,7 @@
   let ortamEl = null, ortamKis = 0;
   const ortamAcik = () => v.ses && (v.sesAyar || {}).ortam !== false;
   window.ortamGuncelle = () => {
-    const cal2 = ortamAcik() && document.body.classList.contains('slotta') && !document.hidden;
+    const cal2 = ortamAcik() && (document.body.classList.contains('slotta') || document.body.classList.contains('rulette')) && !document.hidden;
     if (document.body.classList.contains('slotta')) fhYukle();
     if (cal2) {
       if (!ortamEl) { ortamEl = new Audio('a/fh/ortam.mp3'); ortamEl.onerror = () => { if (!/kh_ortam/.test(ortamEl.src)) { ortamEl.src = 'a/kh_ortam.mp3'; window.ortamGuncelle(); } }; ortamEl.loop = true; ortamEl.preload = 'auto'; }
@@ -360,10 +360,16 @@
     const tik = () => { if (dur) return; dit(DONME[i % DONME.length] * (i % 16 < 8 ? 1 : 1.122), 0, .045, .03, 'triangle'); i++; setTimeout(tik, 58); };
     tik(); return () => { dur = true; };
   }
+  // eşleşme: her kazanan çizgide eşleşen sembol başına yükselen metalik "ding" (gerçek kayıt); kayıt yoksa sentez zil
+  const DING_HIZ = [1, 1.122, 1.26, 1.335, 1.498, 1.682];
   function eslesmeSesi(adim) {
-    const n = Math.min(adim.kaz.length, 8);
-    for (let i = 0; i < n; i++) { const b = i * .32, k0 = i % 4;
-      zil(DIT_NOTA[k0], b, .1); zil(DIT_NOTA[k0 + 2], b + .09, .1); zil(DIT_NOTA[k0 + 4], b + .18, .12); }
+    const n = Math.min(adim.kaz.length, 6); let t = 0;
+    for (let i = 0; i < n; i++) {
+      const adet = Math.max(2, Math.min(6, (adim.kaz[i].h || []).length || 3)), taban = i % 3 ? 1 + (i % 3) * .06 : 1;
+      for (let j = 0; j < adet; j++) { if (!fhCal('ding', .55, t + j * .15, DING_HIZ[j] * taban)) zil(DIT_NOTA[Math.min(j + (i % 3), 7)], t + j * .15, .11); }
+      t += adet * .15 + .14;
+    }
+    return t;
   }
   function kazancGoster(adim) {
     const m = S.m, I = $('slotIzgara');
@@ -502,7 +508,7 @@
       $('slotIzgara').querySelectorAll('.hucre[data-s="' + m.para + '"]').forEach(x => x.classList.add('kaz'));
       cal('fis'); await bekle(450);
     }
-    if (adim.kaz && adim.kaz.length) { kazancGoster(adim); if (!adim.kaz.every(x => x.sc)) eslesmeSesi(adim); await bekle(S.hizli ? 500 : Math.max(800, Math.min(adim.kaz.length, 8) * 320 + 200)); }
+    if (adim.kaz && adim.kaz.length) { kazancGoster(adim); let es = 0; if (!adim.kaz.every(x => x.sc)) es = eslesmeSesi(adim); await bekle(S.hizli ? 500 : Math.max(800, Math.min(es * 1000 + 150, 3200))); }
   }
   function yapiskanCiz() {
     const y = S.durum.yapiskan || {}, I = $('slotIzgara');
