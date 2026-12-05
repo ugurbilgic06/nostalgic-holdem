@@ -40,7 +40,7 @@
   let ortamEl = null, ortamKis = 0;
   const ortamAcik = () => v.ses && (v.sesAyar || {}).ortam !== false;
   window.ortamGuncelle = () => {
-    const cal2 = ortamAcik() && (document.body.classList.contains('slotta') || document.body.classList.contains('rulette')) && !document.hidden;
+    const cal2 = ortamAcik() && document.body.classList.contains('slotta') && !document.hidden;
     if (document.body.classList.contains('slotta')) fhYukle();
     if (cal2) {
       if (!ortamEl) { ortamEl = new Audio('a/fh/ortam.mp3'); ortamEl.onerror = () => { if (!/kh_ortam/.test(ortamEl.src)) { ortamEl.src = 'a/kh_ortam.mp3'; window.ortamGuncelle(); } }; ortamEl.loop = true; ortamEl.preload = 'auto'; }
@@ -514,6 +514,33 @@
     const y = S.durum.yapiskan || {}, I = $('slotIzgara');
     for (const h in y) { const [c, r] = h.split(',').map(Number); const x = I.children[c] && I.children[c].firstChild.children[r]; if (x) x.classList.add('yapis'); }
   }
+  // en yüksek izinli bahis: seviyenin sınırı ve cüzdan
+  function maksIndeks() { const ust = BAHIS_UST[seviyeSinir()]; let i = 0; for (let j = 0; j < BAHIS.length; j++) if (BAHIS[j] <= ust && BAHIS[j] <= Math.max(v.cuzdan, BAHIS[0])) i = j; return i; }
+  // DOUBLE: son kazancı kırmızı/siyah tahminle ikiye katla (adil %50, en çok 5 kez); bilemezsen kazanç gider
+  const DBL = {acik: false, m: 0, n: 0, gec: []};
+  function dblAc() {
+    if (!(S.son > 0 && S.dblHak) || S.donuyor) return;
+    DBL.acik = true; DBL.m = S.son; DBL.n = 0; DBL.gec = DBL.gec.slice(-6); S.dblHak = false;
+    v.cuzdan -= DBL.m; kaydet(); ustGuncelle();
+    $('dblKart').className = 'dblKart'; $('dblKart').textContent = ''; dblCiz(); $('dblPanel').hidden = false; cal('pas', 0, .5);
+  }
+  function dblCiz() {
+    $('dblYazi').innerHTML = T('Rengi tahmin et') + '<br><b>' + tamSayi(DBL.m) + '</b> → ' + tamSayi(DBL.m * 2) + (DBL.n ? ' · ' + DBL.n + '/5' : '');
+    $('dblGecmis').innerHTML = DBL.gec.map(x => '<i class="' + x + '"></i>').join('');
+    ['dblKirmizi', 'dblSiyah', 'dblAl'].forEach(i => $(i).disabled = !DBL.acik || !DBL.m);
+  }
+  function dblTahmin(renk) {
+    if (!DBL.acik || !DBL.m) return;
+    const kir = Math.random() < .5, K = $('dblKart'), r = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'][Math.floor(Math.random() * 13)];
+    K.className = 'dblKart acik cevir' + (kir ? ' kir' : ''); K.textContent = r + (kir ? (Math.random() < .5 ? '♥' : '♦') : (Math.random() < .5 ? '♠' : '♣'));
+    DBL.gec.push(kir ? 'k' : 's'); DBL.gec = DBL.gec.slice(-6);
+    if ((renk === 'k') === kir) { DBL.m *= 2; DBL.n++; if (!fhCal('ding', .6)) cal('kazan', 0, .5); if (DBL.n >= 5) { dblCiz(); setTimeout(dblAl, 900); return; } }
+    else { DBL.m = 0; cal('vus', 0, .6); dblCiz(); setTimeout(() => dblKapat(0), 1300); return; }
+    dblCiz(); setTimeout(() => { if (DBL.acik) { K.className = 'dblKart'; K.textContent = ''; } }, 1100);
+  }
+  function dblAl() { if (!DBL.acik) return; const m = DBL.m; v.cuzdan += m; if (m > 0) { fhCal('kucuk_s', .7) || cal('topla'); if (DBL.n) { const I = ist(); if (m > I.se) I.se = m; } } dblKapat(m); }
+  function dblKapat(m) { DBL.acik = false; $('dblPanel').hidden = true; S.son = m; kaydet(); ustGuncelle(); slotUst(); if (m) kazancYaz(m, m / BAHIS[S.bi]); else kazancYaz(0); }
+  window.__dblGeri = () => { if (!DBL.acik) return false; dblAl(); return true; };
   function slotUst() {
     const m = S.m; if (!m) return;
     const ust = BAHIS_UST[seviyeSinir()];
@@ -525,6 +552,9 @@
     $('slotSon').textContent = tamSayi(S.son);
     $('slotEksi').disabled = S.donuyor || bonusta || S.bi === 0;
     $('slotArti').disabled = S.donuyor || bonusta || BAHIS[S.bi + 1] === undefined || BAHIS[S.bi + 1] > ust;
+    $('slotMin').disabled = S.donuyor || bonusta || S.bi === 0;
+    $('slotMaks').disabled = S.donuyor || bonusta || S.bi === maksIndeks();
+    $('slotDouble').disabled = !(S.son > 0 && S.dblHak && !S.donuyor && !S.oto && !bonusta);
     $('slotCevir').disabled = S.donuyor && !S.oto;
     $('slotCevir').textContent = S.oto ? 'DUR · ' + S.oto : S.durum.bedava ? 'BEDAVA ÇEVİR' : S.durum.tut ? 'TEKRAR ÇEVİR' : 'ÇEVİR';
     $('slotOto').disabled = S.donuyor || !!S.oto || bonusta;
@@ -600,7 +630,7 @@
     if (S.durum.secim) { secimAc(); return false; }
     const b = BAHIS[S.bi], bonusta = !!(S.durum.bedava || S.durum.tut);
     if (!bonusta && v.cuzdan < b) { tost('Bu bahis için fasulyen yetmiyor'); S.oto = 0; slotUst(); return false; }
-    S.donuyor = true;
+    S.donuyor = true; S.dblHak = false;
     if (!bonusta) { v.cuzdan -= b; if (!fhCal('kredi', .5)) cal('fis'); }
     kaydet(); ustGuncelle();
     kazancYaz(0); $('slotCizgi').innerHTML = ''; if (S.uc3 && R3) R3.temizle();
@@ -617,7 +647,7 @@
     const I = ist(); I.sc++;
     if (kaz > 0) {
       v.cuzdan += kaz; I.sk++; if (kaz > I.se) I.se = kaz;
-      const kat = kaz / b, az = !bonusta && kaz < b; kazancYaz(kaz, kat, az); S.son = kaz;
+      const kat = kaz / b, az = !bonusta && kaz < b; kazancYaz(kaz, kat, az); S.son = kaz; S.dblHak = !az && !bonusta;
       // bahsin altındaki dönüş kutlanmaz (kazanç gibi gösterilmez)
       if (az) cal('fis', 0, .3); else { cal('topla', 0, .6); if (kat >= 20) { if (!fhCal('buyuk', .8, .1)) cal('kh_buyuk', 120, .9); } else if (kat >= 5) fhCal('orta', .55, .1); tepeIsik(kat >= 20 ? 'buyuk' : kat >= 5 ? 'orta' : 'yan'); }
       if (kat >= 20) { parti((kat >= 50 ? 'Muhteşem kazanç! +' : 'Büyük kazanç! +') + kisa(kaz)); havaiFisek(kat >= 50 ? 5200 : 3600); } if (kat >= 10) ligPuan(5);
@@ -719,6 +749,10 @@
     $('salonLobi').onclick = () => goster('ekranAna');
     $('slotLobi').onclick = () => { if (S.oto) { S.oto = 0; slotUst(); } if (S.donuyor) { tost('Çevirme bitince salona dönebilirsin'); return; } slotSalonAc(); };
     const bahisKaydet = () => { durumSakla(); cal('pas', 0, .4); slotUst(); };
+    $('slotMin').onclick = () => { S.bi = 0; bahisKaydet(); };
+    $('slotMaks').onclick = () => { S.bi = maksIndeks(); bahisKaydet(); };
+    $('slotDouble').onclick = () => dblAc();
+    $('dblKirmizi').onclick = () => dblTahmin('k'); $('dblSiyah').onclick = () => dblTahmin('s'); $('dblAl').onclick = () => dblAl();
     $('slotEksi').onclick = () => { if (S.bi > 0) S.bi--; bahisKaydet(); };
     $('slotArti').onclick = () => { if (BAHIS[S.bi + 1] && BAHIS[S.bi + 1] <= BAHIS_UST[seviyeSinir()]) S.bi++; else tost('Daha yüksek bahis için seviye atla'); bahisKaydet(); };
     $('slotCevir').onclick = () => { if (S.oto) { S.oto = 0; slotUst(); return; } slotCevir(); };

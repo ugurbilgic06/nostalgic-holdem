@@ -1012,7 +1012,7 @@ body.slotta .bar,body.rulette .bar{display:none}
 .kh .bjBaslik{font-family:'Playfair Display',serif}
 /* 1.36: tüm kumarhane üst çubuklarında başlık tam ortada */
 .bjUst{position:relative}.bjUst>.bjBaslik{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;max-width:48%;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bjUst>.bjBaslik~*:not(.bjBaslik){margin-left:auto}.bjUst>.bjBaslik~*~*{margin-left:0}
-#slotAd{font-size:clamp(12px,3.8vw,22px);letter-spacing:1px;max-width:54%}
+#slotAd{font-size:clamp(12px,3.8vw,22px);letter-spacing:1px}
 /* 1.37: döndürme düğmesi ortadaki başlığın üstüne binmesin, üst çubuğun altında belirsin */
 .bjUst>.donBtn{position:absolute;top:100%;right:10px;margin:4px 0 0!important;z-index:7}
 .khNot{margin:0;padding:0 8px 6px;text-align:center;font:500 10px 'Manrope',sans-serif;color:#b9b09aaa;letter-spacing:.4px}
@@ -1385,7 +1385,7 @@ input[type=text],input[type=tel],input:not([type]),.yaz input{background:#071a14
 .ortamBtn .ik{width:20px;height:20px}.ortamBtn.kapali{opacity:.45}.ortamBtn.kapali:after{content:"";position:absolute;width:22px;height:2px;background:#e85a4a;transform:rotate(-40deg)}.ortamBtn{position:relative}
 .makineOrtam{position:absolute!important;left:12px;top:-15px;width:30px;height:30px;z-index:3;margin:0}.makineOrtam .ik{width:17px;height:17px}
 #ekranSlotSalon{position:relative}.salonOrtam{position:absolute!important;right:14px;top:84px;width:30px;height:30px;z-index:3;margin:0}.salonOrtam .ik{width:17px;height:17px}
-#ekranRulet{position:relative}.rlOrtam{position:absolute!important;right:56px;top:80px;width:30px;height:30px;z-index:60;margin:0}.rlOrtam .ik{width:17px;height:17px}
+.kh .bjUst>.bjBaslik,.kh .bjUst>#slotAd{max-width:34%;white-space:normal!important;line-height:1.05;font-size:clamp(12px,3.7vw,19px)!important;overflow:visible;text-overflow:clip}
 .havaiFisek{position:fixed;inset:0;pointer-events:none;z-index:80}
 /* 1.45 yatay 9'lu masa: koltuklar daha büyük ve masaya yakın, üst koltuklar başlık düğmelerinin altında */
 @media (orientation:landscape){
@@ -1396,7 +1396,30 @@ input[type=text],input[type=tel],input:not([type]),.yaz input{background:#071a14
  body.masada .masa.aktif #olay{visibility:hidden}
  body.masada .orta .olay{order:3;margin:4px 0 0}
  body.masada.m9 .orta{top:33%}
+ body.masada.m9 .hamleler{width:min(240px,26vw)!important}
 }
+/* 1.47 gerçek makine tuş takımı: ışıklı plastik düğmeler, MİN/MAKS bahis, DOUBLE (kırmızı-siyah tahmin) */
+.slotAlt .tus{position:relative;border-radius:10px!important;border:2px solid #0008!important;color:#fff!important;font-weight:800!important;letter-spacing:.5px!important;text-shadow:0 1px 2px #0009!important;
+ background:radial-gradient(120% 90% at 50% 0%,#fff6 0,#fff0 45%),linear-gradient(180deg,var(--t1,#55606a),var(--t2,#2a3138))!important;box-shadow:inset 0 0 0 1px #ffffff40,inset 0 -6px 12px #0006,0 0 12px var(--glow,#0000),0 3px 0 #000a!important;line-height:1.05}
+.slotAlt .tus small{display:block;font-size:9.5px;font-weight:700;opacity:.9;letter-spacing:.8px}
+.slotAlt .tus:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 0 0 1px #ffffff40,inset 0 -3px 8px #0006,0 0 18px var(--glow,#0000),0 1px 0 #000a!important}
+.slotAlt .tus:disabled{filter:saturate(.25) brightness(.6);box-shadow:inset 0 -6px 12px #0006,0 3px 0 #000a!important}
+.tGri{--t1:#4a5560;--t2:#1f262c}.tMavi{--t1:#3f8dff;--t2:#1240a0;--glow:#3f8dff66}.tKirmizi{--t1:#ff4b3e;--t2:#9c1208;--glow:#ff4b3e66}
+.tSari{--t1:#ffd24a;--t2:#c07a00;--glow:#ffc83f77}.tSari{color:#2a1700!important;text-shadow:0 1px 0 #fff6!important}.tYesil{--t1:#5fe06b;--t2:#138a2a;--glow:#4fe06b77}.tSiyah{--t1:#4a4a4a;--t2:#0d0d0d;--glow:#ffffff22}
+.slotBahis .tus{width:auto!important;min-width:44px;font-size:22px!important;padding:0 8px!important}
+.slotBahis #slotMin,.slotBahis #slotMaks{font-size:13px!important;min-width:58px;padding:0 6px!important}
+.slotAlt .slotCevir.tus{font-size:22px!important}
+#slotDouble:not(:disabled){animation:dblYan 1s ease-in-out infinite alternate}@keyframes dblYan{from{box-shadow:inset 0 0 0 1px #ffffff40,inset 0 -6px 12px #0006,0 0 6px #ffc83f55,0 3px 0 #000a}to{box-shadow:inset 0 0 0 1px #ffffff60,inset 0 -6px 12px #0006,0 0 22px #ffc83fcc,0 3px 0 #000a}}
+.dblPanel{position:fixed;inset:0;z-index:70;background:radial-gradient(#000a,#000e);display:flex;align-items:center;justify-content:center;padding:16px}
+.dblKutu{width:min(340px,92vw);background:linear-gradient(#2a0d0d,#0c0303);border:2px solid #e3c97f;border-radius:18px;padding:16px;text-align:center;color:#f3eee2;box-shadow:0 20px 50px #000c}
+.dblBaslik{display:block;font:900 30px 'Playfair Display',serif;color:#ffd24a;letter-spacing:2px;text-shadow:0 0 16px #ffc83f88}
+#dblYazi{margin:6px 0 10px;font-size:15px}#dblYazi b{color:#ffd24a;font-size:20px}
+.dblKart{width:104px;height:146px;margin:0 auto 10px;border-radius:10px;background:repeating-linear-gradient(45deg,#7a0d12 0 8px,#5a080c 8px 16px);border:3px solid #f3eee2;box-shadow:0 8px 20px #000a;display:flex;align-items:center;justify-content:center;font:800 44px Georgia,serif}
+.dblKart.acik{background:#fffdf6;color:#111}.dblKart.acik.kir{color:#d0141c}.dblKart.cevir{animation:dblCevir .5s}@keyframes dblCevir{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.dblGecmis{min-height:22px;display:flex;justify-content:center;gap:4px;margin-bottom:8px}.dblGecmis i{width:14px;height:20px;border-radius:3px;border:1px solid #fff8}.dblGecmis i.k{background:#d0141c}.dblGecmis i.s{background:#111}
+.dblDug{display:flex;gap:10px;margin-bottom:10px}.dblDug .tus{flex:1;min-height:52px;font-size:18px!important}.dblKutu .tus{position:relative;border-radius:10px!important;border:2px solid #0008!important;color:#fff!important;font-weight:800!important;background:radial-gradient(120% 90% at 50% 0%,#fff6 0,#fff0 45%),linear-gradient(180deg,var(--t1),var(--t2))!important;box-shadow:inset 0 -6px 12px #0006,0 0 12px var(--glow),0 3px 0 #000a!important}
+.dblKutu .tus:disabled{filter:saturate(.3) brightness(.6)}
+@media (orientation:landscape) and (max-height:620px){#ekranSlot>.slotAlt{padding-top:48px!important}#ekranSlot .slotAlt .slotCevir{min-height:50px!important}#ekranSlot .slotAlt .bjSatir .tus{min-height:36px}.slotBahis{flex-wrap:wrap;gap:6px!important}.slotBahis #slotMin,.slotBahis #slotMaks{order:2;flex:1;min-height:34px!important;font-size:12px!important}.slotBahis #slotMin small,.slotBahis #slotMaks small{display:inline;margin-left:4px}.slotBahis .slotBahisYazi{flex:1}.slotAlt .tus small{font-size:8px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ikAltin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6edd3"/><stop offset=".35" stop-color="#d9bf7f"/><stop offset=".7" stop-color="#b47a1c"/><stop offset="1" stop-color="#e8b545"/></linearGradient><linearGradient id="ikKirmizi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b5b"/><stop offset="1" stop-color="#a1120d"/></linearGradient></defs><symbol id="i-magaza" viewBox="0 0 24 24"><path d="M5 8.5h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8Z" class="i-d"/><path d="M8.6 8.5V6.6a3.4 3.4 0 0 1 6.8 0v1.9" class="i-c"/><circle cx="9" cy="11.6" r="1" class="i-n"/><circle cx="15" cy="11.6" r="1" class="i-n"/></symbol><symbol id="i-hediye" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="1.2" class="i-d"/><rect x="3" y="7.5" width="18" height="4" rx="1" class="i-d"/><rect x="10.8" y="7.5" width="2.4" height="13.5" class="i-r"/><path d="M12 7.6C10 3.4 5.6 4 7.4 7.4ZM12 7.6c2-4.2 6.4-3.6 4.6-.2Z" class="i-r"/></symbol><symbol id="i-sira" viewBox="0 0 24 24"><rect x="2.5" y="12.5" width="6" height="8.5" rx=".8" class="i-d"/><rect x="9" y="8" width="6" height="13" rx=".8" class="i-d"/><rect x="15.5" y="15" width="6" height="6" rx=".8" class="i-d"/><path d="M12 1.8l1.1 2.3 2.5.3-1.8 1.7.5 2.5L12 7.4 9.7 8.6l.5-2.5-1.8-1.7 2.5-.3Z" class="i-d"/></symbol><symbol id="i-basarim" viewBox="0 0 24 24"><path d="M7.5 2h3l1.5 5 1.5-5h3l-3 7.5h-3Z" class="i-r"/><circle cx="12" cy="15" r="6.5" class="i-d"/><path d="M12 11.2l1.1 2.2 2.4.3-1.8 1.7.5 2.4L12 16.7l-2.2 1.1.5-2.4-1.8-1.7 2.4-.3Z" class="i-n"/></symbol><symbol id="i-kural" viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1 9 .8v14.2c-3-1.8-6-2-9-.8Z" class="i-d"/><path d="M21 5.5c-3-1.2-6-1-9 .8v14.2c3-1.8 6-2 9-.8Z" class="i-d"/><path d="M5.5 9.4c1.6-.5 3.2-.4 4.6.3M5.5 12.6c1.6-.5 3.2-.4 4.6.3M18.5 9.4c-1.6-.5-3.2-.4-4.6.3M18.5 12.6c-1.6-.5-3.2-.4-4.6.3" class="i-c2"/></symbol><symbol id="i-ayar" viewBox="0 0 24 24"><path d="M12 2.5l1.6 2.3 2.7-.7.6 2.7 2.6 1-.9 2.6 1.8 2.1-2.1 1.8.4 2.7-2.7.5-1 2.6-2.5-1.1L12 21.5l-1.5-2.3-2.5 1.1-1-2.6-2.7-.5.4-2.7-2.1-1.8L4.4 10.6l-.9-2.6 2.6-1 .6-2.7 2.7.7Z" class="i-d"/><circle cx="12" cy="12" r="3.4" class="i-n"/></symbol><symbol id="i-ses" viewBox="0 0 24 24"><path d="M3 9.2h4.2L12.5 5v14l-5.3-4.2H3Z" class="i-d"/><path d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" class="i-c"/></symbol><symbol id="i-sessiz" viewBox="0 0 24 24"><path d="M3 9.2h4.2L12.5 5v14l-5.3-4.2H3Z" class="i-d"/><path d="M15.6 9.2l5 5.6M20.6 9.2l-5 5.6" class="i-c"/></symbol><symbol id="i-goz" viewBox="0 0 24 24"><path d="M1.8 12C4.3 7.4 8 5.3 12 5.3s7.7 2.1 10.2 6.7C19.7 16.6 16 18.7 12 18.7S4.3 16.6 1.8 12Z" class="i-d"/><circle cx="12" cy="12" r="3.6" class="i-n"/><circle cx="13.2" cy="10.8" r="1.1" fill="#fff"/></symbol><symbol id="i-kilit" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2" class="i-d"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9" class="i-c"/><circle cx="12" cy="15.4" r="1.6" class="i-n"/></symbol><symbol id="i-acik" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2" class="i-d"/><path d="M8 10.5V7.6a4 4 0 0 1 7.6-1.7" class="i-c"/><circle cx="12" cy="15.4" r="1.6" class="i-n"/></symbol><symbol id="i-kalem" viewBox="0 0 24 24"><path d="M4 20l1-4.6L16.2 4.2a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.6 19Z" class="i-d"/><path d="M14.5 6l3.5 3.5" class="i-c2"/></symbol><symbol id="i-kart" viewBox="0 0 24 24"><rect x="3" y="4.5" width="11" height="15" rx="1.6" class="i-d" transform="rotate(-12 8.5 12)"/><rect x="10" y="4" width="11" height="15" rx="1.6" class="i-d" transform="rotate(10 15.5 11.5)"/><path d="M15.6 8.6c-1.6 1.8-3.4 2.6-3.4 4.3a1.7 1.7 0 0 0 3 1.1l-.6 2h2l-.6-2a1.7 1.7 0 0 0 3-1.1c0-1.7-1.8-2.5-3.4-4.3Z" class="i-n" transform="rotate(10 15.5 11.5)"/></symbol><symbol id="i-arti" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" class="i-d"/><path d="M12 7.5v9M7.5 12h9" class="i-c2"/></symbol><symbol id="i-kisi" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" class="i-d"/><path d="M3.6 21a8.4 8.4 0 0 1 16.8 0Z" class="i-d"/></symbol></svg>
 <div id="perde"><div class="kanat sol"></div><div class="kanat sag"></div><div class="ust"></div><div class="isik"></div>
@@ -1582,15 +1605,17 @@ input[type=text],input[type=tel],input:not([type]),.yaz input{background:#071a14
  <div class="secimPanel" id="secimPanel" hidden><div class="secimKutu"><h3>HAZİNE BONUSU</h3><p id="secimYazi"></p><div class="secimIzgara" id="secimIzgara"></div></div></div>
  </div>
  <div class="bjAlt slotAlt">
-  <div class="slotBahis"><button class="b gri" id="slotEksi" aria-label="Bahsi azalt">−</button><div class="slotBahisYazi"><small>TOPLAM BAHİS</small><b id="slotToplam">10</b><em id="slotBahisAlt"></em></div><button class="b gri" id="slotArti" aria-label="Bahsi artır">+</button></div>
-  <div class="bjSatir"><button class="b gri" id="slotTablo">Bilgi</button><button class="b gri" id="slotOto">Oto ×10</button><button class="b yesil slotCevir" id="slotCevir">ÇEVİR</button></div>
+  <div class="slotBahis"><button class="b tus tMavi" id="slotMin">MİN<small>BAHİS</small></button><button class="b tus tGri" id="slotEksi" aria-label="Bahsi azalt">−</button><div class="slotBahisYazi"><small>TOPLAM BAHİS</small><b id="slotToplam">10</b><em id="slotBahisAlt"></em></div><button class="b tus tGri" id="slotArti" aria-label="Bahsi artır">+</button><button class="b tus tKirmizi" id="slotMaks">MAKS<small>BAHİS</small></button></div>
+  <div class="bjSatir"><button class="b tus tGri" id="slotTablo">Bilgi</button><button class="b tus tGri" id="slotOto">Oto ×10</button><button class="b tus tSari" id="slotDouble" disabled>DOUBLE<small>×2</small></button><button class="b tus tYesil slotCevir" id="slotCevir">ÇEVİR</button></div>
+  <div class="dblPanel" id="dblPanel" hidden><div class="dblKutu"><b class="dblBaslik">DOUBLE</b><p id="dblYazi"></p><div class="dblKart" id="dblKart"></div><div class="dblGecmis" id="dblGecmis"></div>
+   <div class="dblDug"><button class="b tus tKirmizi" id="dblKirmizi">KIRMIZI</button><button class="b tus tSiyah" id="dblSiyah">SİYAH</button></div><button class="b tus tYesil tam" id="dblAl">AL</button></div></div>
  </div>
  <p class="khNot">Yalnızca eğlence içindir · fasulye paraya ya da ödüle çevrilemez</p>
 </section>
 
 <section id="ekranRulet" class="bj kh rl" hidden>
  <div class="bjUst"><button class="b gri" id="rlLobi">‹ Lobi</button><b class="bjBaslik">RULET</b><button class="donBtn" data-don aria-label="Ekranı döndür" title="Ekranı döndür"><svg viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="15" rx="2" transform="rotate(-35 12 10.5)"/><path d="M3.5 13.5a8.5 8.5 0 0 0 6 6.6l-1.2-2.4M20.5 10.5a8.5 8.5 0 0 0-6-6.6l1.2 2.4"/></svg></button>
-  <div class="bjBakiye"><small>CÜZDAN</small><b id="rlCuzdan">0</b><em>Masada <span id="rlMasada">0</span></em></div></div><button class="ortamBtn rlOrtam" aria-label="Kumarhane sesi" title="Kumarhane sesi"><svg class="ik"><use href="#i-ses"/></svg></button>
+  <div class="bjBakiye"><small>CÜZDAN</small><b id="rlCuzdan">0</b><em>Masada <span id="rlMasada">0</span></em></div></div>
  <div class="rlSahne">
   <div class="rlCarkAlan"><div class="rlCarkIc"><div class="rlCark" id="rlCark"></div><div class="rlDurumY" id="rlDurumY"></div><div class="rlGecmis" id="rlGecmis"></div><div class="rlSonuc" id="rlSonuc"></div></div></div>
   <div class="rlMasaAlan"><div class="rlOyuncular" id="rlOyuncular"></div>
@@ -1807,7 +1832,7 @@ function istek(yol,veri,get){if(masaSifre&&!evSahibi&&veri&&(yol==='/api/durum'|
   .then(r=>{if(!r.ok)throw new Error('ağ '+r.status);return r.json()})}
 // ---- cüzdan / üst çubuk ----
 function toplamFis(){return v.cuzdan+(v.oturum&&!v.oturum.ark?v.oturum.yigin:0)+(typeof BJ!=='undefined'&&BJ.oda?BJ.yigin:0)}
-const AYARLAR=[['ses','Tüm sesler','Kapatırsan oyun tamamen sessiz olur'],['kart','Kart sesleri','Dağıtım ve kart açılışı'],['fis','Fasulye sesleri','Bahis ve pot toplama'],['alkis','Alkış','Büyük pot kazanınca'],['kazan','Kazanma melodisi','El ve seviye kazanınca'],['sira','Sıra uyarısı','Sıra sana gelince zil'],['efekt','Diğer efektler','Pas, kayıp'],['ortam','Kumarhane ortam sesi','Slot salonunda ve rulette kısık arka plan sesi']];
+const AYARLAR=[['ses','Tüm sesler','Kapatırsan oyun tamamen sessiz olur'],['kart','Kart sesleri','Dağıtım ve kart açılışı'],['fis','Fasulye sesleri','Bahis ve pot toplama'],['alkis','Alkış','Büyük pot kazanınca'],['kazan','Kazanma melodisi','El ve seviye kazanınca'],['sira','Sıra uyarısı','Sıra sana gelince zil'],['efekt','Diğer efektler','Pas, kayıp'],['ortam','Kumarhane ortam sesi','Slot salonunda makinelerin kısık arka plan sesi']];
 function ayarAc(){const L=$('ayarListe');L.innerHTML='';v.sesAyar=v.sesAyar||{};AYARLAR.forEach(([k,ad,acik])=>{const on=k==='ses'?v.ses:v.sesAyar[k]!==false,b=document.createElement('button');b.className='ayarSatir'+(on?' acik':'');
  b.innerHTML='<span><b>'+ad+'</b><small>'+acik+'</small></span><i class="anahtar"><i></i></i>';b.onclick=()=>{if(k==='ses')v.ses=!v.ses;else v.sesAyar[k]=v.sesAyar[k]===false;kaydet();ustGuncelle();ayarAc();if(k!=='ses'||v.ses)cal(k==='alkis'?'alkis':k==='kart'?'kart':'fis',0,.6)};L.appendChild(b)});ayarEkCiz();$('ayarModal').hidden=false}
 function ayarEkCiz(){const E=$('ayarEk');E.innerHTML='';const satir=(ad,acik,sag,fn)=>{const b=document.createElement('button');b.className='ayarSatir';b.innerHTML='<span><b>'+ad+'</b><small>'+acik+'</small></span>'+sag;b.onclick=fn;E.appendChild(b);return b};
@@ -2031,7 +2056,7 @@ $('kalkBtn').onclick=()=>{if(izle&&!tok){izleBitir();return}const t=st&&st.tur;l
 const DIKEY={k:[[50,90],[15,70],[15,31],[50,9],[85,31],[85,70]],b:[[50,74],[31,61],[30,45],[66,22],[70,45],[69,61]],r:[50,27],p:[50,40]},
  YATAY={k:[[50,82],[13,72],[11,38],[33,19],[67,19],[89,40]],b:[[61,64],[25,63],[23,47],[37,36],[63,36],[77,50]],r:[50,9],p:[50,38]},
  DIKEY9={k:[[50,91],[17,83],[11,63],[12,35],[31,10],[69,10],[88,35],[89,63],[83,83]],b:[[50,67.5],[33,72],[36,61.5],[27,45],[34,24],[66,24],[73,45],[64,61.5],[67,72]],d:[[66,87],[33,88],[26,69],[27,40],[17,17],[83,17],[73,40],[74,69],[67,88]],r:[50,27],p:[50,41]},
- YATAY9={k:[[50,84],[34,84],[13,61],[13,33],[30,25],[70,25],[87,31],[87,60],[63,84]],b:[[57,66],[37,67],[25,57],[25,43],[37,40],[63,40],[75,43],[75,56],[61,67]],r:[50,9],p:[50,42]};
+ YATAY9={k:[[50,84],[33,80],[12,60],[12,31],[35,27],[65,27],[88,31],[88,59],[66,80]],b:[[56,67],[38,65],[24,56],[25,41],[39,42],[61,42],[75,41],[76,55],[61,65]],r:[50,9],p:[50,42]};
 // 2, 3 ve 5 kişilik masalar 6'lı düzenin simetrik alt kümesini kullanır (saat yönü sırası korunur)
 const ALT_DUZEN={2:{d:[0,3],y:[0,4]},3:{d:[0,2,4],y:[0,3,4]},5:{d:[0,1,2,4,5],y:[0,2,3,4,5]}};
 // 1.28: koltuk masanın görünür alanından taşarsa (alt eylem çubuğu, üst başlık, kenarlar) içeri kaydır
@@ -2286,7 +2311,7 @@ kozUygula();gorevKartCiz();ligKartCiz();
 // ---- Android geri tuşu ----
 // 1.38: Android geri tuşu — en üstteki katmandan başlayarak tek tek geri gider
 let geriCikis=0;
-window.vardanBack=()=>{const ac=id=>{const e=$(id);return !!(e&&!e.hidden)},gizle=id=>{$(id).hidden=true;return true};
+window.vardanBack=()=>{const ac=id=>{const e=$(id);return !!(e&&!e.hidden)},gizle=id=>{$(id).hidden=true;return true};if(window.__dblGeri&&window.__dblGeri())return true;
  // 1) açılır küçük paneller
  const fk=$('fotoKaynak');if(fk){fk.remove();return true}
  const kp=document.querySelector('.krPanel');if(kp){kp.remove();return true}
