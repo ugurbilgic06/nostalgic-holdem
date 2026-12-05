@@ -304,6 +304,45 @@
     });
     return e;
   }
+  // 1.43: gerçek makinelerdeki gibi eşleşme sesi — her kazanan çizgi için yükselen "dıt dıt dıt", kazanç sayacı tıkırtısı
+  const DIT_NOTA = [1046.5, 1174.7, 1318.5, 1568, 1760, 2093, 2349.3, 2637];
+  function dit(f, t0, sure, vol, tip) {
+    if (!v.ses || (v.sesAyar || {}).kazan === false) return;
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume();
+      const t = ac.currentTime + (t0 || 0), d = sure || .07, o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
+      o.type = tip || 'square'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 2;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || .07, t + .005); g.gain.setValueAtTime(vol || .07, t + d * .6); g.gain.exponentialRampToValueAtTime(.0008, t + d);
+      o.connect(g); o2.connect(g); g.connect(ac.destination); o.start(t); o2.start(t); o.stop(t + d + .02); o2.stop(t + d + .02);
+    } catch (e) {}
+  }
+  // gerçek makinelerdeki "paytone": kredi sayılırken her adımda metalik zil (din) ve aralarda para şıngırtısı (çin) — kepçeye düşen jetonun taklidi
+  function zil(f, t0, vol) {
+    if (!v.ses || (v.sesAyar || {}).kazan === false) return;
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const t = ac.currentTime + (t0 || 0), g0 = ac.createGain(); g0.gain.value = vol || .09; g0.connect(ac.destination);
+      [[1, 1, .55], [2.76, .45, .28], [5.4, .22, .16], [8.93, .1, .09]].forEach(([m, a, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f * m;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + .002); g.gain.exponentialRampToValueAtTime(.0005, t + d); o.connect(g); g.connect(g0); o.start(t); o.stop(t + d + .02); });
+    } catch (e) {}
+  }
+  function cin(t0, vol) {
+    if (!v.ses || (v.sesAyar || {}).kazan === false) return;
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const t = ac.currentTime + (t0 || 0), g0 = ac.createGain(); g0.gain.value = vol || .05; g0.connect(ac.destination);
+      [4870, 6930, 9120].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f * (.97 + Math.random() * .06);
+        g.gain.setValueAtTime(.7 / (i + 1), t); g.gain.exponentialRampToValueAtTime(.0005, t + .09 + Math.random() * .05); o.connect(g); g.connect(g0); o.start(t); o.stop(t + .16); });
+    } catch (e) {}
+  }
+  // makaralar dönerken "gulu gulu gli gli": hızlı, iki tonlu elektronik dönüş melodisi; her makara durunca yükselen "din"
+  const DUR_NOTA = [1046.5, 1174.7, 1318.5, 1568, 1760, 2093, 2349.3];
+  const DONME = [784, 988, 1175, 988, 880, 1047, 1319, 1047];
+  function donmeSesi() {
+    let dur = false, i = 0;
+    const tik = () => { if (dur) return; dit(DONME[i % DONME.length] * (i % 16 < 8 ? 1 : 1.122), 0, .045, .03, 'triangle'); i++; setTimeout(tik, 58); };
+    tik(); return () => { dur = true; };
+  }
+  function eslesmeSesi(adim) {
+    const n = Math.min(adim.kaz.length, 8);
+    for (let i = 0; i < n; i++) { const b = i * .32, k0 = i % 4;
+      zil(DIT_NOTA[k0], b, .1); zil(DIT_NOTA[k0 + 2], b + .09, .1); zil(DIT_NOTA[k0 + 4], b + .18, .12); }
+  }
   function kazancGoster(adim) {
     const m = S.m, I = $('slotIzgara');
     I.querySelectorAll('.hucre.kaz').forEach(x => x.classList.remove('kaz'));
@@ -329,12 +368,17 @@
     E.querySelector('i').style.width = Math.min(100, x.n / SANS_HEDEF * 100) + '%';
     E.querySelector('span').textContent = T('Şans çubuğu') + ' ' + x.n + ' / ' + SANS_HEDEF + (x.d ? ' · ' + tamSayi(Math.floor(x.d)) : '');
   }
+  let sayacNo = 0;
   function kazancYaz(d, kat, az) {
     const K = $('slotKazan');
-    if (!d) { K.className = 'slotKazan'; K.textContent = ''; return; }
+    if (!d) { sayacNo++; K.className = 'slotKazan'; K.textContent = ''; return; }
     if (az) { K.className = 'slotKazan acik az'; K.textContent = T('Geri dönen') + ' ' + tamSayi(d); return; }
     K.className = 'slotKazan acik' + (kat >= 20 ? ' buyuk' : '');
-    K.innerHTML = (kat >= 50 ? 'MUHTEŞEM KAZANÇ<br>' : kat >= 20 ? 'BÜYÜK KAZANÇ<br>' : '') + '+' + tamSayi(d);
+    const bas = (kat >= 50 ? 'MUHTEŞEM KAZANÇ<br>' : kat >= 20 ? 'BÜYÜK KAZANÇ<br>' : '') + '+';
+    const sure = kat >= 20 ? 3600 : kat >= 5 ? 2000 : 900, t0 = performance.now(), my = ++sayacNo; let sonTik = 0, tikN = 0;
+    const adim = t => { if (my !== sayacNo) return; const p = Math.min(1, (t - t0) / sure); K.innerHTML = bas + tamSayi(Math.floor(d * (1 - Math.pow(1 - p, 2))));
+      if (p < 1) { if (t - sonTik > 70) { sonTik = t; tikN++; zil(1318.5, 0, kat >= 20 ? .11 : .08); if (tikN % 2 === 0) cin(.02, .05); } requestAnimationFrame(adim); } else K.innerHTML = bas + tamSayi(d); };
+    requestAnimationFrame(adim);
   }
   async function dusAnim(onceki, adim) {
     // kazanan hücreler söner, kalanlar kayar, yeniler üstten düşer
@@ -398,9 +442,11 @@
         const kol = adim.iz[c], ek = ekHarita(adim, c, kol);
         if (adim.tip === 'tekrar' && kilit.has(c)) { sutunCiz(c, kol, ek); continue; }
         if (i === 0 && S.tutulanCiz && S.tutulanCiz[c]) { sutunCiz(c, kol, ek); continue; }
-        sozler.push(sutunDondur(c, kol, (S.hizli ? 450 : 750) + c * (S.hizli ? 120 : 220), ek));
+        const sira = sozler.length;
+        sozler.push(sutunDondur(c, kol, (S.hizli ? 450 : 750) + c * (S.hizli ? 120 : 220), ek).then(x => { zil(DUR_NOTA[sira % DUR_NOTA.length], 0, .085); return x; }));
       }
-      await Promise.all(sozler);
+      const sesKes = sozler.length ? donmeSesi() : null;
+      await Promise.all(sozler); if (sesKes) sesKes();
       if (adim.genis && adim.genis.length) {
         adim.genis.forEach(c => $('slotIzgara').children[c].classList.add('genis'));
         cal('kazan', 0, .5); await bekle(500);
@@ -431,7 +477,7 @@
       $('slotIzgara').querySelectorAll('.hucre[data-s="' + m.para + '"]').forEach(x => x.classList.add('kaz'));
       cal('fis'); await bekle(450);
     }
-    if (adim.kaz && adim.kaz.length) { kazancGoster(adim); await bekle(S.hizli ? 500 : 800); }
+    if (adim.kaz && adim.kaz.length) { kazancGoster(adim); if (!adim.kaz.every(x => x.sc)) eslesmeSesi(adim); await bekle(S.hizli ? 500 : Math.max(800, Math.min(adim.kaz.length, 8) * 320 + 200)); }
   }
   function yapiskanCiz() {
     const y = S.durum.yapiskan || {}, I = $('slotIzgara');
@@ -542,7 +588,7 @@
       v.cuzdan += kaz; I.sk++; if (kaz > I.se) I.se = kaz;
       const kat = kaz / b, az = !bonusta && kaz < b; kazancYaz(kaz, kat, az); S.son = kaz;
       // bahsin altındaki dönüş kutlanmaz (kazanç gibi gösterilmez)
-      if (az) cal('fis', 0, .3); else { cal('topla', 0, .6); cal(kat >= 20 ? 'kh_buyuk' : kat >= 5 ? 'kh_orta' : 'kh_kucuk', 120, kat >= 20 ? 1 : .75); tepeIsik(kat >= 20 ? 'buyuk' : kat >= 5 ? 'orta' : 'yan'); }
+      if (az) cal('fis', 0, .3); else { cal('topla', 0, .6); if (kat >= 20) cal('kh_buyuk', 120, .9); tepeIsik(kat >= 20 ? 'buyuk' : kat >= 5 ? 'orta' : 'yan'); }
       if (kat >= 20) { parti((kat >= 50 ? 'Muhteşem kazanç! +' : 'Büyük kazanç! +') + kisa(kaz)); havaiFisek(kat >= 50 ? 5200 : 3600); } if (kat >= 10) ligPuan(5);
     } else if (!r.adimlar.some(a => a.tip === 'tut')) cal('pas', 0, .35);
     if (!bonusta) xpEkle(1);
