@@ -1,18 +1,31 @@
 /* Nostalgic Texas Hold'em — 1.34: kurucu modu, arkadaşını getir, VIP abonelik.
  * Kurucu modu: uygulamada yalnızca kodun SHA-256 özeti durur; kod kurucuya ayrıca verilir.
- * Arkadaşını getir: yeni oyuncu davet kodunu girince 5.000; davet eden, arkadaşıyla aynı arkadaş masasına
- *   oturduğunda 10.000 fasulye alır (en çok 10 arkadaş). Fasulye paraya çevrilmez.
+ * Arkadaşını getir: yeni oyuncu davet kodunu girince 250.000; davet eden, arkadaşıyla aynı arkadaş masasına
+ *   oturduğunda 500.000 fasulye alır (en çok 10 arkadaş). Fasulye paraya çevrilmez.
  * VIP abonelik: 6 ya da 12 aylık; her ay fasulye ve reklamsız oyun. Ödeme Play Store yayınında açılır. */
 (function () {
   'use strict';
   const KURUCU_OZET = 'ef6b6d3b825e0cbd82fde7fe802a4ceb786d367d18ce1a6e28b06f4e1107fc77';
-  const DAVET_YENI = 5000, DAVET_ODUL = 10000, DAVET_EN = 10, DAVET_GUN = 14;
+  const DAVET_YENI = 250000, DAVET_ODUL = 500000, DAVET_EN = 10, DAVET_GUN = 14;
   const AY = 30 * 864e5;
   const PLAN = {
-    p6: {ay: 6, aylik: 250000, ad: '6 aylık VIP'},
-    p12: {ay: 12, aylik: 400000, ad: '12 aylık VIP'}
+    // 1.40: Pokerist 6 aylık VIP 19,99$ → biz 18,99$; ayda 40M (aynı fiyatlı 19,99$ paketin 150M'sine karşı 6 ayda 240M).
+    // 12 aylık daha avantajlı: 32,99$, ayda 45M (toplam 540M; 39,99$ paket 500M). İkisinde de reklamsız ve günlük hediye ×2.
+    p6: {ay: 6, aylik: 40000000, ad: '6 aylık VIP', urun: 'vip_6ay', usd: 18.99},
+    p12: {ay: 12, aylik: 45000000, ad: '12 aylık VIP', urun: 'vip_12ay', usd: 32.99}
   };
   const HARF = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  // 1.40: fasulye satış paketleri — en çok kazanan sosyal pokerin (WSOP) fiyat basamakları, her pakette biraz daha fazla fasulye.
+  // SATIŞ KAPALI: Play Billing ve yasal kontrol bitmeden yalnızca kurucu önizler.
+  const PAKET = [
+    {f: 1.99, n: 2e6}, {f: 2.99, n: 3.5e6, ref: 'WSOP 3,15M'}, {f: 4.99, n: 6.5e6}, {f: 5.99, n: 11e6, ref: 'WSOP 10,08M'},
+    {f: 9.99, n: 30e6}, {f: 19.99, n: 150e6}, {f: 39.99, n: 500e6, ref: 'WSOP 462M'}, {f: 69.99, n: 1.1e9, ref: 'WSOP 1,02B'}, {f: 119.99, n: 2.4e9, ref: 'WSOP 2,25B'}];
+  function paketOnizle() {
+    modal('paketModal', '<h2 style="text-align:center">🫘 ' + T('Fasulye paketleri') + '</h2><p class="ipucu" style="text-align:center">' + T('Önizleme · satış kapalı') + '</p>' +
+      PAKET.map(p => '<div class="pkSatir"><b>' + kisa(p.n) + '</b><span>' + (p.ref ? '<small>' + p.ref + '</small>' : '') + '</span><em>$' + p.f.toFixed(2) + '</em></div>').join('') +
+      '<button class="b gri tam" data-kapat>' + T('Kapat') + '</button>');
+    $('paketModal').hidden = false;
+  }
 
   // ---------- ortak ----------
   function modal(id, ic) {
@@ -35,7 +48,7 @@
     v.kurucu = 1;
     v.xp = Math.max(v.xp || 0, svXp(60));
     try { const k = kozHazirla(); KOZ_MASA.forEach(x => { k.sahip['masa_' + x[0]] = 1; }); KOZ_ARKA.forEach(x => { k.sahip['arka_' + x[0]] = 1; }); } catch (e) {}
-    if (v.cuzdan < 10e6) v.cuzdan = 10e6;
+    if (v.cuzdan < 500e6) v.cuzdan = 500e6;
     kaydet(); try { ustGuncelle(); } catch (e) {}
   }
   function kurucuSor() {
@@ -60,7 +73,8 @@
   function ayarEkle(E, satir) {
     if (!kurucu()) return;
     const h = document.createElement('div'); h.className = 'testBaslik'; h.innerHTML = '👑 Kurucu <small>yalnızca senin cihazında</small>'; E.appendChild(h);
-    satir(T('Fasulyeyi 10 milyona tamamla'), T('Test için'), '<i class="ayarOk">›</i>', () => { v.cuzdan = Math.max(v.cuzdan, 10e6); kaydet(); ustGuncelle(); tost(T('Cüzdan 10 milyon')); });
+    satir(T('Fasulyeyi 500 milyona tamamla'), T('Test için'), '<i class="ayarOk">›</i>', () => { v.cuzdan = Math.max(v.cuzdan, 500e6); kaydet(); ustGuncelle(); tost(T('Cüzdan 500 milyon')); });
+    satir(T('Fasulye paketleri'), T('Önizleme · satış kapalı'), '<i class="ayarOk">›</i>', paketOnizle);
     satir(T('Günlük ödülleri sıfırla'), T('Hediye, bonus ve çark yeniden alınabilir'), '<i class="ayarOk">›</i>', () => { v.hediye = 0; v.bonus = 0; v.cark = ''; kaydet(); ustGuncelle(); tost(T('Sıfırlandı')); });
     satir(T('VIP aboneliği dene'), aboneAktif() ? T('Açık') : T('12 aylık planı test olarak başlatır'), '<i class="ayarOk">›</i>', () => { aboneBaslat('p12', true); ayarAc(); });
     satir(T('Kurucu modunu kapat'), T('Seviye ve eşyalar kalır'), '<i class="ayarOk">›</i>', () => { v.kurucu = 0; kaydet(); ayarAc(); });
@@ -77,7 +91,7 @@
     const k = kodum(), n = (v.davetliler || []).length;
     const link = 'https://ugurbilgic06.github.io/nostalgic-holdem/';
     modal('davetModal', '<h2 style="text-align:center">🤝 Arkadaşını getir</h2>' +
-      '<p class="ipucu" style="text-align:center">Arkadaşın oyunu kurup davet kodunu girince <b>5.000</b> fasulye alır. Onunla aynı arkadaş masasına oturduğunuzda sen de <b>10.000</b> fasulye alırsın (en çok 10 arkadaş).</p>' +
+      '<p class="ipucu" style="text-align:center">Arkadaşın oyunu kurup davet kodunu girince <b>250.000</b> fasulye alır. Onunla aynı arkadaş masasına oturduğunuzda sen de <b>500.000</b> fasulye alırsın (en çok 10 arkadaş).</p>' +
       '<div class="dvKod"><small>DAVET KODUN</small><b data-cevirme>' + k + '</b></div>' +
       '<div class="kayitDug"><button class="b sari" id="dvPaylas">Paylaş</button><button class="b gri" id="dvKopya">Kopyala</button></div>' +
       '<p class="ipucu" style="text-align:center">' + T('Getirdiğin arkadaş: {0}/{1}', n, DAVET_EN) + '</p>' +
@@ -111,10 +125,12 @@
 
   // ---------- VIP abonelik ----------
   const aboneAktif = () => !!(v.abone && v.abone.bit > Date.now());
-  function aboneBaslat(plan, test) {
+  // bas: dönemin başı (Play satın alma zamanı ya da yenilenen dönem); geri: yeni cihazda geri yükleme (geçmiş aylar tekrar verilmez)
+  function aboneBaslat(plan, test, bas, token, geri) {
     const P = PLAN[plan]; if (!P) return;
-    const t = Date.now();
-    v.abone = {plan, bas: t, bit: t + P.ay * AY, alinan: 0, test: !!test};
+    const t = bas && bas <= Date.now() ? bas : Date.now();
+    v.abone = {plan, bas: t, bit: t + P.ay * AY, alinan: 0, test: !!test, token: token || ''};
+    if (geri) v.abone.alinan = Math.min(P.ay, Math.floor((Date.now() - t) / AY));
     kaydet(); aboneTopla(true);
   }
   // her 30 günde bir aylık fasulye; açılışta ve VIP ekranında toplanır
@@ -130,16 +146,19 @@
   function vipCiz() {
     aboneTopla();
     const A = v.abone, ak = aboneAktif();
-    const satir = (id, P) => '<div class="vipPlan' + (id === 'p12' ? ' oneri' : '') + '"><b>' + P.ad + '</b><span>' + T('Her ay {0} fasulye', tamSayi(P.aylik)) + '</span><span>' + T('Toplam {0} fasulye', tamSayi(P.aylik * P.ay)) + '</span><span>Reklamsız oyun · VIP rozeti</span>' +
+    const satir = (id, P) => '<div class="vipPlan' + (id === 'p12' ? ' oneri' : '') + '"><b>' + P.ad + '</b><span>' + T('Her ay {0} fasulye', tamSayi(P.aylik)) + '</span><span>' + T('Toplam {0} fasulye', tamSayi(P.aylik * P.ay)) + '</span><span>' + T('Reklamsız oyun · günlük hediye ×2 · VIP rozeti') + '</span><span class="vipFiyat">' + ((window.Odeme && (Odeme.fiyat(P.urun) || Odeme.paraYaz(P.usd))) || ('$' + P.usd.toFixed(2))) + ' / ' + T('{0} ay', P.ay) + '</span>' +
       '<button class="b ' + (id === 'p12' ? 'sari' : 'gri') + ' tam" data-plan="' + id + '">' + (ak && A.plan === id ? T('Aktif') : T('Abone ol')) + '</button></div>';
     modal('vipModal', '<h2 style="text-align:center">👑 VIP abonelik</h2>' +
       (ak ? '<p class="ipucu vipDurum" style="text-align:center">' + T('{0} aktif · bitiş {1}', PLAN[A.plan].ad, new Date(A.bit).toLocaleDateString(window.DIL ? DIL.yerel : 'tr-TR')) + (A.test ? ' · test' : '') + '</p>' : '') +
       '<div class="vipPlanlar">' + satir('p6', PLAN.p6) + satir('p12', PLAN.p12) + '</div>' +
+      '<p class="ipucu odUyari">⚠️ ' + T('Aboneliğin Google Play hesabına bağlıdır; yeni telefonda geri gelir. Önceden aldığın fasulye ise bu telefonda kalır, taşınmaz.') + '</p>' +
       '<p class="ipucu" style="text-align:center">Fasulye oyun içi eğlence parasıdır; paraya, ödüle ya da başka bir şeye çevrilmez. Abonelik Google Play üzerinden yönetilir ve iptal edilebilir.</p>' +
       '<button class="b gri tam" data-kapat>Kapat</button>');
     document.querySelectorAll('#vipModal [data-plan]').forEach(b => {
       b.disabled = ak && A.plan === b.dataset.plan;
       b.onclick = () => {
+        const P = PLAN[b.dataset.plan];
+        if (window.Odeme && Odeme.acik()) { Odeme.al(P.urun); return; }
         if (kurucu()) { aboneBaslat(b.dataset.plan, true); vipCiz(); return; }
         tost(T('Abonelik, uygulama Play Store\'da yayınlanınca açılacak.'));
       };
@@ -159,6 +178,6 @@
     kodum(); lobiKur(); kurucuTetik();
     setTimeout(() => aboneTopla(), 2500);
   }
-  window.Uyelik = {kur, kurucu, ayarEkle, masaKontrol, refAlan, aboneAktif, aboneTopla, aboneBaslat, davetCiz, vipCiz, _ozet: ozet};
+  window.Uyelik = {PLAN, kur, kurucu, ayarEkle, masaKontrol, refAlan, aboneAktif, aboneTopla, aboneBaslat, davetCiz, vipCiz, _ozet: ozet};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
 })();

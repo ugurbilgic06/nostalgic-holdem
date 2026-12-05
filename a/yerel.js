@@ -34,7 +34,9 @@
   };
 
   function kisa(x) {
-    const trim = d => { const s = d.toFixed(1); return s.endsWith('.0') ? s.slice(0, -2) : s; };
+    const trim = d => String(d < 10 ? Math.round(d * 100) / 100 : Math.round(d * 10) / 10);
+    if (x >= 1e12) return trim(x / 1e12) + 'T';
+    if (x >= 1e9) return trim(x / 1e9) + 'B';
     if (x >= 1000000) return trim(x / 1e6) + 'M';
     if (x >= 1000) return trim(x / 1e3) + 'K';
     return String(x);
@@ -244,6 +246,7 @@
       p.token = rnd.hex() + rnd.hex();
       p.gorulme = this.simdi();
       k[bos] = p;
+      for (const o of k) if (o && o.bot && (o.avatar === p.avatar || o.ad === p.ad)) { const n = this.botSec(o); o.ad = BOT_ADLARI[n]; o.avatar = BOT_AVATAR[n]; }
       this.olay = p.ad + ' masaya oturdu.';
       this.surum++;
       if (!this.elVar && this.sonrakiEl < this.simdi() + 1500) this.sonrakiEl = this.simdi() + 1500;
@@ -283,11 +286,20 @@
       return kalan;
     }
 
+    // 1.40: masada adı ya da yüzü kullanılmayan bot kimliği
+    botSec(haric) {
+      for (let j = 0; j < BOT_ADLARI.length; j++) {
+        const n = (this.botSayac + j) % BOT_ADLARI.length;
+        if (!this.k.some(o => o && o !== haric && (o.avatar === BOT_AVATAR[n] || o.ad === BOT_ADLARI[n]))) return n;
+      }
+      return this.botSayac % BOT_ADLARI.length;
+    }
+
     botEkle() {
       const k = this.k;
       for (let i = 0; i < this.KOLTUK; i++) if (k[i] == null) {
         const b = yeniOyuncu();
-        const n = this.botSayac++ % BOT_ADLARI.length;
+        const n = this.botSec(null); this.botSayac++;
         b.ad = BOT_ADLARI[n];
         b.avatar = BOT_AVATAR[n];
         b.bot = true;

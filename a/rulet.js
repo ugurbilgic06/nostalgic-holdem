@@ -13,8 +13,8 @@
   const SIRA = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
   const KIRMIZI = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
   const renk = n => n === 0 ? 'rY' : KIRMIZI.has(n) ? 'rK' : 'rS';
-  const CIP = [[10, '#f4f1ea', '#2f6fd6'], [50, '#c8202a', '#ffffff'], [100, '#1d1d1d', '#e0b64a'], [500, '#6a2fa3', '#ffffff'], [1000, '#e0a800', '#1d1d1d'], [5000, '#1f63c8', '#ffd54a'], [25000, '#16884a', '#ffffff']];
-  const MASA_UST = [0, 5000, 50000, 250000, 1000000];
+  const CIP = [[500, '#f4f1ea', '#2f6fd6'], [2500, '#c8202a', '#ffffff'], [5000, '#1d1d1d', '#e0b64a'], [25000, '#6a2fa3', '#ffffff'], [50000, '#e0a800', '#1d1d1d'], [250000, '#1f63c8', '#ffd54a'], [1250000, '#16884a', '#ffffff']];
+  const MASA_UST = [0, 250000, 2500000, 12500000, 50000000];
   const DIS = ['dusuk', 'cift', 'kirmizi', 'siyah', 'tek', 'yuksek'];
   const seviyeSinir = () => { const s = sv(v.xp); return s < 5 ? 1 : s < 10 ? 2 : s < 20 ? 3 : 4; };
   const ist = () => (v.ist.kh = v.ist.kh || {sc: 0, sk: 0, se: 0, rt: 0, rk: 0, re: 0});
@@ -360,10 +360,10 @@
   const STIL = ['renk', 'sayi', 'duzine', 'kose'];
   function botKur() {
     if (R.bot.length) return;
-    const liste = (typeof BJ_BOT !== 'undefined' ? BJ_BOT : [['Selin', 'p01'], ['Kemal', 'p02'], ['Rıza', 'p03'], ['Leyla', 'p04'], ['Ece', 'p05'], ['Mert', 'p06'], ['Tayfun', 'p07'], ['Cem', 'p08']]).slice();
+    const liste = (typeof BJ_BOT !== 'undefined' ? BJ_BOT : [['Selin', 'p01'], ['Kemal', 'p02'], ['Rıza', 'p03'], ['Leyla', 'p04'], ['Ece', 'p05'], ['Mert', 'p06'], ['Tayfun', 'p07'], ['Cem', 'p08']]).filter(b => b[1] !== v.av && b[0] !== v.ad);
     for (let i = 0; i < 4; i++) {
       const [ad, av] = liste.splice(rnd(liste.length), 1)[0];
-      R.bot.push({ad, av, renk: BOT_RENK[i], stil: STIL[i], cuzdan: 20000 + rnd(40) * 5000, sevilen: [rnd(37), rnd(37), rnd(37)], son: 0});
+      R.bot.push({ad, av, renk: BOT_RENK[i], stil: STIL[i], cuzdan: 1000000 + rnd(40) * 250000, sevilen: [rnd(37), rnd(37), rnd(37)], son: 0});
     }
   }
   function oyuncuCiz() {
@@ -372,7 +372,7 @@
       '<div class="rlO sen"><span class="rlAv">' + avH(v.av) + '</span><span class="rlOad"><b>' + esc(v.ad || T('Sen')) + '</b><small id="rlSenK">' + kisa(v.cuzdan) + '</small></span><em class="rlBalon" hidden></em></div>';
   }
   function botBahisSec(b) {
-    const ust = Math.min(MASA_UST[seviyeSinir()], 50000), birim = [10, 50, 100, 500, 1000].filter(x => x * 4 <= ust && x * 40 <= b.cuzdan);
+    const ust = Math.min(MASA_UST[seviyeSinir()], 2500000), birim = [500, 2500, 5000, 25000, 50000].filter(x => x * 4 <= ust && x * 40 <= b.cuzdan);
     const d = birim.length ? birim[rnd(Math.min(birim.length, 3 + rnd(2)))] : 10;
     const l = [];
     if (b.stil === 'renk') l.push([['kirmizi', 'siyah', 'tek', 'cift', 'dusuk', 'yuksek'][rnd(6)], d * (1 + rnd(3))]);
@@ -522,7 +522,7 @@
       if (!bb.length) { b.son = null; return; }
       let o = 0; bb.forEach(x => { if (tutar(x.a, sonuc)) o += Math.floor(x.m * katsayi(x.a)); });
       b.cuzdan += o; b.son = o - bb.reduce((a, x) => a + x.m, 0);
-      if (b.cuzdan < 2000 && rnd(3) === 0) b.cuzdan += 30000; // eve gidip geri geldi
+      if (b.cuzdan < 100000 && rnd(3) === 0) b.cuzdan += 1500000; // eve gidip geri geldi
     });
     oyuncuCiz();
     $('rlOyuncular').querySelectorAll('.rlO').forEach((o, i) => {

@@ -8,7 +8,7 @@
   // oturum bilgisi (açık masa) ve çevrim içi hesap anahtarları taşınmaz
   const HARIC = {hesap: 1, oturum: 1};
   // fasulye taşımayan alanlar: cüzdan, blackjack masasındaki ve shootout'taki fasulye. Yüklenen cihazdakiler kalır.
-  const FASULYE = {cuzdan: 1, bjMasa: 1, sut: 1, kurucu: 1, abone: 1, refKod: 1, refIlk: 1, davet: 1, davetliler: 1}; // 1.34: üyelik alanları da kodla taşınmaz
+  const FASULYE = {cuzdan: 1, bjMasa: 1, sut: 1, eko: 1, kurucu: 1, abone: 1, refKod: 1, refIlk: 1, davet: 1, davetliler: 1}; // 1.34: üyelik alanları da kodla taşınmaz
   const TUZ = 'vardan·nth·kayit·1';
   const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); };
   const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };

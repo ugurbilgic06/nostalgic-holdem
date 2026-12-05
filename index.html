@@ -219,6 +219,9 @@ body{background:linear-gradient(#140b09d9,#140b09f2),url(a/salon_dikey.jpg) cent
 .hoIk{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:46px;opacity:.3}
 .hemenOyna:after{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(90deg,#fff0,#fff6,#fff0);transform:skewX(-20deg);animation:parla 3.6s infinite}
 @keyframes parla{0%,65%{left:-60%}100%{left:130%}}
+.odemeBolum{margin:6px 0 10px}.odPaketler{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.odPaket{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px 10px;border-radius:14px;border:1px solid #d4af3766;background:linear-gradient(#2a1a0c,#160c05);color:#fff}.odPaket b{font:700 19px 'Oswald',sans-serif;color:#ffe28a}.odPaket small{font-size:10px;color:#bfa77a}.odPaket em{font-style:normal;font-weight:700;margin-top:4px;padding:3px 10px;border-radius:12px;background:#2f9e4a}.odPaket.iyi{border-color:#ffd54a;box-shadow:0 0 0 1px #ffd54a55,0 0 14px #ffd54a33}.odPaket i{position:absolute;top:-8px;font:normal 600 9px 'Oswald',sans-serif;letter-spacing:.5px;padding:1px 6px;border-radius:8px;background:#ffd54a;color:#1c1404}
+.odUyari{font-size:11.5px!important;text-align:center;color:#ffcf8a!important;background:#ff9f1a14;border:1px solid #ff9f1a44;border-radius:10px;padding:6px 8px}.odBilgi{font-size:11px!important;text-align:center}.odDug{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.odDug .b{flex:1;min-width:30%}.odSatir{display:flex;gap:8px;padding:8px 4px;border-bottom:1px solid #ffffff14}.odSatir span{color:#bfa77a;font-size:12px;min-width:80px}.odSatir b{flex:1;color:#ffe28a}.odSatir em{font-style:normal}.vipFiyat{font-weight:700;color:#ffe28a}
+.pkSatir{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:6px 0;border-radius:12px;background:#ffffff0d;border:1px solid #d4af3744}.pkSatir b{font:700 18px 'Oswald',sans-serif;color:#ffe28a;min-width:70px}.pkSatir span{flex:1}.pkSatir small{color:#bfa77a;font-size:11px}.pkSatir em{font-style:normal;font-weight:700;color:#fff}
 .fkPerde{position:fixed;inset:0;z-index:300;background:#0009;display:flex;align-items:flex-end;justify-content:center;animation:fkG .2s}@keyframes fkG{from{opacity:0}}
 .fkKutu{width:min(420px,100%);margin:0 8px 10px;padding:14px;border-radius:20px;background:linear-gradient(#2a1a0c,#140b05);border:1px solid #d4af3777;box-shadow:0 -6px 30px #000c;display:grid;gap:8px;text-align:center;animation:fkY .25s ease-out}@keyframes fkY{from{transform:translateY(40px)}}
 .fkKutu b{color:#f3d27a;font-size:15px;letter-spacing:1px;margin-bottom:2px}.fkSec{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid #d4af3755;background:#ffffff0d;color:#fff;font-size:16px;text-align:left}.fkSec span{font-size:24px}.fkSec:active{background:#d4af3733}.fkVaz{padding:12px;border:0;border-radius:14px;background:#ffffff14;color:#ddd;font-size:15px}
@@ -232,7 +235,7 @@ body{background:linear-gradient(#140b09d9,#140b09f2),url(a/salon_dikey.jpg) cent
 .lSekmeler button{flex:1;padding:10px 4px;border:1px solid #6b4a1a;border-bottom:0;border-radius:10px 10px 0 0;background:#24110c;color:#bfa77a;font:bold 13px Tahoma;cursor:pointer}
 .lSekmeler button.sec{background:linear-gradient(#8a2232,#4a0d16);color:#fff;border-color:#d4af37}
 .lPanel{background:#140806eb;border:1px solid #6b4a1a;border-radius:0 0 12px 12px;padding:10px}
-.odalar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.odalar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.odalar .oda small{white-space:nowrap}
 .oda{border-radius:12px;padding:9px 3px 7px;text-align:center;color:#fff;cursor:pointer;border:2px solid #0000;position:relative;background:radial-gradient(ellipse at 50% 30%,var(--k1),var(--k2));box-shadow:inset 0 0 0 3px #3a0d14,inset 0 0 0 5px #d4af3766,0 3px 8px #0009}
 .oda.sec{border-color:#ffd54a;box-shadow:inset 0 0 0 3px #3a0d14,inset 0 0 0 5px #d4af37,0 0 12px #ffd54a88}
 .oda b{display:block;font-size:12px;text-shadow:0 1px 2px #000}.oda small{font-size:11px;color:#ffe9a8;text-shadow:0 1px 2px #000}.oda .oIk{font-size:20px}
@@ -1373,10 +1376,10 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
    <section id="uygulamaLobi">
     <button class="hemenOyna" id="hemenOyna"><span class="hoIk">♠</span><b>HEMEN OYNA</b><small id="hemenAlt">Sana uygun masaya otur</small></button>
     <div class="lOduller">
-     <div class="lHediye" id="hediyeKutu" hidden><span class="lhIk"><img src="a/fy/4.webp" alt="" style="width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 3px 4px #0008)"></span><span><b>Günlük hediyen hazır!</b><span id="hediyeAlt">5.000 bedava fasulye seni bekliyor.</span><i class="seriNok" id="seriNok"></i></span><button class="b sari" id="hediyeAl">Topla</button></div>
+     <div class="lHediye" id="hediyeKutu" hidden><span class="lhIk"><img src="a/fy/4.webp" alt="" style="width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 3px 4px #0008)"></span><span><b>Günlük hediyen hazır!</b><span id="hediyeAlt">250.000 bedava fasulye seni bekliyor.</span><i class="seriNok" id="seriNok"></i></span><button class="b sari" id="hediyeAl">Topla</button></div>
      <div class="lHediye carkSatir" id="carkKutu" hidden><span class="lhIk">🎡</span><span><b>Günlük çark hazır</b><span>Günde bir kez bedava çevir.</span></span><button class="b sari" id="carkAc">Çevir</button></div>
      <div class="lHediye" id="bonusKutu" hidden><span class="lhIk">⏰</span><span><b>Saat bonusu hazır</b><span id="bonusAlt"></span></span><button class="b gri" id="bonusReklam" hidden>📺 ×2</button><button class="b sari" id="bonusAl">Topla</button></div>
-     <div class="lHediye" id="bedavaKutu" hidden><span class="lhIk">💰</span><span><b>Fasulyelerin azaldı</b><span id="bedavaAlt">Masaya dönmek için bedava 10.000 fasulye.</span></span><button class="b sari" id="bedavaAl">Al</button></div>
+     <div class="lHediye" id="bedavaKutu" hidden><span class="lhIk">💰</span><span><b>Fasulyelerin azaldı</b><span id="bedavaAlt">Masaya dönmek için bedava 500.000 fasulye.</span></span><button class="b sari" id="bedavaAl">Al</button></div>
      <button class="lKart turKart gorevKart" id="gorevKart"><img src="a/ik3/basarim.webp" alt=""><span><b>Günlük görevler</b><small id="gorevAlt"></small></span><span class="rozet" id="rozGorev" hidden></span></button>
      <button class="lKart turKart ligKart" id="ligKart"><img src="a/ik3/siralama.webp" alt=""><span><b>Haftalık lig</b><small id="ligAlt"></small></span></button>
      <button class="lKart turKart" id="hizliSng"><img src="a/ik/turnuva.webp" alt=""><span><b>Sıradaki turnuva</b><small id="hizliSngAlt"></small></span></button>
@@ -1393,7 +1396,7 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
    <div data-panel="masalar"><div class="odalar" id="odalar"></div><div class="masaTablo" id="masaListesi"></div></div>
    <div data-panel="sng" hidden><div class="sngIzgara" id="sngListesi"></div>
     <p class="lNot">6 oyuncu, herkes 1.500 fasulyeyle başlar, körler her 6 elde yükselir. Ödüller: 1. %50 · 2. %30 · 3. %20.
-    Üst üste 3 Sit &amp; Go kazanana <b>25.000</b> fasulye bonus! <span id="seriYazi"></span></p></div>
+    Üst üste 3 Sit &amp; Go kazanana <b>1.250.000</b> fasulye bonus! <span id="seriYazi"></span></p></div>
    <div data-panel="ark" hidden><div class="arkIzgara">
      <button class="lKart buyuk" id="kurBtn"><span class="kIk">📶</span><b>Masa kur</b><small>Senin telefonun masa olur</small></button>
      <button class="lKart buyuk" id="katilBtn"><span class="kIk">🔎</span><b>Masaya katıl</b><small>Yakındaki masaları bul</small></button></div>
@@ -1630,13 +1633,13 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
  <p class="ipucu"><b>Biriktiren makineler:</b> Altın Kumbara'nın kumbarası ve Ejder Ateşi'nin büyük ödülleri her bahis tutarı için ayrı birikir ve uygulamayı kapatsan da kaybolmaz.</p>
  <p class="ipucu"><b>Son eklenenler:</b> Olimpos Şimşeği (her yerde öder, çarpan küreleri) · Altın As (1.024 yol, jokere dönen altın kartlar, büyüyen kombo) · Para Yağmuru (Tut ve Çevir, 4 büyük ödül) · Firavunun Kitabı (kitap joker ve bedava, büyüyen özel sembol).</p>
  <p class="ipucu"><b>Rulet (Avrupa, tek sıfır):</b> fiş seç, masada bahis yapmak istediğin yere dokun. Her tur 20 saniye bahis süresi vardır; süre dolunca çark kendiliğinden döner. Tek sayı 35'e 1, bölünmüş 17'ye 1, sokak ve üçlü 11'e 1, köşe ve ilk dört 8'e 1, altılı 5'e 1; düzine ve sütun 2'ye 1; kırmızı/siyah, tek/çift, 1–18/19–36 1'e 1 öder. <b>Pist</b> çark sırasıyla komşu ve bölge bahisleri (Voisins, Tiers, Orphelins, Zéro) koyar. Masadaki diğer oyuncular bilgisayar oyuncularıdır. Top 0'a düşerse dış bahisler kaybeder. Kasa avantajı %2,7.</p>
- <p class="ipucu"><b>Sınırlar:</b> slotta çizgi başına bahis ve rulette masa sınırı seviyenle yükselir (slotta toplam bahis / rulette masa: seviye 1–4: 500 / 5.000; 5–9: 5.000 / 50.000; 10–19: 25.000 / 250.000; 20 ve üstü: 50.000 / 1.000.000).</p>
+ <p class="ipucu"><b>Sınırlar:</b> slotta çizgi başına bahis ve rulette masa sınırı seviyenle yükselir (slotta toplam bahis / rulette masa: seviye 1–4: 25.000 / 250.000; 5–9: 250.000 / 2.500.000; 10–19: 1.250.000 / 12.500.000; 20 ve üstü: 2.500.000 / 50.000.000).</p>
  <p class="ipucu">Slot ve rulet yalnızca eğlence içindir; fasulye paraya ya da ödüle çevrilemez. Uzun süre oynadığında mola vermeyi unutma.</p>
  </div>
  <div data-kural="3" hidden>
- <p class="ipucu"><b>Günlük görevler:</b> her gün 3 yeni görev gelir (gece yarısı yenilenir). Her görev 1.000–5.000 fasulye, 20 XP ve 30 lig puanı verir. Biten görevin ödülünü lobideki <b>Günlük görevler</b> kartından <b>Topla</b>. Üçünü de toplayınca <b>günün sandığı</b> açılır: 5.000 fasulye daha.</p>
+ <p class="ipucu"><b>Günlük görevler:</b> her gün 3 yeni görev gelir (gece yarısı yenilenir). Her görev 50.000–250.000 fasulye, 20 XP ve 30 lig puanı verir. Biten görevin ödülünü lobideki <b>Günlük görevler</b> kartından <b>Topla</b>. Üçünü de toplayınca <b>günün sandığı</b> açılır: 250.000 fasulye daha.</p>
  <p class="ipucu"><b>Haftalık lig:</b> her pazartesi yeni hafta başlar; 20 kişilik bir grupta yarışırsın. Puanlar: oynadığın her el 1, kazandığın el 11 ve üstü (pot büyüdükçe artar, en çok 51), Blackjack'te kazandığın el 5, Sit &amp; Go'da 1., 2. ve 3.lük 150, 80 ve 50, toplanan her görev 30 puan.</p>
- <p class="ipucu"><b>Lig atlama:</b> hafta sonunda ilk 5 bir üst lige çıkar, son 5 bir alt lige iner: Bronz → Gümüş → Altın → Elmas → Efsane. Haftalık ödül: 1. 50.000; 2–3. 25.000; 4–5. 15.000; 6–15. 5.000; diğerleri 2.000 fasulye. Her üst ligde ödüllere Bronz ödülünün yarısı kadar eklenir (Gümüş 1,5 kat, Altın 2 kat, Elmas 2,5 kat, Efsane 3 kat). Ödül, yeni haftada oyunu ilk açtığında verilir. Sıralamanı <b>Sıralama</b> ekranında görürsün. Arkadaş masasındaki eller lig puanı kazandırmaz.</p>
+ <p class="ipucu"><b>Lig atlama:</b> hafta sonunda ilk 5 bir üst lige çıkar, son 5 bir alt lige iner: Bronz → Gümüş → Altın → Elmas → Efsane. Haftalık ödül: 1. 2.500.000; 2–3. 1.250.000; 4–5. 750.000; 6–15. 250.000; diğerleri 100.000 fasulye. Her üst ligde ödüllere Bronz ödülünün yarısı kadar eklenir (Gümüş 1,5 kat, Altın 2 kat, Elmas 2,5 kat, Efsane 3 kat). Ödül, yeni haftada oyunu ilk açtığında verilir. Sıralamanı <b>Sıralama</b> ekranında görürsün. Arkadaş masasındaki eller lig puanı kazandırmaz.</p>
   <p><b>Günlük çark:</b> günde bir kez bedava çevrilir. Ödül yalnızca oyun içi fasulyedir; çark satın alınamaz, tekrar çevirme hakkı satılmaz.</p>
  <p class="ipucu"><b>Görünüm:</b> <b>Mağaza</b>'da masa rengini (Gece mavisi, Bordo kadife, Mor salon, Gece kulübü) ve kart arkasını (Mavi, Yeşil, Siyah altın) fasulyeyle açabilirsin. Bir kez açılan görünüm kalıcıdır; dilediğin zaman değiştirirsin. Görünümler yalnızca süstür, oyunun sonucunu etkilemez.</p>
  <p class="ipucu"><b>Seviye:</b> oynadıkça XP kazanır, seviye atlarsın. Yüksek masalar ve turnuvalar belirli bir seviyede açılır.</p>
@@ -1663,21 +1666,25 @@ if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('l
 const K=window.Kopru||null,$=id=>document.getElementById(id),ANAHTAR='vardan.poker.1';
 const AVATAR=['p09','p01','p02','p03','p04','p05','p06','p07','p08'],AV_OK=/^[ap]\d\d$/,avH=a=>a==='foto'&&v&&v.foto?'<img class="avi" src="'+v.foto+'" alt="">':AV_OK.test(a||'')?'<img class="avi" src="a/av/'+a+'.webp" alt="">':'<img class="avi" src="a/av/p09.webp" alt="">',avGonder=()=>v.av==='foto'||!AV_OK.test(v.av)||/^a/.test(v.av)?'p09':v.av;
 const NAKIT=[
- {id:'acemi',ad:'Acemi Masası',ik:'🟢',k:10,b:20,sv:1,bot:4},
- {id:'salon',ad:'Salon',ik:'🟡',k:100,b:200,sv:1,bot:4},
- {id:'yuksek',ad:'Yüksek Bahis',ik:'🔴',k:1000,b:2000,sv:5,bot:5},
- {id:'vip',ad:'VIP Salonu',ik:'💎',k:10000,b:20000,sv:10,bot:5}];
-const SNG=[{ad:'Bronz Sit & Go',ik:'🥉',g:500,sv:1},{ad:'Gümüş Sit & Go',ik:'🥈',g:2500,sv:3},{ad:'Altın Sit & Go',ik:'🥇',g:10000,sv:8},{ad:'Elmas Sit & Go',ik:'💎',g:50000,sv:15}];
-const HEDIYE=[['cay','Çay',100],['kahve','Kahve',150],['bira','Bira',200],['misir','Patlamış mısır',250],['sosisli','Sosisli',300],['dondurma','Dondurma',350],['kokteyl','Kokteyl',400],['martini','Martini',450],['hamburger','Hamburger',500],['pizza','Pizza',600],['gul','Gül',750],['pasta','Pasta',900],['sarap','Şarap',1000],['biralar','Bira tokuşturma',1200],['kadeh','Kadeh kaldırma',1500],['yonca','Dört yapraklı yonca',2000],['dpasta','Doğum günü pastası',2500],['buket','Çiçek buketi',3000],['ayicik','Oyuncak ayı',4000],['gozluk','Güneş gözlüğü',5000],['silindir','Silindir şapka',6000],['sampanya','Şampanya',7500],['madalya','Altın madalya',10000],['kupa','Kupa',15000],['kese','Fasulye kesesi',25000],['yuzuk','Pırlanta yüzük',40000],['elmas','Elmas',60000],['tac','Taç',100000],['araba','Yarış arabası',250000],['yat','Yat',500000],['ucak','Özel jet',1000000],['ev','Bahçeli villa',2000000],['sato','Şato',3000000],['roket','Roket',5000000],['ada','Özel ada',10000000]];
+ {id:'acemi',ad:'Acemi Masası',ik:'🟢',k:500,b:1000,sv:1,bot:4},
+ {id:'salon',ad:'Salon',ik:'🟡',k:2500,b:5000,sv:1,bot:4},
+ {id:'kulup',ad:'Kulüp',ik:'🟠',k:10000,b:20000,sv:3,bot:5},
+ {id:'yuksek',ad:'Yüksek Bahis',ik:'🔴',k:50000,b:100000,sv:5,bot:5},
+ {id:'vip',ad:'VIP Salonu',ik:'💎',k:250000,b:500000,sv:10,bot:5},
+ {id:'milyoner',ad:'Milyoner',ik:'💰',k:1000000,b:2000000,sv:15,bot:5},
+ {id:'kraliyet',ad:'Kraliyet',ik:'👑',k:5000000,b:10000000,sv:25,bot:5},
+ {id:'efsane',ad:'Efsane',ik:'🏆',k:25000000,b:50000000,sv:35,bot:5}];
+const SNG=[{ad:'Bronz Sit & Go',ik:'🥉',g:25000,sv:1},{ad:'Gümüş Sit & Go',ik:'🥈',g:125000,sv:3},{ad:'Altın Sit & Go',ik:'🥇',g:500000,sv:8},{ad:'Elmas Sit & Go',ik:'💎',g:2500000,sv:15},{ad:'Kraliyet Sit & Go',ik:'👑',g:12500000,sv:25}];
+const HEDIYE=[['cay','Çay',5000],['kahve','Kahve',7500],['bira','Bira',10000],['misir','Patlamış mısır',12500],['sosisli','Sosisli',15000],['dondurma','Dondurma',17500],['kokteyl','Kokteyl',20000],['martini','Martini',22500],['hamburger','Hamburger',25000],['pizza','Pizza',30000],['gul','Gül',37500],['pasta','Pasta',45000],['sarap','Şarap',50000],['biralar','Bira tokuşturma',60000],['kadeh','Kadeh kaldırma',75000],['yonca','Dört yapraklı yonca',100000],['dpasta','Doğum günü pastası',125000],['buket','Çiçek buketi',150000],['ayicik','Oyuncak ayı',200000],['gozluk','Güneş gözlüğü',250000],['silindir','Silindir şapka',300000],['sampanya','Şampanya',375000],['madalya','Altın madalya',500000],['kupa','Kupa',750000],['kese','Fasulye kesesi',1250000],['yuzuk','Pırlanta yüzük',2000000],['elmas','Elmas',3000000],['tac','Taç',5000000],['araba','Yarış arabası',12500000],['yat','Yat',25000000],['ucak','Özel jet',50000000],['ev','Bahçeli villa',100000000],['sato','Şato',150000000],['roket','Roket',250000000],['ada','Özel ada',500000000]];
 const HD_OK=/^[a-z]{2,12}$/,hdResim=id=>HD_OK.test(id||'')?'<img class="hd" src="a/h/'+id+'.webp" alt="">':'';
 const UNVAN=[[1,'Acemi'],[3,'Hamsi'],[5,'İstavrit'],[8,'Lüfer'],[12,'Palamut'],[17,'Orkinos'],[23,'Kılıçbalığı'],[30,'Köpekbalığı'],[40,'Beyaz Köpekbalığı'],[55,'Masa Kralı']];
 const BASARIM=[
- ['ilk','🥇','İlk Zafer','İlk elini kazan',1000],['kent','➡️','Düz Yol','Kent ile kazan',2000],['renk','🎨','Renkli Hayat','Renk ile kazan',2000],
- ['ful','🏠','Ful Ev','Ful ile kazan',3000],['kare','4️⃣','Dört Dörtlük','Kare ile kazan',10000],['sr','🌈','Sıralı Renk','Sıralı Renk ile kazan',25000],
- ['royal','👑','Kraliyet','Royal Floş ile kazan',100000],['vurgun','💰','Büyük Vurgun','100 büyük körlük bir pot kazan',5000],
- ['hepsi','🔥','Ya Hep Ya Hiç','«Hepsi!» dediğin eli kazan',3000],['sng','🏅','Turnuva Kurdu','Bir Sit & Go kazan',5000],
- ['hat','🎩','Hat-trick','Üst üste 3 Sit & Go kazan',25000],['el100','🪑','Masa Müdavimi','100 el oyna',5000],['el1000','🧓','Emektar','1.000 el oyna',25000],
- ['cömert','🍸','Cömert','İlk hediyeni ısmarla',500],['sosyal','🤝','Sosyal Kelebek','İlk arkadaşını ekle',500],['vip','💎','VIP Kapısı','10. seviyeye ulaş',10000]];
+ ['ilk','🥇','İlk Zafer','İlk elini kazan',50000],['kent','➡️','Düz Yol','Kent ile kazan',100000],['renk','🎨','Renkli Hayat','Renk ile kazan',100000],
+ ['ful','🏠','Ful Ev','Ful ile kazan',150000],['kare','4️⃣','Dört Dörtlük','Kare ile kazan',500000],['sr','🌈','Sıralı Renk','Sıralı Renk ile kazan',1250000],
+ ['royal','👑','Kraliyet','Royal Floş ile kazan',5000000],['vurgun','💰','Büyük Vurgun','100 büyük körlük bir pot kazan',250000],
+ ['hepsi','🔥','Ya Hep Ya Hiç','«Hepsi!» dediğin eli kazan',150000],['sng','🏅','Turnuva Kurdu','Bir Sit & Go kazan',250000],
+ ['hat','🎩','Hat-trick','Üst üste 3 Sit & Go kazan',1250000],['el100','🪑','Masa Müdavimi','100 el oyna',250000],['el1000','🧓','Emektar','1.000 el oyna',1250000],
+ ['cömert','🍸','Cömert','İlk hediyeni ısmarla',25000],['sosyal','🤝','Sosyal Kelebek','İlk arkadaşını ekle',25000],['vip','💎','VIP Kapısı','10. seviyeye ulaş',500000]];
 const EL_ORNEK=[['Royal Floş',[12,11,10,9,8]],['Sıralı Renk',[20,19,18,17,16]],['Kare',[11,24,37,50,1]],['Ful',[10,23,36,5,18]],['Renk',[38,35,32,30,26]],
  ['Kent',[8,20,32,44,4]],['Üçlü',[5,18,31,50,0]],['Döper',[9,22,28,41,12]],['Per',[12,38,46,17,1]],['Yüksek Kart',[51,36,7,16,40]]];
 let izle=false,oturTercih=-1,masaSifre='',kurSifre='',sifreSonra=null;
@@ -1685,12 +1692,18 @@ let v=oku(),st=null,sunucu=K?null:'',tok=null,evSahibi=false,hata=0,dongu=null,e
 function oku(){let x={};try{x=JSON.parse(localStorage.getItem(ANAHTAR)||'{}')}catch(e){}
  // 1.28: tarayıcı verisi silinmişse uygulamadaki kopyadan (ve Android yedeğinden) geri gel
  if(!x||!Object.keys(x).length)try{const y=K&&typeof K.kayitOku==='function'?K.kayitOku():'';if(y){x=JSON.parse(y)||{};try{localStorage.setItem(ANAHTAR,y)}catch(e){}}}catch(e){x={}}
- const o=Object.assign({ad:'',av:AVATAR[0],cuzdan:20000,hediye:0,ses:true,sesAyar:{},hiz:0,oturum:null,xp:0,bas:{},ark:[],ist:{el:0,kaz:0,pot:0,sng:0,sngOyn:0,seri:0,enSeri:0,hd:0}},x);if(!(o.av==='foto'&&o.foto)&&!/^p\d\d$/.test(o.av))o.av=AVATAR[0];return o}
+ const o=Object.assign({ad:'',av:AVATAR[0],cuzdan:1200000,hediye:0,ses:true,sesAyar:{},hiz:0,oturum:null,xp:0,bas:{},ark:[],ist:{el:0,kaz:0,pot:0,sng:0,sngOyn:0,seri:0,enSeri:0,hd:0}},x);if(!(o.av==='foto'&&o.foto)&&!/^p\d\d$/.test(o.av))o.av=AVATAR[0];
+ // 1.40: fasulye ekonomisi WSOP ölçeğine taşındı (×50); eski kayıtlar bir kez çevrilir
+ if(!(o.eko>=2)){if(Object.keys(x).length){const E=50;o.cuzdan=Math.round((+o.cuzdan||0)*E);if(o.bjMasa&&o.bjMasa.y)o.bjMasa.y*=E;if(o.oturum&&o.oturum.yigin)o.oturum.yigin*=E;if(o.ist&&o.ist.pot)o.ist.pot*=E;if(o.sut&&o.sut.g)o.sut.g*=E;
+  if(o.slotSans)for(const k in o.slotSans)o.slotSans[k].d*=E;
+  if(o.kh&&o.kh.d)for(const id in o.kh.d){const d=o.kh.d[id];if(!d)continue;if(d.bedavaKaz)d.bedavaKaz*=E;for(const f of ['jp','kb'])if(d[f]){const n={};for(const bk in d[f])n[String(+bk*E)]=d[f][bk];d[f]=n}}}
+  o.eko=2}
+ return o}
 function kaydet(){try{localStorage.setItem(ANAHTAR,JSON.stringify(v))}catch(e){}
  if(K&&typeof K.kayitYaz==='function'){clearTimeout(kaydet.z);kaydet.z=setTimeout(kayitYansit,1200)}}
 function kayitYansit(){try{K.kayitYaz(JSON.stringify(v,(k,x)=>k==='hesap'?undefined:x))}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&K&&typeof K.kayitYaz==='function'){clearTimeout(kaydet.z);kayitYansit()}});
-function kisa(x){x=+x||0;const f=d=>(Math.round(d*10)/10).toString().replace('.',window.DIL?DIL.ondalik:',');return x>=1e6?f(x/1e6)+'M':x>=1e3?f(x/1e3)+'K':String(x)}
+function kisa(x){x=+x||0;const f=d=>(d<10?Math.round(d*100)/100:Math.round(d*10)/10).toString().replace('.',window.DIL?DIL.ondalik:',');return x>=1e12?f(x/1e12)+'T':x>=1e9?f(x/1e9)+'B':x>=1e6?f(x/1e6)+'M':x>=1e3?f(x/1e3)+'K':String(x)}
 function tamSayi(x){return (+x||0).toLocaleString(window.DIL?DIL.yerel:'tr-TR')}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function tost(m){const t=document.createElement('div');t.className='tost';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
@@ -1700,7 +1713,7 @@ function parti(m){partiSira=partiSira.then(()=>new Promise(ok=>{const t=document
 const sv=xp=>Math.floor(Math.sqrt(xp/25))+1,svXp=l=>25*(l-1)*(l-1);
 function unvan(l){let u=UNVAN[0][1];for(const [a,b] of UNVAN)if(l>=a)u=b;return u}
 function xpEkle(n){const once=sv(v.xp);v.xp+=n;const sonra=sv(v.xp);
- if(sonra>once){const odul=sonra*500;v.cuzdan+=odul;parti('Seviye '+sonra+'! '+unvan(sonra));tost('Seviye atladın: '+unvan(sonra)+' · +'+tamSayi(odul)+' fasulye');SES.seviye();if(sonra>=10)basarim('vip')}
+ if(sonra>once){const odul=sonra*25000;v.cuzdan+=odul;parti('Seviye '+sonra+'! '+unvan(sonra));tost('Seviye atladın: '+unvan(sonra)+' · +'+tamSayi(odul)+' fasulye');SES.seviye();if(sonra>=10)basarim('vip')}
  kaydet();ustGuncelle()}
 function basarim(id){if(v.bas[id])return;const b=BASARIM.find(x=>x[0]===id);if(!b)return;v.bas[id]=Date.now();v.cuzdan+=b[4];kaydet();ustGuncelle();
  parti(b[1]+' '+b[2]);tost('Başarım: '+b[2]+' · +'+tamSayi(b[4])+' fasulye')}
@@ -1750,19 +1763,20 @@ function testAyarCiz(E,satir){if(!window.Test||!Test.acik)return;const h=documen
 function modTestUygula(){if(!window.Test||!Test.acik)return;document.querySelectorAll('#modlar [data-mod]').forEach(b=>{b.style.display=Test.oyunAcik(b.dataset.mod)?'':'none'});try{modYaziSigdir()}catch(e){}}
 function dilSecAc(){const L=$('dilListe');L.innerHTML='';Object.entries(DIL.DILLER).forEach(([k,ad])=>{const b=document.createElement('button');b.className='b '+(k===DIL.kod?'sari':'gri')+' tam';b.setAttribute('data-cevirme','');b.textContent=ad;b.onclick=()=>{if(k!==DIL.kod)DIL.sec(k);else $('dilModal').hidden=true};L.appendChild(b)});$('dilModal').hidden=false}
 function ustGuncelle(){try{gorevKartCiz();ligKartCiz()}catch(e){}$('cuzdan').textContent=kisa(toplamFis());$('sesBtn').innerHTML='<svg class="ik"><use href="#i-'+(v.ses?'ses':'sessiz')+'"/></svg>';const l=sv(v.xp);$('svRozet').textContent='Sv '+l;
- $('hediyeKutu').hidden=Date.now()-v.hediye<864e5;$('bedavaKutu').hidden=toplamFis()>=4000||!!v.oturum;odulKutulari();
+ $('hediyeKutu').hidden=Date.now()-v.hediye<864e5;$('bedavaKutu').hidden=toplamFis()>=DESTEK_ESIK||!!v.oturum;odulKutulari();
  $('pAv').innerHTML=avH(v.av);$('pAd').textContent=v.ad||'Adını yaz';$('pUnvan').textContent='Seviye '+l+' · '+unvan(l);$('pSv').textContent=l;$('pFis').textContent=kisa(toplamFis());
  const a=svXp(l),b=svXp(l+1);$('pXp').style.width=Math.min(100,(v.xp-a)/(b-a)*100)+'%';$('pXpYazi').textContent=(v.xp-a)+' / '+(b-a)+' XP · sonraki seviye ödülü '+kisa((l+1)*500)}
 // ---- 1.24: giriş serisi, saat bonusu, ödüllü reklam (isteğe bağlı, hiçbir şeyi kilitlemez) ----
-const SERI=[5000,6000,7500,9000,11000,13000,20000],BONUS_ARA=3*36e5,BONUS=2000;
+const DESTEK=500000,DESTEK_ESIK=200000;
+const SERI=[250000,300000,375000,450000,550000,650000,1000000],BONUS_ARA=3*36e5,BONUS=100000;
 function seriGun(){const s=v.seri||{n:0};return Date.now()-(v.hediye||0)<2*864e5&&s.n?s.n%7+1:1}
-function odulKutulari(){const g=seriGun(),m=SERI[g-1];$('hediyeAlt').textContent=T('{0}. gün · {1} bedava fasulye',g,tamSayi(m));
+function odulKutulari(){const g=seriGun(),m=SERI[g-1]*(window.Uyelik&&Uyelik.aboneAktif()?2:1);$('hediyeAlt').textContent=T('{0}. gün · {1} bedava fasulye',g,tamSayi(m));
  $('seriNok').innerHTML=SERI.map((x,i)=>'<i class="'+(i<g-1?'ok':i===g-1?'bu':'')+'">'+(i+1)+'</i>').join('');
  $('carkKutu').hidden=!carkHazir();
  const bh=Date.now()-(v.bonus||0)>=BONUS_ARA;$('bonusKutu').hidden=!bh;$('bonusAlt').textContent=T('{0} bedava fasulye · 3 saatte bir',tamSayi(BONUS));$('bonusReklam').hidden=!Reklam.var();
- $('bedavaAlt').textContent=Reklam.var()?T('Kısa bir reklam izle, 10.000 fasulye al.'):T('Masaya dönmek için bedava 10.000 fasulye.');$('bedavaAl').textContent=Reklam.var()?'📺 '+T('Al'):T('Al')}
+ $('bedavaAlt').textContent=Reklam.var()?T('Kısa bir reklam izle, 500.000 fasulye al.'):T('Masaya dönmek için bedava 500.000 fasulye.');$('bedavaAl').textContent=Reklam.var()?'📺 '+T('Al'):T('Al')}
 // 1.33: günlük bedava çark — günde bir kez, satın alınamaz, tekrar çevirme hakkı satılmaz; ödül yalnız oyun içi fasulye
-const CARK=[[500,22],[1000,22],[1500,18],[2000,14],[3000,10],[5000,8],[7500,4],[15000,2]],CARK_RENK=['#ff4d6d','#ffb703','#2ec4b6','#8338ec','#fb5607','#3a86ff','#06d6a0','#ffd54a'];
+const CARK=[[25000,22],[50000,22],[75000,18],[100000,14],[150000,10],[250000,8],[375000,4],[750000,2]],CARK_RENK=['#ff4d6d','#ffb703','#2ec4b6','#8338ec','#fb5607','#3a86ff','#06d6a0','#ffd54a'];
 let carkAci=0,carkDon=false;
 function carkHazir(){return v.cark!==gunAnahtar()}
 function carkCiz(){const c=$('carkTuval'),g=c.getContext('2d'),n=CARK.length,r=c.width/2,dil=2*Math.PI/n;g.clearRect(0,0,c.width,c.height);
@@ -1782,11 +1796,11 @@ $('carkCevir').onclick=()=>{if(carkDon||!carkHazir())return;carkDon=true;$('cark
  setTimeout(()=>{carkDon=false;$('carkKapat').disabled=false;ustGuncelle();odulKutulari();SES.kazan();$('carkSonuc').textContent='+'+tamSayi(m)+' '+T('fasulye!');parti('+'+tamSayi(m)+' '+T('fasulye!'))},4700)};
 function reklamlaKatla(miktar,baslik){if(!Reklam.var()||!Reklam.hazir('odul'))return;
  onay('<div style="font-size:54px">📺</div>',baslik,T('Kısa bir reklam izle, {0} fasulye daha kazan. İstemezsen sorun değil.',tamSayi(miktar)),T('Reklam izle'),()=>Reklam.odullu(r=>{if(r==='kapandi'){tost(T('Reklam tamamlanmadı'));return}v.cuzdan+=miktar;kaydet();ustGuncelle();SES.kazan();parti('+'+tamSayi(miktar)+' '+T('fasulye!'))}))}
-$('hediyeAl').onclick=()=>{if(Date.now()-v.hediye<864e5)return;const g=seriGun(),m=SERI[g-1];v.seri={n:g};v.hediye=Date.now();v.cuzdan+=m;kaydet();ustGuncelle();SES.kazan();parti('+'+tamSayi(m)+' '+T('fasulye!'));
+$('hediyeAl').onclick=()=>{if(Date.now()-v.hediye<864e5)return;const g=seriGun(),m=SERI[g-1]*(window.Uyelik&&Uyelik.aboneAktif()?2:1);v.seri={n:g};v.hediye=Date.now();v.cuzdan+=m;kaydet();ustGuncelle();SES.kazan();parti('+'+tamSayi(m)+' '+T('fasulye!'));
  setTimeout(()=>{if(Reklam.var()&&Reklam.hazir('odul'))reklamlaKatla(m,T('Ödülünü ikiye katla'));else bildirimSor()},1400)};
 $('bonusAl').onclick=()=>{if(Date.now()-(v.bonus||0)<BONUS_ARA)return;v.bonus=Date.now();v.cuzdan+=BONUS;kaydet();ustGuncelle();SES.fis();tost(T('{0} fasulye eklendi',tamSayi(BONUS)))};
 $('bonusReklam').onclick=()=>{if(Date.now()-(v.bonus||0)<BONUS_ARA)return;Reklam.odullu(r=>{if(r==='kapandi'){tost(T('Reklam tamamlanmadı'));return}v.bonus=Date.now();v.cuzdan+=BONUS*2;kaydet();ustGuncelle();SES.kazan();parti('+'+tamSayi(BONUS*2)+' '+T('fasulye!'))})};
-$('bedavaAl').onclick=()=>{if(toplamFis()>=4000)return;const ver=()=>{v.cuzdan+=10000;kaydet();ustGuncelle();SES.fis();tost('10.000 fasulye eklendi')};
+$('bedavaAl').onclick=()=>{if(toplamFis()>=DESTEK_ESIK)return;const ver=()=>{v.cuzdan+=DESTEK;kaydet();ustGuncelle();SES.fis();tost(T('{0} fasulye eklendi',tamSayi(DESTEK)))};
  if(!Reklam.var()){ver();return}Reklam.odullu(r=>{if(r==='kapandi'){tost(T('Reklam tamamlanmadı'));return}ver()})};
 function bildirimSor(){if(v.bildirimSoruldu||Bildirim.durum()!=='sor')return;v.bildirimSoruldu=1;kaydet();
  onay('<div style="font-size:54px">🔔</div>',T('Hediyen hazır olunca haber verelim mi?'),T('Günlük hediyen ve saat bonusun hazır olduğunda kısa bir bildirim gönderelim. Ayarlardan kapatabilirsin.'),T('Evet, haber ver'),()=>Bildirim.iste())}
@@ -1832,7 +1846,7 @@ function goster(id){if(id!=='ekranBJ'&&sonEkran==='ekranBJ'&&typeof BJ!=='undefi
 document.querySelectorAll('[data-geri]').forEach(b=>b.onclick=()=>goster('ekranAna'));
 document.querySelectorAll('[data-sekme]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-sekme]').forEach(x=>x.classList.toggle('sec',x===b));
  document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.sekme)});
-const ODA_RENK=[['#3cb65b','#0e4a1f'],['#3a7fc8','#0f2f5a'],['#c83a3a','#4a0a0a'],['#8a4ac8','#24093a']];let secOda=-1;
+const ODA_RENK=[['#3cb65b','#0e4a1f'],['#3a7fc8','#0f2f5a'],['#e08a2e','#4a2508'],['#c83a3a','#4a0a0a'],['#8a4ac8','#24093a'],['#d4af37','#4a3608'],['#b3315a','#3a0716'],['#2ab3b3','#063a3a']];let secOda=-1;
 const MASA_TUR=[[9,'holdem'],[6,'holdem'],[5,'holdem'],[2,'holdem'],[9,'holdem'],[3,'holdem'],[6,'holdem'],[5,'holdem'],[2,'holdem']];
 function odaMasalari(r){const o=[];for(let i=0;i<MASA_TUR.length;i++){const no=(r+1)*100+i+1,h=Math.imul(no,2654435761)>>>0,[ks,oy]=MASA_TUR[i];o.push({no,ks,oy,bot:Math.min(ks-1,(ks===9?4:1)+(h%(ks===9?5:5))),hizli:i%3===2})}return o.sort((a,b)=>b.bot/b.ks-a.bot/a.ks||a.no-b.no)}
 const KS_EK={2:"2'li",3:"3'lü",5:"5'li",6:"6'lı",9:"9'lu"},masaTurAd=x=>x.ks===2?'Heads-up · 2\'li':(x.oy==='omaha'?'Omaha ':'Hold\'em ')+KS_EK[x.ks];
@@ -1870,14 +1884,14 @@ function lobiCiz(){const l=sv(v.xp);if(secOda<0)secOda=uygunOda();
  // haber bandı
  const is=v.ist,h=['♠ Hoş geldin'+(v.ad?', '+v.ad:'')+'! Masalar açık.'];
  if(is.pot)h.push('🏅 En büyük potun: '+tamSayi(is.pot)+' fasulye');if(is.kaz)h.push('🃏 Kazandığın el: '+tamSayi(is.kaz)+' / '+tamSayi(is.el));
- if(is.sng)h.push('🏆 Sit & Go birinciliğin: '+is.sng);h.push('Her gün 5.000 hediye fasulye');h.push('💡 İpucu: İkili per ve as-papaz her pozisyondan oynanır');
+ if(is.sng)h.push('🏆 Sit & Go birinciliğin: '+is.sng);h.push('Her gün 250.000 hediye fasulye');h.push('💡 İpucu: İkili per ve as-papaz her pozisyondan oynanır');
  h.push('💡 İpucu: Telefonu yan çevir, masa bütün ekranı kaplasın');h.push('💡 İpucu: Bir oyuncuya dokunup ona içki ısmarlayabilirsin');h.push('⭐ Seviye atladıkça yeni masalar açılır');
  $('haber').textContent=h.join('      ♦      ');ustGuncelle()}
 $('hemenOyna').onclick=()=>{const m=NAKIT[uygunOda()],hz=v.masaHiz===2;nakitOtur(m,6,m.ad+' · Klasik 9\'lu'+(hz?' ⚡':''),hz,'koltuk=9;oyun=holdem')};
 $('hizliSng').onclick=()=>sngKatil(SNG[uygunSng()]);
 $('hizliArk').onclick=()=>{document.querySelector('[data-sekme=ark]').click();$('uygulamaLobi2').scrollIntoView({behavior:'smooth'})};
 // ---- masa kurma (Wi-Fi) ----
-const KURKOR=[[10,20,'10/20'],[100,200,'100/200'],[1000,2000,'1K/2K'],[10000,20000,'10K/20K']],KURGIRIS=[500,2500,10000],KURARALIK=[[20,100,'20–100 · kısa'],[20,200,'20–200 · klasik'],[50,250,'50–250 · derin']];let kurOda=-1,kurAralik=1;
+const KURKOR=NAKIT.map(m=>[m.k,m.b,kisa(m.k)+'/'+kisa(m.b)]),KURGIRIS=[25000,125000,500000,2500000],KURARALIK=[[20,100,'20–100 · kısa'],[20,200,'20–200 · klasik'],[50,250,'50–250 · derin']];let kurOda=-1,kurAralik=1;
 $('kurBtn').onclick=()=>{adGerekli();$('masaAdi').value=v.ad+' masası';$('masaSifre').value='';if(kurOda>=0){const o=NAKIT[kurOda],ix=KURKOR.findIndex(x=>x[1]===o.b);if(ix>=0)kor=ix;kurOda=-1}kurHiz=v.hiz||0;const ciz=()=>{
  secimCiz($('turSecim'),['Serbest masa','Sit & Go'],turTip,i=>{turTip=i;ciz()});$('korAlan').hidden=turTip===1;$('girisAlan').hidden=turTip===0;
  secimCiz($('korSecim'),KURKOR.map(x=>x[2]),kor,i=>kor=i);secimCiz($('girisSecim'),KURGIRIS.map(kisa),gSec,i=>gSec=i);
@@ -2057,7 +2071,7 @@ function elSonu(d,me){const is=v.ist;is.el++;let xp=2;gorevIlerle('el',1);if(d.o
   if(me.kaz>=d.buyuk*100)basarim('vurgun');if(me.hepsi)basarim('hepsi')}
  kaydet();xpEkle(xp)}
 function turnuvaSonu(d,t){if(v.sut&&/Shootout/.test(d.masa))return shootSonu(d,t);const der=t.derece,is=v.ist,ark=!!(v.oturum&&v.oturum.ark)||arkMasa();if(der<=3){gorevIlerle('sng3',1);if(!ark)ligPuan([0,150,80,50][der])}
- if(der===1){is.sng++;is.seri++;is.enSeri=Math.max(is.enSeri,is.seri);basarim('sng');if(!ark&&is.seri%3===0){v.cuzdan+=25000;basarim('hat');tost('Hat-trick! Üst üste 3 Sit & Go: +25.000 fasulye')}}else is.seri=0;
+ if(der===1){is.sng++;is.seri++;is.enSeri=Math.max(is.enSeri,is.seri);basarim('sng');if(!ark&&is.seri%3===0){v.cuzdan+=HAT_ODUL;basarim('hat');tost(T('Hat-trick! Üst üste 3 Sit & Go: +{0} fasulye',tamSayi(HAT_ODUL)))}}else is.seri=0;
  xpEkle(der===1?100:der===2?60:der===3?40:15);
  $('sonucKupa').textContent=der===1?'🏆':der<=3?'🏅':'🎖️';$('sonucBaslik').textContent=d.masa+' · '+der+'. oldun'+(t.odul&&!ark?' · +'+tamSayi(t.odul)+' fasulye':'');
  $('sonucListe').innerHTML=t.sonuc.map(r=>'<div class="sonucSatir'+(r[0]===der&&r[1]===d.koltuk[d.ben].ad?' ben':'')+'"><span>'+r[0]+'. '+esc(r[1])+'</span><span>'+(r[2]&&!ark?tamSayi(r[2])+' fasulye':ark&&r[0]<=3?'🏆🏅🏅'.match(/./gu)[r[0]-1]:'—')+'</span></div>').join('');
@@ -2089,7 +2103,7 @@ function hamleCiz(d,me){const h=$('hamleler');h.innerHTML='';const t=d.tur;
   b.onclick=()=>istek('/api/yukle',{t:tok,miktar:ek}).then(c=>{if(c.ok){v.cuzdan-=ek;v.oturum.yigin+=ek;kaydet();ustGuncelle()}});h.appendChild(b);
   // 1.30: oyun satın almaya zorlamaz; fasulyesi biten oyuncuya bedava fasulye yolu masada da gösterilir
   if(ek<d.buyuk){const y=document.createElement('button');y.className='b yesil';
-   if(toplamFis()<4000){y.textContent=T('Bedava 10.000 fasulye al');y.onclick=()=>$('bedavaAl').onclick()}
+   if(toplamFis()<DESTEK_ESIK){y.textContent=T('Bedava {0} fasulye al',tamSayi(DESTEK));y.onclick=()=>$('bedavaAl').onclick()}
    else{const kalan=BONUS_ARA-(Date.now()-(v.bonus||0));y.textContent=kalan>0?T('Bedava fasulye: {0} dk sonra',Math.ceil(kalan/6e4)):T('Bedava {0} fasulye al',tamSayi(BONUS));y.disabled=kalan>0;y.onclick=()=>$('bonusAl').onclick()}
    h.appendChild(y)}
   return}
@@ -2144,11 +2158,11 @@ $('rehberTekrar').onclick=()=>{window.Rehber&&Rehber.sifirla();$('kuralModal').h
 function tohum(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function strTohum(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 function gunAnahtar(t){const d=new Date(t||Date.now());return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-const GOREV=[['el10','10 el oyna','el',10,1500],['el25','25 el oyna','el',25,3000],['kaz3','3 el kazan','kaz',3,2000],['kaz8','8 el kazan','kaz',8,4000],
- ['pot20','20 büyük körlük bir pot kazan','pot20',1,2500],['uclu','Üçlü ya da daha iyi bir elle kazan','el3',1,2500],['renk','Renk ya da daha iyi bir elle kazan','el5',1,5000],
- ['omaha5',"Omaha'da 5 el oyna",'omaha',5,2000],['sng3',"Sit & Go'da ilk 3'e gir",'sng3',1,4000],['bj5',"Blackjack'te 5 el kazan",'bjKaz',5,2500],
- ['hepsi','«Hepsi!» deyip eli kazan','hepsi',1,3000],['hediye','Bir hediye ısmarla','hediye',1,1000]];
-const SANDIK=5000;
+const GOREV=[['el10','10 el oyna','el',10,75000],['el25','25 el oyna','el',25,150000],['kaz3','3 el kazan','kaz',3,100000],['kaz8','8 el kazan','kaz',8,200000],
+ ['pot20','20 büyük körlük bir pot kazan','pot20',1,125000],['uclu','Üçlü ya da daha iyi bir elle kazan','el3',1,125000],['renk','Renk ya da daha iyi bir elle kazan','el5',1,250000],
+ ['omaha5',"Omaha'da 5 el oyna",'omaha',5,100000],['sng3',"Sit & Go'da ilk 3'e gir",'sng3',1,200000],['bj5',"Blackjack'te 5 el kazan",'bjKaz',5,125000],
+ ['hepsi','«Hepsi!» deyip eli kazan','hepsi',1,150000],['hediye','Bir hediye ısmarla','hediye',1,50000]];
+const SANDIK=250000,HAT_ODUL=1250000;
 function gorevHazirla(){const g=gunAnahtar();if(v.gorev&&v.gorev.gun===g)return v.gorev;
  const r=tohum(strTohum(g+(v.ad||''))),havuz=GOREV.map(x=>x[0]),ids=[];
  while(ids.length<3){const i=Math.floor(r()*havuz.length);const id=havuz.splice(i,1)[0];if(id==='el25'&&ids.includes('el10'))continue;if(id==='el10'&&ids.includes('el25'))continue;if(id==='kaz8'&&ids.includes('kaz3'))continue;if(id==='kaz3'&&ids.includes('kaz8'))continue;ids.push(id)}
@@ -2178,7 +2192,7 @@ function ligYeni(kume,h){const r=tohum(strTohum('lig'+h+(v.ad||''))),isim=LIG_IS
  for(let i=0;i<19;i++){const n=isim.splice(Math.floor(r()*isim.length),1)[0];rk.push({ad:n,av:LIG_AV[Math.floor(r()*LIG_AV.length)],F:Math.round(1700*LIG_KAT[kume]*(0.15+r()*1.9)),a:0.7+r()*0.7})}
  return {h,kume,puan:0,rk}}
 function ligPuanlari(L,t){const f=Math.max(0,Math.min(1,((t||Date.now())-L.h)/(7*864e5)));return L.rk.map(x=>({ad:x.ad,av:x.av,p:Math.floor(x.F*Math.pow(f,x.a)),bot:true}))}
-function ligOdul(sira,kume){const b=sira===1?50000:sira<=3?25000:sira<=5?15000:sira<=15?5000:2000;return Math.round(b*(1+kume*0.5))}
+function ligOdul(sira,kume){const b=sira===1?2500000:sira<=3?1250000:sira<=5?750000:sira<=15?250000:100000;return Math.round(b*(1+kume*0.5))}
 function ligSirala(L,t){const l=ligPuanlari(L,t).concat([{ad:(v.ad||'Sen'),av:v.av,p:L.puan,ben:true}]);l.sort((a,b)=>b.p-a.p||(a.ben?-1:1));return l}
 function ligHazirla(){const h=haftaBasi();if(!v.lig){v.lig=ligYeni(0,h);kaydet();return v.lig}
  if(v.lig.h!==h){const L=v.lig,son=ligSirala(L,L.h+7*864e5),sira=son.findIndex(x=>x.ben)+1,od=ligOdul(sira,L.kume);
@@ -2194,8 +2208,8 @@ function ligCiz(){const L=ligHazirla(),l=ligSirala(L),kal=L.h+7*864e5-Date.now()
   return '<div class="ligSatir'+z+(x.ben?' ben':'')+'"><span class="no">'+s+'</span><span class="sAv">'+avH(x.av)+'</span><span class="ad">'+esc(x.ad)+(x.bot?' 🤖':' (sen)')+'</span><span class="od">+'+kisa(ligOdul(s,L.kume))+'</span><span class="p">'+tamSayi(x.p)+'</span></div>'}).join('')}
 $('ligKart').onclick=()=>$('siralamaBtn').click();
 // ---- görünüm (fasulyeyle alınan kozmetik) ----
-const KOZ_MASA=[['yesil','Klasik yeşil',0,'a/masa_y.webp'],['lacivert','Gece mavisi',50000,'a/masa_y_lacivert.webp'],['bordo','Bordo kadife',75000,'a/masa_y_bordo.webp'],['mor','Mor salon',100000,'a/masa_y_mor.webp'],['siyah','Gece kulübü',150000,'a/masa_y_siyah.webp']];
-const KOZ_ARKA=[['kirmizi','Kırmızı',0,'a/arka.webp'],['mavi','Mavi',40000,'a/arka_mavi.webp'],['yesil','Yeşil',40000,'a/arka_yesil.webp'],['siyah','Siyah altın',80000,'a/arka_siyah.webp']];
+const KOZ_MASA=[['yesil','Klasik yeşil',0,'a/masa_y.webp'],['lacivert','Gece mavisi',2500000,'a/masa_y_lacivert.webp'],['bordo','Bordo kadife',3750000,'a/masa_y_bordo.webp'],['mor','Mor salon',5000000,'a/masa_y_mor.webp'],['siyah','Gece kulübü',7500000,'a/masa_y_siyah.webp']];
+const KOZ_ARKA=[['kirmizi','Kırmızı',0,'a/arka.webp'],['mavi','Mavi',2000000,'a/arka_mavi.webp'],['yesil','Yeşil',2000000,'a/arka_yesil.webp'],['siyah','Siyah altın',4000000,'a/arka_siyah.webp']];
 function kozHazirla(){v.koz=v.koz||{sahip:{masa_yesil:1,arka_kirmizi:1},masa:'yesil',arka:'kirmizi'};return v.koz}
 function kozUygula(){const k=kozHazirla();document.body.dataset.masa=k.masa;document.body.dataset.arka=k.arka}
 function kozCiz(kap){const k=kozHazirla();kap.innerHTML='';
@@ -2229,7 +2243,7 @@ window.vardanBack=()=>{const ac=id=>{const e=$(id);return !!(e&&!e.hidden)},gizl
  if(ac('girisModal')){$('girisVazgec').click();return true}
  if(ac('sonucModal')){kalk();return true}
  // 7) oyun ekranları
- if(ac('ekranMasa')){const sk=$('sohbetKutu');if(sk&&!sk.classList.contains('kapali')){sk.classList.add('kapali');return true}$('kalkBtn').click();return true}
+ if(ac('ekranMasa')){if(!tok&&!izle)return true;const sk=$('sohbetKutu');if(sk&&!sk.classList.contains('kapali')){sk.classList.add('kapali');return true}$('kalkBtn').click();return true}
  if(ac('ekranSlot')){$('slotLobi').click();return true}
  if(ac('ekranSlotSalon')){$('salonLobi').click();return true}
  if(ac('ekranRulet')){$('rlLobi').click();return true}
@@ -2300,7 +2314,7 @@ function dukkanCiz(){const g=$('dIzgara');g.innerHTML='';const s=HEDIYE.find(h=>
   g.appendChild(b)})}
 $('dukkanBtn').onclick=()=>{goster('ekranHediye');dukkanCiz()};
 // ---- blackjack: 6 deste, krupiye 17'de durur, blackjack 3:2, ikiye katlama, 3 kereye kadar bölme ----
-const BJF=[[10,'#f2f2f2','#333'],[50,'#d62b2b','#fff'],[100,'#2a2a2a','#fff'],[500,'#7b3fb3','#fff'],[1000,'#e0a800','#3a2600'],[5000,'#1f6fd6','#fff'],[25000,'#1f9e4a','#fff']];
+const BJF=[[500,'#f2f2f2','#333'],[2500,'#d62b2b','#fff'],[10000,'#2a2a2a','#fff'],[50000,'#7b3fb3','#fff'],[250000,'#e0a800','#3a2600'],[1000000,'#1f6fd6','#fff'],[5000000,'#1f9e4a','#fff'],[25000000,'#b3315a','#fff']];
 const BJ={deste:[],bahis:0,son:0,eller:[],kr:[],aktif:0,durum:'bahis',nesil:0,gor:new Set(),acik:false};
 const bjBekle=ms=>new Promise(r=>setTimeout(r,ms));
 function bjRast(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
@@ -2313,14 +2327,14 @@ const bjEl=()=>BJ.eller[BJ.aktif];
 // 1.9 · 5 koltuklu masa: soldan sağa p0..p4, sen ortadasın (p2). Krupiye kendi solundan (ekranda sağdan) başlar.
 const BJ_SIRA=[4,3,2,1,0],BJ_BOT=[['Selin','p01'],['Kemal','p02'],['Rıza','p03'],['Leyla','p04'],['Ece','p05'],['Mert','p06'],['Tayfun','p07'],['Cem','p08']].map((x,i)=>DIL.adlar&&DIL.adlar.bot?[DIL.adlar.bot[i],x[1]]:x);
 BJ.yer=[null,null,'sen',null,null];BJ.siraI=0;
-function bjBotYeni(){const kul=BJ.yer.filter(x=>x&&x!=='sen').map(x=>x.ad),bos=BJ_BOT.filter(b=>!kul.includes(b[0]));const [ad,av]=bos[bjRast(bos.length)];
- return {ad,av,yig:[4000,8000,15000,30000][bjRast(4)],bahis:0,eller:[],tarz:bjRast(3)}}
+function bjBotYeni(){const kul=BJ.yer.filter(x=>x&&x!=='sen').map(x=>x.ad),bos=BJ_BOT.filter(b=>!kul.includes(b[0])&&b[1]!==v.av&&b[0]!==v.ad&&!BJ.yer.some(x=>x&&x!=='sen'&&x.av===b[1]));const [ad,av]=bos[bjRast(bos.length)];
+ return {ad,av,yig:((BJ.oda&&BJ.oda.min)||500)*[40,80,150,300][bjRast(4)],bahis:0,eller:[],tarz:bjRast(3)}}
 function bjMasaDoldur(){if(BJ.yer.some(x=>x&&x!=='sen'))return;[0,1,3,4].forEach(p=>{BJ.yer[p]=bjBotYeni()});const bos=[0,1,3,4][bjRast(5)];if(bos!==undefined)BJ.yer[bos]=null}
 function bjBotlar(){return BJ.yer.map((x,p)=>x&&x!=='sen'?p:-1).filter(p=>p>=0)}
-function bjBotDegis(){bjBotlar().forEach(p=>{const b=BJ.yer[p];if(b.yig<50||bjRast(14)===0)BJ.yer[p]=null});
+function bjBotDegis(){bjBotlar().forEach(p=>{const b=BJ.yer[p];if(b.yig<((BJ.oda&&BJ.oda.min)||500)||bjRast(14)===0)BJ.yer[p]=null});
  [0,1,3,4].forEach(p=>{if(!BJ.yer[p]&&bjRast(3)===0)BJ.yer[p]=bjBotYeni()})}
-function bjBotMiktar(b){const O=BJ.oda||{min:10,max:5000},taban=O.min*[1,1,2,3,5,10][bjRast(6)],c=[.5,1,1,2,3][bjRast(5)]*(b.tarz+1)/2;let m=Math.round(taban*c/10)*10;
- const d=[10,50,100,500,1000,5000,25000];m=d.reduce((a,x)=>Math.abs(x-m)<Math.abs(a-m)?x:a,10)*(1+bjRast(2));return Math.max(O.min,Math.min(m,b.yig,O.max))}
+function bjBotMiktar(b){const O=BJ.oda||{min:500,max:250000},taban=O.min*[1,1,2,3,5,10][bjRast(6)],c=[.5,1,1,2,3][bjRast(5)]*(b.tarz+1)/2;let m=Math.round(taban*c/10)*10;
+ const d=BJF.map(x=>x[0]);m=d.reduce((a,x)=>Math.abs(x-m)<Math.abs(a-m)?x:a,d[0])*(1+bjRast(2));return Math.max(O.min,Math.min(m,b.yig,O.max))}
 async function bjBotBahis(){const n=BJ.nesil;for(const p of [4,3,1,0]){const b=BJ.yer[p];if(!b||b.bahis)continue;await bjBekle(350+bjRast(500));if(n!==BJ.nesil||BJ.durum!=='bahis')return;
  if(!BJ.yer[p])continue;b.bahis=bjBotMiktar(b);b.yig-=b.bahis;cal('fis',0,.45);bjCiz()}}
 function bjYigin(n){return fasulye(Math.max(1,Math.round(n/10)))}
@@ -2393,7 +2407,7 @@ setInterval(bjTik,200);
 async function bjDagit(oto){if(BJ.durum!=='bahis'||!BJ.oda)return;if(BJ.bahis>0&&BJ.yigin<BJ.bahis){if(!oto){tost('Cüzdanında yeterli fasulye yok');return}BJ.bahis=0}
  if(BJ.bahis<BJ.oda.min){if(!oto)return;if(!bjBotlar().length){BJ.bahisBitis=Date.now()+bjMs().b;return}BJ.bahis=0}
  const n=++BJ.nesil,izl=BJ.bahis<BJ.oda.min;BJ.bahisBitis=0;if(!izl){BJ.yigin-=BJ.bahis;BJ.son=BJ.bahis;bjKaydet();cal('fis')}
- bjBotlar().forEach(p=>{const b=BJ.yer[p];if(!b.bahis&&b.yig>=10){b.bahis=bjBotMiktar(b);b.yig-=b.bahis}b.eller=b.bahis?[{k:[],b:b.bahis}]:[];b.aktif=0});
+ bjBotlar().forEach(p=>{const b=BJ.yer[p];if(!b.bahis&&b.yig>=((BJ.oda&&BJ.oda.min)||500)){b.bahis=bjBotMiktar(b);b.yig-=b.bahis}b.eller=b.bahis?[{k:[],b:b.bahis}]:[];b.aktif=0});
  BJ.eller=izl?[]:[{k:[],b:BJ.bahis}];BJ.kr=[];BJ.aktif=0;BJ.acik=false;BJ.gor=new Set();BJ.siraI=0;BJ.botSira=-1;BJ.durum='dagit';$('bjSonuc').hidden=true;bjCiz();
  const hedef=p=>p===2?BJ.eller[0]:BJ.yer[p]&&BJ.yer[p].eller[0];
  for(let tur=0;tur<2;tur++){for(const p of BJ_SIRA){const e=hedef(p);if(!e)continue;await bjBekle(300);if(n!==BJ.nesil)return;e.k.push(bjCek());cal('kart');bjCiz()}
@@ -2459,7 +2473,7 @@ function bjHemenBitir(){BJ.nesil++;const e0=BJ.eller[0];if(!e0)return;BJ.eller.f
  if(!BJ.eller.every(e=>bjDeg(e.k).t>21))while(bjDeg(BJ.kr).t<17)BJ.kr.push(bjCek());const net=bjSonuclandir(true);
  tost('Elin bitirildi: '+(net>0?'+':net<0?'−':'')+tamSayi(Math.abs(net))+' fasulye')}
 // ---- Blackjack masaları: bahis aralıklı odalar, masaya fasulye götürme ----
-const BJ_ODA=[{ad:'Acemi Masası',min:10,max:500,sv:1,renk:'yesil'},{ad:'Salon',min:100,max:5000,sv:1,renk:'mavi'},{ad:'Hızlı Masa',min:50,max:2500,sv:2,renk:'turuncu',hizli:1},{ad:'Yüksek Bahis',min:1000,max:50000,sv:5,renk:'mor'},{ad:'VIP Salonu',min:10000,max:500000,sv:10,renk:'siyah'},{ad:'Elmas Masa',min:25000,max:1000000,sv:15,renk:'turkuaz'},{ad:'Milyoner Salonu',min:100000,max:5000000,sv:25,renk:'altin'},{ad:'Kraliyet Masası',min:500000,max:25000000,sv:35,renk:'bordo'}];
+const BJ_ODA=[{ad:'Acemi Masası',min:500,max:25000,sv:1,renk:'yesil'},{ad:'Salon',min:5000,max:250000,sv:1,renk:'mavi'},{ad:'Hızlı Masa',min:2500,max:125000,sv:2,renk:'turuncu',hizli:1},{ad:'Yüksek Bahis',min:50000,max:2500000,sv:5,renk:'mor'},{ad:'VIP Salonu',min:500000,max:25000000,sv:10,renk:'siyah'},{ad:'Elmas Masa',min:1250000,max:50000000,sv:15,renk:'turkuaz'},{ad:'Milyoner Salonu',min:5000000,max:250000000,sv:25,renk:'altin'},{ad:'Kraliyet Masası',min:25000000,max:1250000000,sv:35,renk:'bordo'}];
 BJ.oda=null;BJ.yigin=0;
 function bjKaydet(){v.bjMasa=BJ.oda?{i:BJ_ODA.indexOf(BJ.oda),y:BJ.yigin}:null;kaydet();ustGuncelle()}
 function bjOdalarCiz(){const L=$('bjOdaListe');L.innerHTML='';$('bjGiris').hidden=true;L.hidden=false;
@@ -2479,14 +2493,14 @@ $('bjLobi').onclick=()=>{if(BJ.oda&&['dagit','oyun','bekle','botlar','krupiye'].
 // ---- konsept lobi: sol menü, mod kartları, mağaza ----
 function sekmeAc(ad){const b=document.querySelector('[data-sekme='+ad+']');if(b)b.click();const p=$('uygulamaLobi2');if(p&&!p.hidden)p.scrollIntoView({behavior:'smooth',block:'start'})}
 function parlat(el){if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('parlak');void el.offsetWidth;el.classList.add('parlak')}
-function magazaAc(){kozCiz($('kozListe'));const g=$('mgListe'),hazir=Date.now()-v.hediye>=864e5,az=toplamFis()<4000&&!v.oturum,kalan=Math.max(0,864e5-(Date.now()-v.hediye));
+function magazaAc(){kozCiz($('kozListe'));const g=$('mgListe'),hazir=Date.now()-v.hediye>=864e5,az=toplamFis()<DESTEK_ESIK&&!v.oturum,kalan=Math.max(0,864e5-(Date.now()-v.hediye));
  const sat=(ik,bas,alt,dug,ok,fn)=>{const d=document.createElement('div');d.className='mgSatir';d.innerHTML='<img src="a/ik/'+ik+'.webp" alt=""><span><b>'+bas+'</b><small>'+alt+'</small></span>';
   const b=document.createElement('button');b.className='b '+(ok?'sari':'gri');b.textContent=dug;b.disabled=!ok;b.onclick=fn;d.appendChild(b);g.appendChild(d)};
  g.innerHTML='';
- sat('hediye','Günlük hediye · 5.000','Her 24 saatte bir',hazir?'Topla':Math.ceil(kalan/36e5)+' sa sonra',hazir,()=>{$('hediyeAl').click();magazaAc()});
- sat('fis','Destek paketi · 10.000','Fasulyen 4.000\'in altına düşünce',az?'Al':'Fasulyen yeterli',az,()=>{$('bedavaAl').click();magazaAc()});
- sat('basarim','Seviye ödülü','Her seviyede seviye × 500 fasulye','Masaya git',true,()=>{$('magazaModal').hidden=true;$('hemenOyna').click()});
- sat('turnuva','Başarım ödülleri','16 başarım, 500 ile 100.000 fasulye arası','Gör',true,()=>{$('magazaModal').hidden=true;$('basarimBtn').click()});
+ sat('hediye','Günlük hediye · 250.000','Her 24 saatte bir',hazir?'Topla':Math.ceil(kalan/36e5)+' sa sonra',hazir,()=>{$('hediyeAl').click();magazaAc()});
+ sat('fis','Destek paketi · 500.000','Fasulyen 200.000\'in altına düşünce',az?'Al':'Fasulyen yeterli',az,()=>{$('bedavaAl').click();magazaAc()});
+ sat('basarim','Seviye ödülü','Her seviyede seviye × 25.000 fasulye','Masaya git',true,()=>{$('magazaModal').hidden=true;$('hemenOyna').click()});
+ sat('turnuva','Başarım ödülleri','16 başarım, 25.000 ile 5.000.000 fasulye arası','Gör',true,()=>{$('magazaModal').hidden=true;$('basarimBtn').click()});
  $('magazaModal').hidden=false}
 document.querySelectorAll('#lMenu [data-git]').forEach(b=>b.onclick=()=>{const g=b.dataset.git;
  document.querySelectorAll('#lMenu [data-git]').forEach(x=>x.classList.toggle('sec',x===b));cal('pas',0,.4);
@@ -2496,9 +2510,9 @@ document.querySelectorAll('#lMenu [data-git]').forEach(b=>b.onclick=()=>{const g
 document.querySelectorAll('#modlar [data-mod]').forEach(b=>{if(b.id==='bjBtn'||b.id==='slotBtn'||b.id==='ruletBtn')return;b.onclick=()=>{const m=b.dataset.mod;cal('pas',0,.4);
  if(m==='texas')sekmeAc('masalar');else if(m==='sitgo')sekmeAc('sng');else if(m==='arkadas')sekmeAc('ark');else tost((m==='omaha'?'Omaha':'Shootout')+' bir sonraki sürümde geliyor')}});
 $('magazaBtn').onclick=()=>{cal('pas',0,.4);magazaAc()};$('ayarBtn').onclick=ayarAc;
-setInterval(()=>{const r=$('rozMagaza');if(r)r.hidden=!(Date.now()-v.hediye>=864e5||(toplamFis()<4000&&!v.oturum))},2000);
+setInterval(()=>{const r=$('rozMagaza');if(r)r.hidden=!(Date.now()-v.hediye>=864e5||(toplamFis()<DESTEK_ESIK&&!v.oturum))},2000);
 // ---- Shootout: üç aşama, her aşamada masada son kalan bir üst aşamaya geçer ----
-const SHOOT=[{ad:'Bronz Shootout',g:1000,sv:1},{ad:'Gümüş Shootout',g:5000,sv:3},{ad:'Altın Shootout',g:25000,sv:8}];
+const SHOOT=[{ad:'Bronz Shootout',g:50000,sv:1},{ad:'Gümüş Shootout',g:250000,sv:3},{ad:'Altın Shootout',g:1250000,sv:8},{ad:'Elmas Shootout',g:5000000,sv:15}];
 const SHOOT_ODUL={1:[1],2:[3],3:[20,5,2]};
 function shootoutAc(){const g=$('mgListe'),l=sv(v.xp);g.innerHTML='';
  $('magazaModal').querySelector('h2').textContent='🏆 Shootout';
@@ -2599,5 +2613,6 @@ function perdeSesi(A){if(!A)return null;
 <script src="a/hesap.js"></script>
 <script src="a/profil.js"></script>
 <script src="a/uyelik.js"></script>
+<script src="a/odeme.js"></script>
 <script src="a/tanitim.js"></script>
 <script src="a/krupiye.js"></script></body></html>

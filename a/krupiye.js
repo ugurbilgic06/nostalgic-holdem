@@ -7,7 +7,7 @@
     {f: 'a/kr/k0.webp', ad: 'Elif'}, {f: 'a/kr/k1.webp', ad: 'Kerem'}, {f: 'a/kr/k2.webp', ad: 'Ayla'},
     {f: 'a/kr/k3.webp', ad: 'Rıfat'}, {f: 'a/kr/k4.webp', ad: 'Nora'}, {f: 'a/kr/k5.webp', ad: 'Mina'}
   ];
-  const VARDIYA = 15 * 60e3, TUTAR = [50, 250, 1000, 5000, 25000];
+  const VARDIYA = 15 * 60e3, TUTAR = [2500, 12500, 50000, 250000, 1250000];
   const TESEKKUR = ['Çok teşekkür ederim, {0}! Bol şans!', 'Ne naziksin {0}, sağ ol!', 'Teşekkürler {0}! Kartlar seninle olsun.', 'Eksik olma {0}! İyi oyunlar.', 'Çok incesin {0}, teşekkür ederim!'];
   const yer = {}; // anahtar → {i, bas, el}
 

@@ -15,8 +15,8 @@
   // ================= SLOT SALONU (19 makine, motor: a/slotlar.js) =================
   const SM = window.SlotMotor;
   SM.rngAyarla(() => rnd(1 << 30) / (1 << 30));
-  const BAHIS = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 25000, 50000];
-  const BAHIS_UST = [0, 500, 5000, 25000, 50000];
+  const BAHIS = [500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1250000, 2500000];
+  const BAHIS_UST = [0, 25000, 250000, 1250000, 2500000];
   const CIZGI_RENK = ['#ffd54a', '#4fc3f7', '#81c784', '#ff8a65', '#ba68c8', '#f06292', '#4dd0e1', '#aed581', '#ffb74d', '#9575cd'];
   const S = {m: null, bi: 1, durum: {}, donuyor: false, oto: 0, son: 0, boyut: null};
   const bekle = ms => new Promise(ok => setTimeout(ok, ms));
