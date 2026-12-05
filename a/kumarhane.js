@@ -12,6 +12,51 @@
   const ist = () => (v.ist.kh = v.ist.kh || {sc: 0, sk: 0, se: 0, rt: 0, rk: 0, re: 0});
   const seviyeSinir = () => { const s = sv(v.xp); return s < 5 ? 1 : s < 10 ? 2 : s < 20 ? 3 : 4; };
 
+
+  // ================= KUMARHANE ORTAMI (1.42) =================
+  // Slot salonunda kısık, döngülü makine sesi (a/kh_ortam.mp3, sentezlendi). Ayarlar'dan ya da başlıktaki düğmeden kapanır.
+  const ORTAM_SES = .2;
+  let ortamEl = null, ortamKis = 0;
+  const ortamAcik = () => v.ses && (v.sesAyar || {}).ortam !== false;
+  window.ortamGuncelle = () => {
+    const cal2 = ortamAcik() && document.body.classList.contains('slotta') && !document.hidden;
+    if (cal2) {
+      if (!ortamEl) { ortamEl = new Audio('a/kh_ortam.mp3'); ortamEl.loop = true; ortamEl.preload = 'auto'; }
+      ortamEl.volume = Date.now() < ortamKis ? ORTAM_SES * .35 : ORTAM_SES;
+      if (ortamEl.paused) ortamEl.play().catch(() => {});
+    } else if (ortamEl && !ortamEl.paused) ortamEl.pause();
+    document.querySelectorAll('.ortamBtn').forEach(b => b.classList.toggle('kapali', !ortamAcik()));
+  };
+  document.addEventListener('visibilitychange', () => window.ortamGuncelle());
+  document.querySelectorAll('.ortamBtn').forEach(b => b.onclick = () => { v.sesAyar = v.sesAyar || {}; if (!v.ses) { v.ses = true; v.sesAyar.ortam = true; } else v.sesAyar.ortam = v.sesAyar.ortam === false; kaydet(); cal('pas', 0, .4); ustGuncelle(); tost(ortamAcik() ? T('Kumarhane sesi açık') : T('Kumarhane sesi kapalı')); });
+  // büyük kazançta ortam sesi kısa süre kısılır ki kutlama duyulsun
+  function ortamKisik(ms) { ortamKis = Date.now() + ms; window.ortamGuncelle(); setTimeout(() => window.ortamGuncelle(), ms + 50); }
+  // makinenin tepesindeki ışık: kazançta yanıp söner, büyük kazançta döner
+  let isikZ = 0;
+  function tepeIsik(tur) {
+    const L = $('tepeIsik'); if (!L) return; clearTimeout(isikZ); L.className = 'tepeIsik'; void L.offsetWidth; L.classList.add(tur);
+    if (tur === 'buyuk') ortamKisik(6000);
+    isikZ = setTimeout(() => { L.className = 'tepeIsik'; }, tur === 'buyuk' ? 6000 : tur === 'orta' ? 2400 : 1500);
+  }
+  // havai fişek: tam ekran tuval, kısa süre
+  function havaiFisek(ms) {
+    if (matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = document.createElement('canvas'); cv.className = 'havaiFisek'; document.body.appendChild(cv);
+    const dpr = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
+    const c = cv.getContext('2d'); c.scale(dpr, dpr);
+    const RENK = ['#ffd23b', '#ff5a3b', '#fff6c8', '#7fe0ff', '#c58bff', '#7dff9a'], P = []; let son = 0; const bas = performance.now();
+    const patla = () => { const x = W * (.15 + Math.random() * .7), y = H * (.12 + Math.random() * .35), r = RENK[Math.floor(Math.random() * RENK.length)], n = 46 + Math.floor(Math.random() * 30);
+      for (let i = 0; i < n; i++) { const a = Math.PI * 2 * i / n, h = 2.2 + Math.random() * 2.6; P.push({x, y, vx: Math.cos(a) * h, vy: Math.sin(a) * h, o: 1, r}); } cal('pas', 0, .25); };
+    const kare = t => {
+      const gec = t - bas; if (gec < ms - 900 && t - son > 380) { son = t; patla(); }
+      c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'lighter';
+      for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.x += p.vx; p.y += p.vy; p.vy += .045; p.vx *= .985; p.vy *= .985; p.o -= .013; if (p.o <= 0) { P.splice(i, 1); continue; }
+        c.globalAlpha = p.o; c.fillStyle = p.r; c.beginPath(); c.arc(p.x, p.y, 2.2, 0, 7); c.fill(); }
+      if (gec < ms || P.length) requestAnimationFrame(kare); else cv.remove();
+    };
+    requestAnimationFrame(kare);
+  }
+  window.__kh = {tepeIsik: x => tepeIsik(x), havaiFisek: x => havaiFisek(x), ortam: () => ortamEl};
   // ================= SLOT SALONU (20 makine, motor: a/slotlar.js) =================
   const SM = window.SlotMotor;
   SM.rngAyarla(() => rnd(1 << 30) / (1 << 30));
@@ -497,7 +542,8 @@
       v.cuzdan += kaz; I.sk++; if (kaz > I.se) I.se = kaz;
       const kat = kaz / b, az = !bonusta && kaz < b; kazancYaz(kaz, kat, az); S.son = kaz;
       // bahsin altındaki dönüş kutlanmaz (kazanç gibi gösterilmez)
-      if (az) cal('fis', 0, .3); else cal('topla'); if (kat >= 5) cal('kazan', 200); if (kat >= 20) parti((kat >= 50 ? 'Muhteşem kazanç! +' : 'Büyük kazanç! +') + kisa(kaz)); if (kat >= 10) ligPuan(5);
+      if (az) cal('fis', 0, .3); else { cal('topla', 0, .6); cal(kat >= 20 ? 'kh_buyuk' : kat >= 5 ? 'kh_orta' : 'kh_kucuk', 120, kat >= 20 ? 1 : .75); tepeIsik(kat >= 20 ? 'buyuk' : kat >= 5 ? 'orta' : 'yan'); }
+      if (kat >= 20) { parti((kat >= 50 ? 'Muhteşem kazanç! +' : 'Büyük kazanç! +') + kisa(kaz)); havaiFisek(kat >= 50 ? 5200 : 3600); } if (kat >= 10) ligPuan(5);
     } else if (!r.adimlar.some(a => a.tip === 'tut')) cal('pas', 0, .35);
     if (!bonusta) xpEkle(1);
     if (!bonusta && kaz < b && !r.olay) { const x = sansAl(m.id); x.n++; x.d += b * SANS_PAY; }
@@ -509,7 +555,8 @@
     if (r.olay === 'tut') { await banner('TUT VE ÇEVİR!', '3 tekrar çevirme · her yeni torba hakkı 3\'e tamamlar'); }
     if (r.olay === 'tutBitti') {
       const son = r.adimlar[0].son;
-      for (const [a, j] of (son.jp || [])) { cal('kazan'); await banner(a + '!', '+' + tamSayi(Math.floor(j))); }
+      if ((son.jp || []).length || son.dolu) { cal('kh_buyuk'); tepeIsik('buyuk'); havaiFisek(son.dolu ? 6000 : 4200); }
+      for (const [a, j] of (son.jp || [])) { await banner(a + '!', '+' + tamSayi(Math.floor(j))); }
       await banner(son.dolu ? (m.jp ? 'GRAND!' : 'BÜYÜK ÖDÜL!') : m.jp ? T(m.bonusAd === 'para' ? 'PARALAR TOPLANDI' : 'ATEŞ TOPLARI TOPLANDI') : 'TORBALAR TOPLANDI', '+' + tamSayi(kaz));
     }
     if (r.olay === 'kumbara') { const kk = r.adimlar[r.adimlar.length - 1].kumbaraKir; parti(T('Kumbara kırıldı! +{0}', kisa(Math.floor(kk)))); await banner(T('KUMBARA KIRILDI!'), '+' + tamSayi(Math.floor(kk))); }
