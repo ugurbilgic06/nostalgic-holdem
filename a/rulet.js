@@ -394,7 +394,7 @@
       else R.botBahis.push({bot: b, a: null, m: 0}); // bu el pas
       cal('fis', 0, .25); fisCiz(); oyuncuCiz();
       botlarOynasin();
-    }, 900 + rnd(2200));
+    }, H().botAdim[0] + rnd(H().botAdim[1]));
   }
   function tabloTemizleBot() { if (R.temizle) tabloTemizle(); }
 
@@ -460,25 +460,28 @@
 
   // ---------- çevirme ----------
   // ---------- süreli tur (1.34): gerçek masadaki gibi bahis süresi, süre dolunca çark kendiliğinden döner ----------
-  const TUR_SURE = 20000, SON_UYARI = 5000;
+  // 1.51: klasik ve hızlı masa
+  const HIZ = {klasik: {tur: 20000, son: 5000, don3: 7200, don: 5200, ara: 5500, bot: 3200, temiz: 6500, pano: 2400, botAdim: [900, 2200]},
+    hizli: {tur: 9000, son: 3000, don3: 5000, don: 3800, ara: 3200, bot: 1600, temiz: 3800, pano: 1500, botAdim: [400, 1000]}};
+  const H = () => HIZ[R.hizli ? 'hizli' : 'klasik'];
   function saatYaz() {
     const C = $('rlCevir'); if (!C) return;
     const k = R.donuyor ? 0 : Math.max(0, (R.bitis || 0) - Date.now());
     const yeni = !R.donuyor && !R.bitis && R.sonraki ? Math.max(0, Math.ceil((R.sonraki - Date.now()) / 1000)) : 0;
     $('rlSure').textContent = R.donuyor ? '' : R.bitis ? Math.ceil(k / 1000) : (yeni || '');
-    $('rlSureBar').style.transform = 'scaleX(' + (k / TUR_SURE).toFixed(3) + ')';
-    C.classList.toggle('son', !R.donuyor && k <= SON_UYARI); C.classList.toggle('kapali', !!R.donuyor || !R.bitis);
-    $('rlSureY').textContent = R.donuyor ? T('Bahisler kapandı') : !R.bitis ? T('Yeni tur') : k <= SON_UYARI ? T('Son bahisler!') : T('Bahisler açık');
+    $('rlSureBar').style.transform = 'scaleX(' + (k / H().tur).toFixed(3) + ')';
+    C.classList.toggle('son', !R.donuyor && k <= H().son); C.classList.toggle('kapali', !!R.donuyor || !R.bitis);
+    $('rlSureY').textContent = R.donuyor ? T('Bahisler kapandı') : !R.bitis ? T('Yeni tur') : k <= H().son ? T('Son bahisler!') : T('Bahisler açık');
   }
   function turBasla() {
     clearInterval(R.saatZ); clearTimeout(R.turZ);
     if (!R.acik || R.donuyor) return;
-    R.bitis = Date.now() + TUR_SURE; R.sonUyari = 0; saatYaz();
+    R.bitis = Date.now() + H().tur; R.sonUyari = 0; saatYaz();
     R.saatZ = setInterval(() => {
       if (!R.acik) { clearInterval(R.saatZ); return; }
       if (R.donuyor) return;
       const k = R.bitis - Date.now();
-      if (k <= SON_UYARI && !R.sonUyari) { R.sonUyari = 1; cal('zil', 0, .45); }
+      if (k <= H().son && !R.sonUyari) { R.sonUyari = 1; cal('zil', 0, .45); }
       if (k <= 0) { clearInterval(R.saatZ); R.saatZ = 0; basBitir(true); ruletCevir(); }
       saatYaz();
     }, 200);
@@ -498,7 +501,7 @@
     ruletUst(); saatYaz();
     durumYaz(T('Bahisler kapandı')); $('ekranRulet').classList.add('donus');
     sonucKapat();
-    const sonuc = rnd(37), sure = R.cark3d ? 7200 : 5200;
+    const sonuc = rnd(37), sure = R.cark3d ? H().don3 : H().don;
     tikSay = 0; topYuvarlan(sure * (R.cark3d ? .66 : .7) / 1000);
     await R.cark.cevir(sonuc, sure);
     // ödemeler
@@ -542,12 +545,12 @@
     for (const [a, m] of Object.entries(oyuncuBahis)) { const [x, y] = fisYeri(a), k = tutar(a, sonuc); $('rlFisler').insertAdjacentHTML('beforeend', '<div class="rlF ' + (k ? 'kaz' : 'kay') + '" style="left:' + x + 'px;top:' + y + 'px">' + cipHtml(m) + (k ? '<em>+' + kisa(Math.floor(m * katsayi(a))) + '</em>' : '') + '</div>'); }
     R.botBahis.forEach(b => { if (!b.a) return; const [x, y] = fisYeri(b.a), o = R.bot.indexOf(b.bot); $('rlFisler').insertAdjacentHTML('beforeend', '<div class="rlB ' + (tutar(b.a, sonuc) ? 'kaz' : 'soluk') + '" style="left:' + (x + 9 + o * 3) + 'px;top:' + (y - 9 + o * 2) + 'px;--c:' + b.bot.renk + '"></div>'); });
     durumYaz(net > 0 ? T('Kazandın! +{0}', tamSayi(odeme)) : odeme ? T('Geri dönen') + ' ' + tamSayi(odeme) : T('Bahislerinizi koyun'));
-    setTimeout(() => $('ekranRulet').classList.remove('donus'), 2400);
-    R.temizleZ = setTimeout(() => { if (R.temizle) { tabloTemizle(); ruletUst(); } }, 6500);
-    setTimeout(botlarOynasin, 3200);
-    R.bitis = 0; R.sonraki = Date.now() + 5500; saatYaz();
+    setTimeout(() => $('ekranRulet').classList.remove('donus'), H().pano);
+    R.temizleZ = setTimeout(() => { if (R.temizle) { tabloTemizle(); ruletUst(); } }, H().temiz);
+    setTimeout(botlarOynasin, H().bot);
+    R.bitis = 0; R.sonraki = Date.now() + H().ara; saatYaz();
     clearInterval(R.araZ); R.araZ = setInterval(() => { if (R.bitis || !R.acik) { clearInterval(R.araZ); return; } saatYaz(); }, 250);
-    R.turZ = setTimeout(turBasla, 5500);
+    R.turZ = setTimeout(turBasla, H().ara);
   }
 
   // ---------- kurallar ----------
@@ -599,10 +602,34 @@
 
   // ---------- açılış ----------
   function ruletAc() {
-    adGerekli(); goster('ekranRulet'); R.acik = true;
+    adGerekli(); goster('ekranRulet'); R.acik = false;
     botKur(); oyuncuCiz();
     cipKur();
-    requestAnimationFrame(() => { tahtaCiz(); if (R.pist) pistCiz(); carkHazirla(); R.cark && R.cark.gorunur && R.cark.gorunur(true); ruletUst(); });
+    requestAnimationFrame(() => { seritYer(); tahtaCiz(); if (R.pist) pistCiz(); carkHazirla(); R.cark && R.cark.gorunur && R.cark.gorunur(true); ruletUst(); });
+    masaSec();
+  }
+  // masa seçimi: klasik (20 sn) ya da hızlı (9 sn)
+  // 1.51: yan ekranda oyuncu şeridi başlık satırına çıkar, bez yukarı doğru büyür
+  function seritYer() {
+    const O = $('rlOyuncular'), E = $('ekranRulet'); if (!O || !E) return;
+    const yan = innerWidth > innerHeight && !E.hidden;
+    E.classList.toggle('rlYan', yan);
+    if (!yan) { O.style.left = O.style.right = O.style.top = ''; return; }
+    const L = $('rlLobi').getBoundingClientRect(), B = E.querySelector('.bjBakiye').getBoundingClientRect(), U = E.querySelector('.bjUst').getBoundingClientRect();
+    O.style.left = Math.round(L.right + 10) + 'px'; O.style.right = Math.round(innerWidth - B.left + 54) + 'px';
+    O.style.top = Math.round(U.top + (U.height - O.offsetHeight) / 2 + 4) + 'px';
+  }
+  function masaSec() {
+    const M = $('rlMasaSec'); if (!M) { masaBasla(false); return; }
+    const son = v.rlHizli ? 'hizli' : 'klasik';
+    M.querySelectorAll('[data-rlhiz]').forEach(b => { b.classList.toggle('son', b.dataset.rlhiz === son); b.onclick = () => { cal('pas', 0, .4); M.hidden = true; masaBasla(b.dataset.rlhiz === 'hizli'); }; });
+    const g = $('rlMasaGeri'); if (g) g.onclick = () => { M.hidden = true; goster('ekranAna'); };
+    M.hidden = false;
+  }
+  function masaBasla(hizli) {
+    R.hizli = !!hizli; v.rlHizli = R.hizli ? 1 : 0; kaydet(); R.acik = true;
+    const t = document.querySelector('#ekranRulet .bjBaslik'); if (t) t.textContent = R.hizli ? T('RULET') + ' · ⚡' : T('RULET');
+    try { window.baslikSigdir && setTimeout(baslikSigdir, 30); } catch (x) {}
     botlarOynasin(); turBasla();
     setTimeout(() => { if (R.acik && !(window.Rehber && Rehber.acik && Rehber.acik())) demoGoster(); }, 1400);
     window.Rehber && Rehber.ozel && Rehber.ozel('rulet');
@@ -635,10 +662,10 @@
     $('rlPistBtn').onclick = () => { R.pist = !R.pist; $('rlPist').toggleAttribute('hidden', !R.pist); if (R.pist) pistCiz(); cal('pas', 0, .4); ruletUst(); };
     basKur();
     let zam = 0;
-    const yeniden = () => { clearTimeout(zam); zam = setTimeout(() => { if ($('ekranRulet').hidden) return; tahtaCiz(); if (R.pist) pistCiz(); if (R.temizle && R.sonuc !== null) tabloTemizle(); ruletUst(); }, 120); };
+    const yeniden = () => { clearTimeout(zam); zam = setTimeout(() => { if ($('ekranRulet').hidden) return; seritYer(); tahtaCiz(); if (R.pist) pistCiz(); if (R.temizle && R.sonuc !== null) tabloTemizle(); ruletUst(); }, 120); };
     if (window.ResizeObserver) new ResizeObserver(yeniden).observe($('rlTahta'));
     addEventListener('resize', yeniden);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) ruletKapat(); else if (!$('ekranRulet').hidden) { R.acik = true; R.cark && R.cark.gorunur && R.cark.gorunur(true); botlarOynasin(); turBasla(); } });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) ruletKapat(); else if (!$('ekranRulet').hidden && !($('rlMasaSec') && !$('rlMasaSec').hidden)) { R.acik = true; R.cark && R.cark.gorunur && R.cark.gorunur(true); botlarOynasin(); turBasla(); } });
   }
   window.Rulet = {demo: () => demoGoster(true), _turBasla: turBasla, _cevir: ruletCevir, ac: ruletAc, kapat: ruletKapat, kur, _tutar: tutar, _katsayi: katsayi, _R: R, _noktaBahis: noktaBahis, _fisYeri: fisYeri, _anahtar: anahtar, _CAGRI: CAGRI, _bahisAdi: bahisAdi};
 })();

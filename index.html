@@ -1431,7 +1431,20 @@ input[type=text],input[type=tel],input:not([type]),.yaz input{background:#071a14
  .masa:not(.m9) .krupiye{top:35%!important}
  .masa:not(.m9)~.x,body.masada .masa:not(.m9) .orta{top:46%}
 }
-</style><style id="duzen150">#ekranMasa .koltuk:not(.ben) .eller{position:absolute!important;margin:0!important}
+</style><style id="duzen150">#ekranRulet.rlYan .bjUst>.bjBaslik{visibility:hidden}
+#ekranRulet.rlYan .rlOyuncular{position:fixed;z-index:8;padding-top:0!important}
+#ekranRulet.rlYan .rlMasaAlan{padding-top:0}
+.rlNo{width:64%!important;height:64%!important;max-width:38px!important;max-height:25px!important;font-size:13px!important}
+#rlMasaSec{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#000b;padding:12px}#rlMasaSec[hidden]{display:none}
+.rlMasaKutu{width:min(520px,100%);background:linear-gradient(#14251f,#09130f);border:1px solid #a88a4c;border-radius:16px;padding:16px;text-align:center;box-shadow:0 12px 40px #000c}
+.rlMsBas{display:block;font:700 22px 'Playfair Display',serif;color:#e3c97f;margin-bottom:4px}.rlMasaKutu p{margin:0 0 12px;color:#d8c9a8;font-size:13px}
+.rlMsDug{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.rlMs{display:grid;gap:4px;padding:14px 10px;border-radius:14px;border:1.5px solid #3f8f5a;background:radial-gradient(ellipse at 50% 30%,#1b7a43,#0b3d22);color:#fff;cursor:pointer;text-align:center}
+.rlMs b{font:700 17px 'Manrope',sans-serif}.rlMs span{font:500 12px 'Manrope',sans-serif;color:#e8dcc0}
+.rlMs.hiz{border-color:#c4a258;background:radial-gradient(ellipse at 50% 30%,#6b4a12,#2a1c06)}
+.rlMs.son{box-shadow:0 0 0 3px #e3c97f,0 0 16px #e3c97f88}
+#rlMasaGeri{min-height:36px;padding:4px 16px}
+#ekranMasa .koltuk:not(.ben) .eller{position:absolute!important;margin:0!important}
 @media (orientation:portrait){#ekranMasa .olay{max-width:42%;width:fit-content;margin-left:auto;margin-right:auto;line-height:1.2}}
 
 @media (orientation:landscape) and (max-height:620px){#ekranSlot>.khNot{grid-column:1!important}#slotDurum{margin-left:42px!important;margin-right:42px!important}}
@@ -1440,7 +1453,7 @@ input[type=text],input[type=tel],input:not([type]),.yaz input{background:#071a14
 @media (max-width:400px){.bjUst .bjBakiye b{font-size:19px!important}.bjUst .bjBakiye{padding-left:8px!important;padding-right:8px!important}.bjUst>.bjBaslik,.bjUst>#slotAd{font-size:clamp(11px,3.6vw,15px)!important;letter-spacing:.5px!important}.bjUst>button.b{padding:4px 9px!important;font-size:14px!important}}
 .rl .rlCark{top:30px!important}
 .bjUst{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:8px}
-.bjUst>.bjBaslik,.bjUst>#slotAd{position:static!important;transform:none!important;max-width:100%!important;grid-column:2;grid-row:1;justify-self:center;text-align:center;white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;line-height:1.08;min-width:0;overflow-wrap:normal;padding:2px 0}
+.bjUst>.bjBaslik,.bjUst>#slotAd{position:static!important;transform:none!important;max-width:100%!important;grid-column:2;grid-row:1;justify-self:stretch;text-align:center;white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;line-height:1.08;min-width:0;overflow-wrap:normal;padding:2px 0}
 .bjUst>.bjBakiye{grid-column:4;grid-row:1;margin-left:0!important}.bjUst>.donBtn{position:static!important;grid-column:3;grid-row:1;margin:0!important}.bjUst>button.b{grid-column:1;grid-row:1}
 @media (orientation:portrait){#ekranMasa .masa .koltuk:not(.ben) .eller .k:not(.arka){width:min(10vw,42px)!important;font-size:min(4.6vw,19px)!important}#ekranMasa .masa.m9 .koltuk:not(.ben) .eller .k:not(.arka){width:min(9.2vw,38px)!important;font-size:min(4.2vw,17px)!important}}
 @media (orientation:landscape) and (max-height:620px){body.masada .koltuk:not(.ben) .eller .k:not(.arka){width:min(12vh,46px)!important;font-size:min(5.3vh,21px)!important}}
@@ -1647,6 +1660,9 @@ input[type=text],input[type=tel],input:not([type]),.yaz input{background:#071a14
 <section id="ekranRulet" class="bj kh rl" hidden>
  <div class="bjUst"><button class="b gri" id="rlLobi">‹ Lobi</button><b class="bjBaslik">RULET</b><button class="donBtn" data-don aria-label="Ekranı döndür" title="Ekranı döndür"><svg viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="15" rx="2" transform="rotate(-35 12 10.5)"/><path d="M3.5 13.5a8.5 8.5 0 0 0 6 6.6l-1.2-2.4M20.5 10.5a8.5 8.5 0 0 0-6-6.6l1.2 2.4"/></svg></button>
   <div class="bjBakiye"><small>CÜZDAN</small><b id="rlCuzdan">0</b><em>Masada <span id="rlMasada">0</span></em></div></div>
+ <div class="rlMasaSec" id="rlMasaSec" hidden><div class="rlMasaKutu"><b class="rlMsBas">Rulet masaları</b><p>Bahis süresine göre masanı seç. Kurallar ve ödemeler aynı.</p>
+  <div class="rlMsDug"><button class="rlMs" data-rlhiz="klasik"><b>Klasik masa</b><span>20 saniye bahis · rahat tempo</span></button><button class="rlMs hiz" data-rlhiz="hizli"><b>⚡ Hızlı masa</b><span>9 saniye bahis · seri turlar</span></button></div>
+  <button class="b gri" id="rlMasaGeri">‹ Lobi</button></div></div>
  <div class="rlSahne">
   <div class="rlCarkAlan"><div class="rlCarkIc"><div class="rlCark" id="rlCark"></div><div class="rlDurumY" id="rlDurumY"></div><div class="rlGecmis" id="rlGecmis"></div><div class="rlSonuc" id="rlSonuc"></div></div></div>
   <div class="rlMasaAlan"><div class="rlOyuncular" id="rlOyuncular"></div>
@@ -1960,7 +1976,7 @@ function ekranDondur(){cal('pas',0,.4);const yatay=innerWidth>innerHeight,hedef=
  tam.then(kilitle).catch(()=>tost(T('Telefonunu yan çevir')))}
 document.querySelectorAll('[data-don]').forEach(b=>b.onclick=()=>{ekranDondur();donGoster()});
 /* döndür simgesi masada sürekli durmasın: masaya girince, yön değişince ya da başlığa dokununca 4 sn görünür */
-let donZ=0;function donGoster(){document.querySelectorAll('.donBtn').forEach(b=>b.classList.add('gor'));clearTimeout(donZ);donZ=setTimeout(()=>document.querySelectorAll('.donBtn').forEach(b=>b.classList.remove('gor')),4000)}
+let donZ=0;function donGoster(){document.querySelectorAll('.donBtn').forEach(b=>b.classList.add('gor'));setTimeout(baslikSigdir,0);clearTimeout(donZ);donZ=setTimeout(()=>{document.querySelectorAll('.donBtn').forEach(b=>b.classList.remove('gor'));baslikSigdir()},4000)}
 document.querySelectorAll('.bjUst,#ekranMasa .ust').forEach(u=>u.addEventListener('click',e=>{if(!e.target.closest('button:not(.donBtn)'))donGoster()}));
 addEventListener('orientationchange',()=>setTimeout(donGoster,300));
 if(!(window.Kopru&&Kopru.dondur)&&!matchMedia('(pointer:coarse)').matches)document.body.classList.add('donYok');
@@ -2119,8 +2135,9 @@ function fasulye(k){const lv=k<=1?0:k<=3?1:k<=8?2:k<=20?3:k<=60?4:5;return '<spa
 window.addEventListener('resize',()=>{if(st&&!$('ekranMasa').hidden){const d=st;st=null;ciz(d,true)}});
 try{document.fonts&&document.fonts.ready.then(()=>{const m=document.getElementById('masa');if(m&&typeof st!=='undefined'&&st)cakismaGider(m);baslikSigdir()})}catch(e){}
 // 1.50: başlıklar sütununa sığmazsa yazıyı küçült (kelime bölmeden)
-function baslikSigdir(){document.querySelectorAll('.bjUst>.bjBaslik').forEach(e=>{if(!e.offsetParent)return;e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize),n=0;
- while(n++<12&&f>9&&(e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().height>f*2.5)){f-=1;e.style.fontSize=f+'px'}})}
+function baslikSigdir(){document.querySelectorAll('.bjUst>.bjBaslik').forEach(e=>{if(!e.offsetParent)return;e.style.removeProperty('font-size');let f=parseFloat(getComputedStyle(e).fontSize),n=0;
+ const tw=()=>{const r=document.createRange();r.selectNodeContents(e);let w=0;[...r.getClientRects()].forEach(q=>w=Math.max(w,q.width));return w};
+ while(n++<14&&f>9&&(e.scrollWidth>e.clientWidth||tw()>e.clientWidth-3||e.getBoundingClientRect().height>f*2.5)){f-=1;e.style.setProperty('font-size',f+'px','important')}})}
 addEventListener('resize',()=>setTimeout(baslikSigdir,60));try{new MutationObserver(()=>setTimeout(baslikSigdir,0)).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});const sa=document.getElementById('slotAd');sa&&new MutationObserver(()=>setTimeout(baslikSigdir,0)).observe(sa,{childList:true,characterData:true,subtree:true})}catch(e){}
 // 1.50: ekran dönünce Android WebView yön bilgisini geç güncelleyebiliyor; düzeni gecikmeli olarak yeniden kur
 (()=>{let son='';const tetik=()=>{[250,700,1400].forEach(t=>setTimeout(()=>dispatchEvent(new Event('resize')),t))};try{matchMedia('(orientation:landscape)').addEventListener('change',tetik)}catch(e){}addEventListener('orientationchange',tetik);setInterval(()=>{const k=innerWidth+'x'+innerHeight+(matchMedia('(orientation:landscape)').matches?'Y':'D');if(k!==son){if(son)tetik();son=k}},1000)})();
