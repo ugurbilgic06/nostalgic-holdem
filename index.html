@@ -1563,6 +1563,7 @@ input[type=text],input[type=tel],input:not([type]),.yaz input{background:#071a14
  <div class="ust"><span id="masaBaslik"></span><span style="display:flex;gap:6px"><button class="donBtn" data-don aria-label="Ekranı döndür" title="Ekranı döndür"><svg viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="15" rx="2" transform="rotate(-35 12 10.5)"/><path d="M3.5 13.5a8.5 8.5 0 0 0 6 6.6l-1.2-2.4M20.5 10.5a8.5 8.5 0 0 0-6-6.6l1.2 2.4"/></svg></button><button class="b gri" id="herkeseBtn" style="min-height:30px;padding:2px 8px"><img class="ik3" src="a/ik3/hediyelik.webp" alt="Herkese ısmarla"></button><button class="b gri" id="kalkBtn" style="min-height:30px;padding:3px 10px">Masadan kalk</button></span></div>
  <div class="tbar" id="tbar" hidden></div>
  <div class="evpanel" id="evPanel" hidden></div>
+<style>.botTus{display:inline-flex;gap:8px;margin-top:8px}.botTus .b{min-height:38px;padding:4px 14px;font-weight:700}.botIkon{margin-top:6px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,175,55,.5);background:rgba(0,0,0,.35);font-size:18px;line-height:1;cursor:pointer}</style>
  <div class="salon"><div class="masa" id="masa"><div class="ray"></div><div class="kece"><div class="logoKece">PIXELSIUS</div></div><div class="krupiye"><img src="a/krupiye_foto.webp" alt=""><span>KRUPİYE</span></div>
   <div class="orta"><div class="pot" id="pot" hidden><span id="potYazi"></span></div>
    <div class="kartlar" id="ortaKart"></div><div class="olay" id="olay"></div></div></div></div>
@@ -1786,7 +1787,7 @@ const BASARIM=[
 const EL_ORNEK=[['Royal Floş',[12,11,10,9,8]],['Sıralı Renk',[20,19,18,17,16]],['Kare',[11,24,37,50,1]],['Ful',[10,23,36,5,18]],['Renk',[38,35,32,30,26]],
  ['Kent',[8,20,32,44,4]],['Üçlü',[5,18,31,50,0]],['Döper',[9,22,28,41,12]],['Per',[12,38,46,17,1]],['Yüksek Kart',[51,36,7,16,40]]];
 let izle=false,oturTercih=-1,masaSifre='',kurSifre='',sifreSonra=null;
-let v=oku(),st=null,sunucu=K?null:'',tok=null,evSahibi=false,hata=0,dongu=null,evAdres=[],evAg=false,sonSecim=null,elimde=false,turTip=0,kor=1,botSay=3,gSec=0,acikKoltuk=-1;
+let v=oku(),st=null,sunucu=K?null:'',tok=null,evSahibi=false,hata=0,dongu=null,evAdres=[],evAg=false,botAcikBitis=0,sonSecim=null,elimde=false,turTip=0,kor=1,botSay=3,gSec=0,acikKoltuk=-1;
 function oku(){let x={};try{x=JSON.parse(localStorage.getItem(ANAHTAR)||'{}')}catch(e){}
  // 1.28: tarayıcı verisi silinmişse uygulamadaki kopyadan (ve Android yedeğinden) geri gel
  if(!x||!Object.keys(x).length)try{const y=K&&typeof K.kayitOku==='function'?K.kayitOku():'';if(y){x=JSON.parse(y)||{};try{localStorage.setItem(ANAHTAR,y)}catch(e){}}}catch(e){x={}}
@@ -2005,7 +2006,7 @@ function secimCiz(kap,ogeler,secili,fn){kap.innerHTML='';ogeler.forEach((o,i)=>{
 $('masaAc').onclick=()=>{sonSecim=null;const ad=$('masaAdi').value.trim()||'Masa';
  const sf=($('masaSifre').value||'').replace(/\D/g,'');kurSifre=sf.length>=4?sf:'';const ay='koltuk='+kurKoltuk+';oyun='+(turTip===0&&kurOyun?'omaha':'holdem')+(kurSifre?';sifre='+kurSifre:'')+';giris='+KURARALIK[kurAralik][0]+'-'+KURARALIK[kurAralik][1];
  if(turTip===1)masaKur(ad,0,0,botSay,KURGIRIS[gSec],true,kurHiz===1,ay);else masaKur(ad,KURKOR[kor][0],KURKOR[kor][1],botSay,0,true,kurHiz===1,ay)};
-function masaKur(ad,k,b,bots,tg,ag,hizli,ayar,izleyerek){let c;try{c=JSON.parse(K.masaKur2?K.masaKur2(ad,String(k),String(b),String(bots),String(tg),hizli?'1':'0',(ayar||'')+(DIL.adlar&&DIL.adlar.bot?';adlar='+DIL.adlar.bot.join(','):'')):K.masaKur(ad,String(k),String(b),String(bots),String(tg),hizli?'1':'0'))}catch(e){tost('Masa açılamadı');return}
+function masaKur(ad,k,b,bots,tg,ag,hizli,ayar,izleyerek){let c;if(!ag&&!(tg>0)&&!/shootout/.test(ayar||''))ayar=(ayar?ayar+';':'')+'otobot=1';botAcikBitis=ag?Date.now()+30000:0;try{c=JSON.parse(K.masaKur2?K.masaKur2(ad,String(k),String(b),String(bots),String(tg),hizli?'1':'0',(ayar||'')+(DIL.adlar&&DIL.adlar.bot?';adlar='+DIL.adlar.bot.join(','):'')):K.masaKur(ad,String(k),String(b),String(bots),String(tg),hizli?'1':'0'))}catch(e){tost('Masa açılamadı');return}
  if(c.hata){tost(c.hata);return}sunucu='http://127.0.0.1:'+c.port;evSahibi=true;masaSifre='';evAdres=c.adresler.map(a=>a+':'+c.port);evAg=ag;if(!ag)kurSifre='';izleyerek?izleAc():girisAc()}
 $('katilBtn').onclick=()=>{adGerekli();goster('ekranKatil');ara()};$('yenidenAra').onclick=ara;
 function ara(){$('masaListe').innerHTML='<p class="ipucu">Aranıyor…</p>';
@@ -2115,10 +2116,11 @@ function ciz(d,sessiz){
   :t.bitti?'Turnuva bitti':('Seviye <b>'+t.seviye+'</b> · Körler <b>'+kisa(d.kucuk)+'/'+kisa(d.buyuk)+'</b> · '+t.kalanEl+' el sonra '+esc(t.sonrakiKor)+' · Havuz <b>'+kisa(t.havuz)+'</b>');
   const tb=$('tBaslat');if(tb)tb.onclick=()=>istek('/api/baslat',{}).then(c=>{if(!c.ok)tost('En az 2 oyuncu gerekir')})}else $('tbar').hidden=true;
  // ev sahibi paneli
- if(evSahibi&&(evAg||!t)){$('evPanel').hidden=false;$('evPanel').innerHTML=(evAg?((kurSifre?'<b>🔒 Özel masa · şifre: <span style="letter-spacing:3px">'+esc(kurSifre)+'</span></b><br>':'')+'<b>Arkadaşlarını çağır:</b> uygulamada «Masaya katıl»a bassınlar ya da tarayıcıdan aç:<br>'+
+ if(evSahibi&&evAg){$('evPanel').hidden=false;$('evPanel').innerHTML=(evAg?((kurSifre?'<b>🔒 Özel masa · şifre: <span style="letter-spacing:3px">'+esc(kurSifre)+'</span></b><br>':'')+'<b>Arkadaşlarını çağır:</b> uygulamada «Masaya katıl»a bassınlar ya da tarayıcıdan aç:<br>'+
   (evAdres.length?evAdres.map(a=>'<code>http://'+esc(a)+'</code>').join(' '):'<i>Wi-Fi veya hotspot bağlantısı bulunamadı.</i>')+'<br>'):'')+
-  (t&&t.basladi?'':'<span style="display:inline-flex;gap:6px;margin-top:6px"><button class="b gri" id="botArti" style="min-height:30px;padding:2px 10px">+ Bot</button><button class="b gri" id="botEksi" style="min-height:30px;padding:2px 10px">− Bot</button></span>');
-  const ba=$('botArti');if(ba){ba.onclick=()=>istek('/api/bot',{ekle:1});$('botEksi').onclick=()=>istek('/api/bot',{ekle:0})}}else $('evPanel').hidden=true;
+  (t&&t.basladi?'':Date.now()<botAcikBitis?'<span class="botTus"><button class="b sari" id="botArti">🤖 + Bot</button><button class="b gri" id="botEksi">− Bot</button></span>':'<button class="botIkon" id="botIkon" title="Bot">🤖</button>');
+  const ba=$('botArti');if(ba){ba.onclick=()=>{botAcikBitis=Date.now()+15000;istek('/api/bot',{ekle:1})};$('botEksi').onclick=()=>{botAcikBitis=Date.now()+15000;istek('/api/bot',{ekle:0})}}
+  const bi=$('botIkon');if(bi)bi.onclick=()=>{botAcikBitis=Date.now()+15000;if(st){const d=st;st=null;ciz(d,true)}}}else $('evPanel').hidden=true;
  const N=d.koltuk.length,KS=d.kartSay||2,L=duzen(N),m=$('masa'),W=m.clientWidth,H=m.clientHeight,ses_=new Set(),yeniEl=onceki&&!onceki.el&&d.el&&!sessiz;
  const KART_S=.14,elde=d.koltuk.map((p,i)=>p&&p.el?i:-1).filter(i=>i>=0).sort((a,b)=>((a-d.dagitici+N-1)%N)-((b-d.dagitici+N-1)%N)),sirasi=i=>elde.indexOf(i);
  m.classList.toggle('m9',N===9);document.body.classList.toggle('m9',N===9);m.classList.toggle('omaha',KS===4);

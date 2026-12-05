@@ -319,6 +319,21 @@
       return false;
     }
 
+    // Lobi masaları: botlar kendi kendine gelip gider (oyuncu düğmesi yok).
+    otoBot() {
+      const k = this.k;
+      let bot = 0, bos = 0;
+      for (let i = 0; i < this.KOLTUK; i++) { if (k[i] == null) bos++; else if (k[i].bot) bot++; }
+      const once = this.olay || '', ek = s => once + (once ? ' · ' : '') + s;
+      if (bot >= 2 && rnd.nextInt(100) < 8) {
+        let sec = rnd.nextInt(bot);
+        for (let i = 0; i < this.KOLTUK; i++) if (k[i] && k[i].bot && sec-- === 0) {
+          const ad = k[i].ad; k[i] = null; this.olay = ek(ad + ' masadan kalktı.'); return;
+        }
+      }
+      if (bot < this.otoBotHedef && bos > 0 && rnd.nextInt(100) < 45 && this.botEkle()) this.olay = ek(this.olay);
+    }
+
     botCikar() {
       const k = this.k;
       if (this.turnuva && this.tBasladi) return false;
@@ -672,6 +687,7 @@
       this.sonrakiEl = this.simdi() + (gosterim ? ZAMAN.EL_ARASI_GOSTER : ZAMAN.EL_ARASI_KISA);
       if (this.turnuva) this.elemeKontrol();
       for (let i = 0; i < KOLTUK; i++) { if (k[i] && k[i].ayrilacak) k[i] = null; }
+      if (this.otoBotHedef > 0 && !this.turnuva) this.otoBot();
       this.surum++;
     }
     elemeKontrol() {
@@ -993,6 +1009,7 @@
       if (gm && !(tg > 0)) m.girisAraligi(parseInt(gm[1], 10), parseInt(gm[2], 10));
       const n = Math.max(0, Math.min(koltuk - 1, parseInt(bot, 10) || 0));
       for (let i = 0; i < n; i++) m.botEkle();
+      if (ay.indexOf('otobot=1') >= 0 && !(tg > 0) && !shootout) m.otoBotHedef = Math.max(1, n);
       motor = m;
       saat = setInterval(() => { try { motor && motor.tik(); } catch (e) { console.error(e); } }, 200);
       return JSON.stringify({port: YEREL_PORT, adresler: []});
