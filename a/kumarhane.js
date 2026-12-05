@@ -23,7 +23,7 @@
     try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
     FH_AD.forEach(a => fetch('a/fh/' + a + (/_l$|^don$|^ding$/.test(a) ? '.wav' : '.mp3')).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(x => { FH[a] = x; }).catch(() => {}));
   }
-  const fhVar = a => !!FH[a] && v.ses && (v.sesAyar || {}).kazan !== false;
+  const fhVar = a => !!FH[a] && v.ses && !window.__arkada && (v.sesAyar || {}).kazan !== false;
   function fhCal(a, vol, t0, hiz) {
     if (!fhVar(a)) return false;
     try { ac.resume && ac.resume(); const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = FH[a]; if (hiz) s.playbackRate.value = hiz; g.gain.value = vol || 1; s.connect(g); g.connect(ac.destination); s.start(ac.currentTime + (t0 || 0)); return true; } catch (e) { return false; }
@@ -40,7 +40,7 @@
   let ortamEl = null, ortamKis = 0;
   const ortamAcik = () => v.ses && (v.sesAyar || {}).ortam !== false;
   window.ortamGuncelle = () => {
-    const cal2 = ortamAcik() && document.body.classList.contains('slotta') && !document.hidden;
+    const cal2 = ortamAcik() && document.body.classList.contains('slotta') && !document.hidden && !window.__arkada;
     if (document.body.classList.contains('slotta')) fhYukle();
     if (cal2) {
       if (!ortamEl) { ortamEl = new Audio('a/fh/ortam.mp3'); ortamEl.onerror = () => { if (!/kh_ortam/.test(ortamEl.src)) { ortamEl.src = 'a/kh_ortam.mp3'; window.ortamGuncelle(); } }; ortamEl.loop = true; ortamEl.preload = 'auto'; }
@@ -329,7 +329,7 @@
   // 1.43: gerçek makinelerdeki gibi eşleşme sesi — her kazanan çizgi için yükselen "dıt dıt dıt", kazanç sayacı tıkırtısı
   const DIT_NOTA = [1046.5, 1174.7, 1318.5, 1568, 1760, 2093, 2349.3, 2637];
   function dit(f, t0, sure, vol, tip) {
-    if (!v.ses || (v.sesAyar || {}).kazan === false) return;
+    if (!v.ses || window.__arkada || (v.sesAyar || {}).kazan === false) return;
     try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume();
       const t = ac.currentTime + (t0 || 0), d = sure || .07, o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
       o.type = tip || 'square'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 2;
@@ -339,14 +339,14 @@
   }
   // gerçek makinelerdeki "paytone": kredi sayılırken her adımda metalik zil (din) ve aralarda para şıngırtısı (çin) — kepçeye düşen jetonun taklidi
   function zil(f, t0, vol) {
-    if (!v.ses || (v.sesAyar || {}).kazan === false) return;
+    if (!v.ses || window.__arkada || (v.sesAyar || {}).kazan === false) return;
     try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const t = ac.currentTime + (t0 || 0), g0 = ac.createGain(); g0.gain.value = vol || .09; g0.connect(ac.destination);
       [[1, 1, .55], [2.76, .45, .28], [5.4, .22, .16], [8.93, .1, .09]].forEach(([m, a, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f * m;
         g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + .002); g.gain.exponentialRampToValueAtTime(.0005, t + d); o.connect(g); g.connect(g0); o.start(t); o.stop(t + d + .02); });
     } catch (e) {}
   }
   function cin(t0, vol) {
-    if (!v.ses || (v.sesAyar || {}).kazan === false) return;
+    if (!v.ses || window.__arkada || (v.sesAyar || {}).kazan === false) return;
     try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const t = ac.currentTime + (t0 || 0), g0 = ac.createGain(); g0.gain.value = vol || .05; g0.connect(ac.destination);
       [4870, 6930, 9120].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f * (.97 + Math.random() * .06);
         g.gain.setValueAtTime(.7 / (i + 1), t); g.gain.exponentialRampToValueAtTime(.0005, t + .09 + Math.random() * .05); o.connect(g); g.connect(g0); o.start(t); o.stop(t + .16); });

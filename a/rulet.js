@@ -400,7 +400,7 @@
 
   // ---------- top sesi (1.34: daha gerçekçi ve duyulur) ----------
   let gurultu = null, tikSay = 0;
-  function sesBag() { if (!v.ses || (v.sesAyar || {}).efekt === false) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume(); } catch (e) { return null; }
+  function sesBag() { if (!v.ses || window.__arkada || (v.sesAyar || {}).efekt === false) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume(); } catch (e) { return null; }
     if (!gurultu) { const n = ac.sampleRate, b = ac.createBuffer(1, n, n), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; gurultu = b; } return ac; }
   // 1.35: gerçek kayıtlar (Kenney Casino Audio, CC0): ilk temas anında tüm düşüş/sekme dizisi bir kez çalar
   function topTik() {
