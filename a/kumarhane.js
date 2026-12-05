@@ -78,7 +78,7 @@
       // önizleme: makinenin kimliğini taşıyan 3 sembol (tanımlıysa m.onizle, yoksa en çok ödeyen resimli semboller)
       const ust = m.onizle || Object.keys(m.o).filter(s => m.sem[s] && m.sem[s].g).sort((a, b) => (m.o[b][m.o[b].length - 1] || 0) - (m.o[a][m.o[a].length - 1] || 0)).slice(0, 3);
       kart.innerHTML = (m.biriktir ? '<span class="skRozet">' + T('BİRİKTİREN') + '</span>' : bolum(m) === 'nostalji' ? '<span class="skRozet nos">' + T('KLASİK') + '</span>' : '') +
-        '<span class="skSem">' + (ust.length ? ust : Object.keys(m.sem).filter(s => m.sem[s].g).slice(0, 3)).map(s => m.sem[s].g ? '<img src="' + m.sem[s].g + '" alt="">' : '<span class="skMini">' + semHtml(m, s) + '</span>').join('') + '</span><b>' + esc(m.ad) + '</b><small>' + esc(m.alt) + '</small>' +
+        '<span class="skSem">' + (ust.length ? ust : Object.keys(m.sem).filter(s => m.sem[s].g).slice(0, 3)).map(s => m.sem[s].g ? '<img src="' + m.sem[s].g + '" alt="">' : '<span class="skMini">' + semHtml(m, s) + '</span>').join('') + '</span><b>' + esc(m.ad) + '</b><small>' + esc(m.alt) + '</small>' + (RISK[m.id] ? '<span class="skRisk r' + RISK[m.id] + '">' + '●'.repeat(RISK[m.id]) + '<i>' + '●'.repeat(3 - RISK[m.id]) + '</i> ' + T(RISK_AD[RISK[m.id]]) + '</span>' : '') +
         (acik ? '' : '<span class="skKilit">🔒 Seviye ' + m.sv + '</span>');
       kart.onclick = () => { if (!acik) { tost(m.ad + ' seviye ' + m.sv + '\'de açılır'); cal('pas', 0, .4); return; } cal('pas', 0, .4); makineAc(m); };
       L.appendChild(kart);
@@ -99,6 +99,7 @@
     if (!window.Makara3D && uc3Uygun(m)) window.uc3dYukle().then(() => { if (S.m === m && !S.donuyor && !$('ekranSlot').hidden) izgaraKur(); }).catch(() => {});
     if (S.durum.secim) secimAc();
     window.Rehber && Rehber.ozel && Rehber.ozel('slot');
+    sansCiz();
   }
   function durumSakla() { v.kh = Object.assign({}, v.kh); v.kh.d = Object.assign({}, v.kh.d, {[S.m.id]: S.durum}); v.kh.b = Object.assign({}, v.kh.b, {[S.m.id]: S.bi}); kaydet(); }
   // ---- ızgara çizimi ----
@@ -272,9 +273,21 @@
       }
     });
   }
-  function kazancYaz(d, kat) {
+  // 1.38: risk (dalgalanma) etiketi — 40 bin çevirmelik ölçüme göre
+  const RISK = {nostalji7: 1, istanbul: 1, uzay: 1, mucevher: 1, okyanus: 1, kumbara: 1, altinas: 1, meyve: 2, elmasbar: 2, safari: 2, korsan: 2, kis: 2, firavun: 2, altinfasulye: 3, seker: 3, ejder: 3, olta: 3, olimpos: 3, parayagmuru: 3};
+  const RISK_AD = ['', 'Düşük risk', 'Orta risk', 'Yüksek risk'];
+  // 1.38: şans çubuğu — bahsi aşmayan her ücretli çevirmede dolar, 60'ta biriken değeri öder (görünür, gizli ayar yok)
+  const SANS_HEDEF = 60, SANS_PAY = 0.05;
+  const sansAl = id => { v.slotSans = v.slotSans || {}; return v.slotSans[id] || (v.slotSans[id] = {n: 0, d: 0}); };
+  function sansCiz() {
+    const E = $('slotSans'); if (!E || !S.m) return; const x = sansAl(S.m.id);
+    E.querySelector('i').style.width = Math.min(100, x.n / SANS_HEDEF * 100) + '%';
+    E.querySelector('span').textContent = T('Şans çubuğu') + ' ' + x.n + ' / ' + SANS_HEDEF + (x.d ? ' · ' + tamSayi(Math.floor(x.d)) : '');
+  }
+  function kazancYaz(d, kat, az) {
     const K = $('slotKazan');
     if (!d) { K.className = 'slotKazan'; K.textContent = ''; return; }
+    if (az) { K.className = 'slotKazan acik az'; K.textContent = T('Geri dönen') + ' ' + tamSayi(d); return; }
     K.className = 'slotKazan acik' + (kat >= 20 ? ' buyuk' : '');
     K.innerHTML = (kat >= 50 ? 'MUHTEŞEM KAZANÇ<br>' : kat >= 20 ? 'BÜYÜK KAZANÇ<br>' : '') + '+' + tamSayi(d);
   }
@@ -481,11 +494,14 @@
     const I = ist(); I.sc++;
     if (kaz > 0) {
       v.cuzdan += kaz; I.sk++; if (kaz > I.se) I.se = kaz;
-      const kat = kaz / b; kazancYaz(kaz, kat); S.son = kaz;
-      cal('topla'); if (kat >= 5) cal('kazan', 200); if (kat >= 20) parti((kat >= 50 ? 'Muhteşem kazanç! +' : 'Büyük kazanç! +') + kisa(kaz)); if (kat >= 10) ligPuan(5);
+      const kat = kaz / b, az = !bonusta && kaz < b; kazancYaz(kaz, kat, az); S.son = kaz;
+      // bahsin altındaki dönüş kutlanmaz (kazanç gibi gösterilmez)
+      if (az) cal('fis', 0, .3); else cal('topla'); if (kat >= 5) cal('kazan', 200); if (kat >= 20) parti((kat >= 50 ? 'Muhteşem kazanç! +' : 'Büyük kazanç! +') + kisa(kaz)); if (kat >= 10) ligPuan(5);
     } else if (!r.adimlar.some(a => a.tip === 'tut')) cal('pas', 0, .35);
     if (!bonusta) xpEkle(1);
-    kaydet(); ustGuncelle(); durumYaz();
+    if (!bonusta && kaz < b && !r.olay) { const x = sansAl(m.id); x.n++; x.d += b * SANS_PAY; }
+    kaydet(); ustGuncelle(); durumYaz(); sansCiz();
+    { const x = sansAl(m.id); if (x.n >= SANS_HEDEF) { const od = Math.floor(x.d); x.n = 0; x.d = 0; v.cuzdan += od; S.son = od; kaydet(); ustGuncelle(); sansCiz(); kazancYaz(od, od / b); cal('kazan'); parti(T('Şans çubuğu doldu! +{0}', kisa(od))); await banner(T('ŞANS ÇUBUĞU DOLDU!'), '+' + tamSayi(od)); } }
     // olaylar
     if (r.olay === 'bedava') { await banner(r.durum.bedava + ' BEDAVA ÇEVİRME!', m.bedava.carpan ? 'Tüm kazançlar ×' + m.bedava.carpan : m.bedava.yapiskan ? 'Kar taneleri yerinde kalır' : m.balik ? T('Olta balıkların değerini toplar') : m.ozel ? T('Özel sembol') + ' <span class="ozelSem">' + semHtml(m, r.durum.ozel) + '</span>' : m.dusmeCarpanB ? T('Kombo ×2, ×4, ×6, ×10') : m.bombaHer ? T('Çarpan küreleri çok daha sık düşer') : 'Bombalar kazancı katlar'); }
     if (r.olay === 'tekrar') { await banner('+' + (m.bedava.tekrarAdet || m.bedava.adet) + ' BEDAVA ÇEVİRME'); }
@@ -557,7 +573,7 @@
     }
     khModal(m.ad,
       '<p class="ipucu">' + m.bilgi + '</p><p class="ipucu"><b>Ödemeler</b> (şu anki ' + tamSayi(b) + ' fasulyelik bahse göre):</p>' + tablo +
-      '<p class="ipucu">Uzun vadede bu makinede bahislerin yaklaşık %94–96\'sı geri döner; kalanı kasada kalır. Yalnızca eğlence içindir; fasulye paraya ya da ödüle çevrilemez.</p>');
+      '<p class="ipucu"><span>Uzun vadede bu makinede bahislerin yaklaşık %95\'i geri döner (şans çubuğu dahil); kalanı kasada kalır.</span> ' + (RISK[m.id] ? '<b>' + T(RISK_AD[RISK[m.id]]) + ':</b> <span>' + T(['', 'sık ve küçük kazançlar.', 'kazançlar dengeli dağılır.', 'kazançlar seyrek ama büyük, bonuslar oyunun kalbi.'][RISK[m.id]]) + '</span> ' : '') + '<span>' + T('Şans çubuğu: bahsini aşmayan her çevirmede bir dolar; 60\'ta dolunca biriken fasulyeyi öder.') + '</span> <span>Yalnızca eğlence içindir; fasulye paraya ya da ödüle çevrilemez.</span></p>');
   }
 
   // Rulet: a/rulet.js (3D çark, iç bahisler, yarış pisti, botlar)

@@ -627,6 +627,8 @@ body:not(.lobide) .lAltBar{display:none}
 }
 
 /* 1.7: 9 koltuk ve Omaha */
+.hizFiltre{display:flex;gap:6px;margin:8px 0 6px}.hizFiltre button{flex:1;padding:8px 4px;border-radius:20px;border:1px solid #8a6a2a;background:#0006;color:#e9d6a8;font:500 12px 'Oswald',sans-serif}.hizFiltre button.sec{background:linear-gradient(#e6c66e,#b88a2c);color:#1c1404;border-color:#e6c66e}
+.hzRoz{color:#ffd54a;font-weight:600}.mtSatir.hzl{box-shadow:inset 3px 0 0 #ffd54a}
 .mtTur{display:block;font:500 10px 'Oswald',sans-serif;color:#bfa77a;letter-spacing:.5px}.mtTur.om{color:#ff9e7a}
 .masa.m9 .koltuk{--fs:min(10.5vw,44px);width:22%}
 .masa.m9 .koltuk .ad{font-size:11px}.masa.m9 .koltuk .yg{font-size:12px}
@@ -1085,7 +1087,9 @@ body.slotta .bar,body.rulette .bar{display:none}
 .slotBanner.acik{opacity:1;transform:translate(-50%,-50%)}
 .slotBanner b{display:block;font:900 clamp(18px,6vw,30px)/1.1 'Cinzel',serif;color:var(--t3)}.slotBanner span{display:block;margin-top:4px;font:500 13px 'Oswald',sans-serif;color:#f3e7c9}
 .slotKazan{height:32px;margin-top:4px;display:grid;place-items:center;text-align:center;font:700 22px/1 'Oswald',sans-serif;color:#ffe680;text-shadow:0 2px 0 #000;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
-.slotKazan.acik{opacity:1;transform:none}.slotKazan.buyuk{font-size:17px;color:#fff;text-shadow:0 0 10px #ffd54a,0 2px 0 #000}
+.slotKazan.acik{opacity:1;transform:none}.slotKazan.az{font-size:15px;color:#cfc3a3;font-weight:500;text-shadow:none}
+.slotSans{position:relative;height:16px;margin:2px auto 0;max-width:340px;border-radius:9px;background:#0007;border:1px solid #d4af3744;overflow:hidden}.slotSans i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#3a8f4f,#ffd54a);transition:width .4s}.slotSans span{position:relative;display:block;text-align:center;font:500 10.5px/16px 'Oswald',sans-serif;letter-spacing:.5px;color:#fff;text-shadow:0 1px 2px #000}
+.skRisk{display:block;margin-top:3px;font:500 10px 'Oswald',sans-serif;letter-spacing:.4px;color:#e9d6a8}.skRisk i{font-style:normal;opacity:.3}.skRisk.r1{color:#9be3a8}.skRisk.r3{color:#ffb38a}.slotKazan.buyuk{font-size:17px;color:#fff;text-shadow:0 0 10px #ffd54a,0 2px 0 #000}
 .slotAlt{gap:6px}
 .slotBahis{display:flex;align-items:center;justify-content:center;gap:8px}
 .slotBahis .b{width:52px;min-height:44px;margin:0;font-size:24px;padding:0}
@@ -1508,7 +1512,7 @@ html.rtl input,html.rtl textarea{unicode-bidi:plaintext}
   <div class="slotIzgaraKutu" id="slotIzgaraKutu"><div class="slotIzgara" id="slotIzgara"><svg class="slotCizgi" id="slotCizgi" preserveAspectRatio="none"></svg></div>
    <div class="slotBanner" id="slotBanner"></div></div>
   <div class="slotTutlar" id="slotTutlar" hidden></div>
-  <div class="slotKazan" id="slotKazan"></div>
+  <div class="slotKazan" id="slotKazan"></div><div class="slotSans" id="slotSans"><i></i><span></span></div>
   <div class="slotKol" id="slotKol" role="button" aria-label="Kol" title="Kol"><i class="kolYuva"></i><i class="kolMil"></i><b class="kolTop"></b></div>
  </div>
  <div class="secimPanel" id="secimPanel" hidden><div class="secimKutu"><h3>HAZİNE BONUSU</h3><p id="secimYazi"></p><div class="secimIzgara" id="secimIzgara"></div></div></div>
@@ -1846,17 +1850,19 @@ function lobiCiz(){const l=sv(v.xp);if(secOda<0)secOda=uygunOda();
  const m=NAKIT[secOda],kil=l<m.sv,t=$('masaListesi');
  if(kil){t.innerHTML='<div class="mtKilit">🔒 '+esc(m.ad)+' '+m.sv+'. seviyede açılır. Şu an seviye '+l+'.</div>'}
  else{t.innerHTML='<button class="masaAcSatir" id="masaAcLobi"><svg class="ik"><use href="#i-arti"/></svg><span><b>Boş masa aç</b><small>Masayı ilk açan kuralları belirler: körler, koltuk, giriş, hız, şifre</small></span></button><div class="mtBas"><span>MASA</span><span>KÖRLER</span><span>GİRİŞ</span><span>OYUNCULAR</span><span>BOŞ</span><span></span></div>';
+  // 1.38: hız filtresi (Tümü / Normal / Hızlı); her masanın kendi hızı var
+  const hf=document.createElement('div');hf.className='hizFiltre';[['Tümü',0],['Normal · 15 sn',1],['⚡ Hızlı · 8 sn',2]].forEach(([a,i])=>{const b=document.createElement('button');b.textContent=T(a);b.className=(v.masaHiz||0)===i?'sec':'';b.onclick=()=>{v.masaHiz=i;kaydet();lobiCiz()};hf.appendChild(b)});t.insertBefore(hf,t.firstChild.nextSibling);
   $('masaAcLobi').onclick=()=>{kurOda=secOda;$('kurBtn').click()};
-  odaMasalari(secOda).forEach(x=>{const r=document.createElement('div'),dolu=x.bot;r.className='mtSatir';
-   r.innerHTML='<span class="no">Masa '+x.no+'<small class="mtTur'+(x.oy==='omaha'?' om':'')+'">'+masaTurAd(x)+'</small></span><span>'+kisa(m.k)+'/'+kisa(m.b)+'</span><span>'+kisa(m.b*20)+'–'+kisa(m.b*200)+'</span><span class="koltukNok">'+'●'.repeat(dolu)+'<i>'+'●'.repeat(x.ks-dolu)+'</i><small>'+dolu+'/'+x.ks+'</small></span><span class="bosSay"><b>'+(x.ks-dolu)+'</b> boş</span>';
-   const ad_=(x.oy==='omaha'?'Omaha · ':'')+m.ad+' · '+x.no,ay_='koltuk='+x.ks+';oyun='+x.oy,db=document.createElement('span');db.className='mtDug';const iz=document.createElement('button');iz.className='b gri izleB';iz.textContent='👁 İzle';iz.onclick=()=>nakitOtur(m,dolu,ad_,v.hiz===1,ay_,true);const b=document.createElement('button');b.className='b yesil';b.textContent='Otur';b.disabled=v.cuzdan<m.b*20;b.onclick=()=>nakitOtur(m,dolu,ad_,v.hiz===1,ay_);db.appendChild(iz);db.appendChild(b);r.appendChild(db);t.appendChild(r)})}
+  odaMasalari(secOda).filter(x=>!v.masaHiz||(v.masaHiz===2)===x.hizli).forEach(x=>{const r=document.createElement('div'),dolu=x.bot;r.className='mtSatir'+(x.hizli?' hzl':'');
+   r.innerHTML='<span class="no">Masa '+x.no+'<small class="mtTur'+(x.oy==='omaha'?' om':'')+'">'+masaTurAd(x)+(x.hizli?' · <b class="hzRoz">⚡ '+T('Hızlı')+'</b>':'')+'</small></span><span>'+kisa(m.k)+'/'+kisa(m.b)+'</span><span>'+kisa(m.b*20)+'–'+kisa(m.b*200)+'</span><span class="koltukNok">'+'●'.repeat(dolu)+'<i>'+'●'.repeat(x.ks-dolu)+'</i><small>'+dolu+'/'+x.ks+'</small></span><span class="bosSay"><b>'+(x.ks-dolu)+'</b> boş</span>';
+   const ad_=(x.oy==='omaha'?'Omaha · ':'')+m.ad+' · '+x.no,ay_='koltuk='+x.ks+';oyun='+x.oy,db=document.createElement('span');db.className='mtDug';const iz=document.createElement('button');iz.className='b gri izleB';iz.textContent='👁 İzle';iz.onclick=()=>nakitOtur(m,dolu,ad_+(x.hizli?' ⚡':''),x.hizli,ay_,true);const b=document.createElement('button');b.className='b yesil';b.textContent='Otur';b.disabled=v.cuzdan<m.b*20;b.onclick=()=>nakitOtur(m,dolu,ad_+(x.hizli?' ⚡':''),x.hizli,ay_);db.appendChild(iz);db.appendChild(b);r.appendChild(db);t.appendChild(r)})}
  // sit & go
  $('sngListesi').innerHTML='';SNG.forEach(x=>{const d=document.createElement('div'),kil=l<x.sv;d.className='sngKart'+(kil?' kilitli':'');
   d.innerHTML='<div class="kupa">'+x.ik+'</div><b>'+esc(x.ad)+'</b><small>Giriş '+kisa(x.g)+' · Havuz '+kisa(x.g*6*.9)+'</small><small>1. ödül '+kisa(x.g*6*.9*.5)+'</small>';
   const b=document.createElement('button');b.className='b '+(kil?'gri':'sari');b.textContent=kil?'🔒 Seviye '+x.sv:'Kayıt ol';b.disabled=kil||v.cuzdan<x.g;b.onclick=()=>sngKatil(x);d.appendChild(b);$('sngListesi').appendChild(d)});
  $('seriYazi').textContent=v.ist.seri?'Şu anki serin: '+v.ist.seri+'.':'';
  // hızlı düğmeler
- const u=NAKIT[uygunOda()],us=SNG[uygunSng()];$('hemenAlt').textContent=u.ad+' · 9 kişilik · körler '+kisa(u.k)+'/'+kisa(u.b);$('hizliSngAlt').textContent=us.ad.replace(' Sit & Go','')+' · giriş '+kisa(us.g)+' · havuz '+kisa(us.g*6*.9);
+ const u=NAKIT[uygunOda()],us=SNG[uygunSng()];$('hemenAlt').textContent=u.ad+' · 9 kişilik · körler '+kisa(u.k)+'/'+kisa(u.b)+(v.masaHiz===2?' · ⚡ '+T('Hızlı'):'');$('hizliSngAlt').textContent=us.ad.replace(' Sit & Go','')+' · giriş '+kisa(us.g)+' · havuz '+kisa(us.g*6*.9);
  // arkadaş şeridi
  const a=$('arkSerit');a.innerHTML='';const ark=v.ark.slice().sort((x,y)=>(y.son||0)-(x.son||0));
  if(!ark.length)a.innerHTML='<div class="arkK bos">Henüz arkadaşın yok. Masada bir oyuncunun kutusuna dokun ve «Arkadaş ekle» de; burada görünür.</div>';
@@ -1867,7 +1873,7 @@ function lobiCiz(){const l=sv(v.xp);if(secOda<0)secOda=uygunOda();
  if(is.sng)h.push('🏆 Sit & Go birinciliğin: '+is.sng);h.push('Her gün 5.000 hediye fasulye');h.push('💡 İpucu: İkili per ve as-papaz her pozisyondan oynanır');
  h.push('💡 İpucu: Telefonu yan çevir, masa bütün ekranı kaplasın');h.push('💡 İpucu: Bir oyuncuya dokunup ona içki ısmarlayabilirsin');h.push('⭐ Seviye atladıkça yeni masalar açılır');
  $('haber').textContent=h.join('      ♦      ');ustGuncelle()}
-$('hemenOyna').onclick=()=>{const m=NAKIT[uygunOda()];nakitOtur(m,6,m.ad+' · Klasik 9\'lu',false,'koltuk=9;oyun=holdem')};
+$('hemenOyna').onclick=()=>{const m=NAKIT[uygunOda()],hz=v.masaHiz===2;nakitOtur(m,6,m.ad+' · Klasik 9\'lu'+(hz?' ⚡':''),hz,'koltuk=9;oyun=holdem')};
 $('hizliSng').onclick=()=>sngKatil(SNG[uygunSng()]);
 $('hizliArk').onclick=()=>{document.querySelector('[data-sekme=ark]').click();$('uygulamaLobi2').scrollIntoView({behavior:'smooth'})};
 // ---- masa kurma (Wi-Fi) ----
@@ -2202,15 +2208,36 @@ function kozCiz(kap){const k=kozHazirla();kap.innerHTML='';
     k[tur]=id;kaydet();kozUygula();kozCiz(kap)};z.appendChild(b)}}}
 kozUygula();gorevKartCiz();ligKartCiz();
 // ---- Android geri tuşu ----
-window.vardanBack=()=>{for(const id of ['khModal','bilgiModal','secimModal','hesapModal','oyuncuModal','kuralModal','profilModal'])if(!$(id).hidden){$(id).hidden=true;return true}
- if(!$('girisModal').hidden){$('girisVazgec').click();return true}
- if(!$('sonucModal').hidden){kalk();return true}
- if(!$('ekranMasa').hidden){$('kalkBtn').click();return true}
- if(!$('ekranSlot').hidden){$('slotLobi').click();return true}
- if(!$('ekranSlotSalon').hidden){$('salonLobi').click();return true}
- if(!$('ekranRulet').hidden){$('rlLobi').click();return true}
- if(!$('ekranBJ').hidden){$('bjLobi').click();return true}
- if($('ekranAna').hidden){goster('ekranAna');return true}return false};
+// 1.38: Android geri tuşu — en üstteki katmandan başlayarak tek tek geri gider
+let geriCikis=0;
+window.vardanBack=()=>{const ac=id=>{const e=$(id);return !!(e&&!e.hidden)},gizle=id=>{$(id).hidden=true;return true};
+ // 1) açılır küçük paneller
+ const fk=$('fotoKaynak');if(fk){fk.remove();return true}
+ const kp=document.querySelector('.krPanel');if(kp){kp.remove();return true}
+ // 2) onay ve şifre soruları: vazgeç sayılır
+ if(ac('onayModal')){onayFn=null;return gizle('onayModal')}
+ if(ac('sifreModal')){$('sifreVazgec').click();return true}
+ // 3) tanıtım ve masa rehberi
+ if(ac('tanitim')){try{Tanitim.kapat()}catch(e){$('tanitim').hidden=true}return true}
+ try{if(window.Rehber&&Rehber.acik()){Rehber.cik();return true}}catch(e){}
+ // 4) yasal onay: geri tuşu oyundan çıkar (kabul etmeden oynanmaz)
+ if(ac('yasalModal'))return false;
+ // 5) çark dönerken kapanmaz
+ if(ac('carkModal')){if(carkDon)return true;return gizle('carkModal')}
+ // 6) diğer pencereler
+ for(const id of ['kurucuModal','davetModal','vipModal','dilModal','ayarModal','magazaModal','gorevModal','khModal','bilgiModal','secimModal','hesapModal','oyuncuModal','kuralModal','profilModal'])if(ac(id))return gizle(id);
+ if(ac('girisModal')){$('girisVazgec').click();return true}
+ if(ac('sonucModal')){kalk();return true}
+ // 7) oyun ekranları
+ if(ac('ekranMasa')){const sk=$('sohbetKutu');if(sk&&!sk.classList.contains('kapali')){sk.classList.add('kapali');return true}$('kalkBtn').click();return true}
+ if(ac('ekranSlot')){$('slotLobi').click();return true}
+ if(ac('ekranSlotSalon')){$('salonLobi').click();return true}
+ if(ac('ekranRulet')){$('rlLobi').click();return true}
+ if(ac('ekranBJ')){if(ac('bjOdalar')&&ac('bjGiris')){$('bjGirisGeri').click();return true}$('bjLobi').click();return true}
+ if(!ac('ekranAna')){goster('ekranAna');return true}
+ // 8) lobide: ikinci basışta çık
+ if(Date.now()-geriCikis<2500)return false;
+ geriCikis=Date.now();tost(T('Çıkmak için geri tuşuna bir kez daha bas'));return true};
 // ---- açılış ----
 if(!K){$('uygulamaLobi').hidden=true;$('uygulamaLobi2').hidden=true;$('tarayiciSecim').hidden=false;
  istek('/api/durum',{t:''},true).then(d=>$('tarayiciBaslik').textContent=d.masa+' · '+(d.tur?'Sit & Go · giriş '+kisa(d.tur.giris):kisa(d.kucuk)+'/'+kisa(d.buyuk))).catch(()=>{});

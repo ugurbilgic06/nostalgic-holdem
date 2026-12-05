@@ -614,7 +614,7 @@
   }
   function kur() {
     if (!$('ekranRulet')) return;
-    $('rlLobi').onclick = () => { if (R.donuyor) return; R.bahis = {}; R.yigin = []; ruletKapat(); goster('ekranAna'); };
+    $('rlLobi').onclick = () => { if (R.donuyor) { tost(T('Top durunca lobiye dönebilirsin')); return; } R.bahis = {}; R.yigin = []; ruletKapat(); goster('ekranAna'); };
     $('rlTablo').onclick = ruletTablo;
     $('rlGeri').onclick = geriAl;
     $('rlTemizle').onclick = () => { if (R.donuyor) return; R.bahis = {}; R.yigin = []; cal('pas', 0, .5); ruletUst(); };
